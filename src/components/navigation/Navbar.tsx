@@ -44,7 +44,7 @@ export function Navbar() {
             className="flex items-center gap-2.5 no-underline shrink-0"
             aria-label={`${siteConfig.legalName} home`}
           >
-            <BrandLogo className="w-[54px]" priority />
+            <BrandLogo className="w-[54px]" priority showTechnologies />
           </Link>
 
           {/* Desktop Navigation */}

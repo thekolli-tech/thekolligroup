@@ -74,7 +74,7 @@ export function HeroSection() {
 
             {/* Transparent Burgundy & Gold K Logo (Zero Background Box) */}
             <div className="my-7 flex items-center justify-center">
-              <BrandLogo className="w-52 sm:w-56" priority />
+              <BrandLogo className="w-52 sm:w-56" priority showTechnologies technologiesLayout="stacked" />
             </div>
 
             {/* Smooth Interactive Division Switcher */}
