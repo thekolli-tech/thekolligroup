@@ -27,7 +27,7 @@ export function ProductShowcaseSection() {
   return (
     <section
       id="products"
-      aria-label="TK Business Suite Product Showcase"
+      aria-label="Products Launching Soon"
       className="prod-band"
     >
       {/* Oversized Background Monogram Watermark */}
@@ -40,10 +40,10 @@ export function ProductShowcaseSection() {
 
       <div className="tk-wrap relative">
         <p className="font-mono-tech text-xs uppercase tracking-widest text-[#342722]">
-          Product
+          Products
         </p>
         <h2 className="mt-2 font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] text-[#342722]">
-          {siteConfig.products.tkBusinessSuite.name}
+          {siteConfig.products.headline}
         </h2>
 
         {/* Interactive 3D Architectural Stage */}
@@ -57,7 +57,7 @@ export function ProductShowcaseSection() {
           <div className="rot">
             <div className="pl pa">
               <span className="font-mono-tech text-xs text-[#342722]">
-                {siteConfig.products.tkBusinessSuite.name}
+                {siteConfig.products.status}
               </span>
               <i className="l w-[80%]" />
               <i className="l w-[55%]" />
@@ -81,27 +81,24 @@ export function ProductShowcaseSection() {
           </div>
         </div>
 
-        {/* Honest, Non-Invented Product Context Card */}
-        <div className="relative z-10 mt-4 ml-auto max-w-[490px] bg-[#342722] p-8 text-[#F8F4EC] md:-mt-14">
+        {/* Honest Launching Soon Context Card */}
+        <div className="relative z-10 mt-4 ml-auto max-w-[470px] bg-[#342722] p-8 text-[#F8F4EC] md:-mt-14">
           <p className="font-mono-tech text-xs uppercase tracking-wider text-[#D9B99B]">
-            Illustrative composition &mdash; not a screenshot
+            {siteConfig.products.status}
           </p>
           <p className="mt-3 font-body text-base leading-relaxed text-[#F8F4EC]/95">
-            {siteConfig.products.tkBusinessSuite.summary} Details will be shared as they are confirmed.
+            {siteConfig.products.summary}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="tk-pill verm big"
-            >
-              Ask about TK Business Suite
+            <Link href="/products" className="tk-pill verm big">
+              Products &rarr;
             </Link>
-            <a
-              href={`mailto:${siteConfig.contact.email}?subject=TK%20Business%20Suite`}
+            <Link
+              href="/contact"
               className="inline-flex min-h-[52px] items-center border border-[#D9B99B]/60 px-6 font-body text-sm font-medium text-[#F8F4EC] no-underline hover:bg-[#F8F4EC] hover:text-[#342722] transition-colors"
             >
-              Direct inquiry &rarr;
-            </a>
+              Get notified
+            </Link>
           </div>
         </div>
       </div>

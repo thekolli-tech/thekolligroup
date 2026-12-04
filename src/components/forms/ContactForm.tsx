@@ -170,7 +170,7 @@ export function ContactForm() {
             <option value="Enterprise Software">Enterprise Software</option>
             <option value="Artificial Intelligence">Artificial Intelligence</option>
             <option value="Cybersecurity">Cybersecurity</option>
-            <option value="TK Business Suite">TK Business Suite</option>
+            <option value="Products (Launching Soon)">Products (Launching Soon)</option>
             <option value="Technology Services">Technology Services</option>
           </select>
         </div>

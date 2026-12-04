@@ -33,7 +33,7 @@ export const mainNavItems: NavItem[] = [
   {
     label: "Products",
     href: "/products",
-    description: "Proprietary software products including TK Business Suite.",
+    description: "Proprietary software products — Launching Soon.",
   },
   {
     label: "Services",

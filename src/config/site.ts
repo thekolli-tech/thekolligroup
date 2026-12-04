@@ -10,7 +10,7 @@ export const siteConfig = {
   positioning: "Global technology company",
   businessModel: "Hybrid — proprietary products and technology services",
   description:
-    "THEKOLLI Technologies is a global technology company operating across Enterprise Software, Artificial Intelligence, and Cybersecurity—delivering proprietary products and specialized technology services.",
+    "THEKOLLI Technologies is an independent global technology company. We combine software engineering, artificial intelligence, cybersecurity, digital growth and business technology, and we treat them as one woven system.",
   metadataYear: "2026",
   logoPath: "/brand/thekolli-logo.png",
 
@@ -39,15 +39,12 @@ export const siteConfig = {
     whatsapp: "https://wa.me/916366850605",
   },
 
-  // Proprietary Product (distinct from company divisions)
+  // Products status
   products: {
-    tkBusinessSuite: {
-      name: "TK Business Suite",
-      category: "Proprietary Product",
-      tagline: "Integrated business software engineered by THEKOLLI Technologies.",
-      summary:
-        "TK Business Suite is THEKOLLI Technologies’ proprietary software product for business operations. Architecture and release details are shared as they are confirmed.",
-    },
+    status: "Launching Soon",
+    headline: "Launching Soon.",
+    summary:
+      "Our proprietary software products are currently in development. Details will be shared as they are ready for release.",
   },
 } as const;
 

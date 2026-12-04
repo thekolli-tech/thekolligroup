@@ -1,8 +1,10 @@
 import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { DivisionsSection } from "@/components/sections/DivisionsSection";
-import { HybridModelSection } from "@/components/sections/HybridModelSection";
+import { CompanyIntroSection } from "@/components/sections/CompanyIntroSection";
+import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { ProductShowcaseSection } from "@/components/sections/ProductShowcaseSection";
 import { EngineeringPhilosophySection } from "@/components/sections/EngineeringPhilosophySection";
+import { InsightsSection } from "@/components/sections/InsightsSection";
 import { GlobalCollaborationSection } from "@/components/sections/GlobalCollaborationSection";
 import { ClosingCtaSection } from "@/components/sections/ClosingCtaSection";
 
@@ -10,9 +12,11 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <DivisionsSection />
-      <HybridModelSection />
+      <CompanyIntroSection />
+      <CapabilitiesSection />
+      <ProductShowcaseSection />
       <EngineeringPhilosophySection />
+      <InsightsSection />
       <GlobalCollaborationSection />
       <ClosingCtaSection />
     </>
