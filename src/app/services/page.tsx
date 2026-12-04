@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`tk-pill ${active ? "verm" : ""}`}
               >
-                {cat === "All" ? `All (${servicesCatalog.length})` : cat}
+                {cat === "All" ? "All Services" : cat}
               </button>
             );
           })}

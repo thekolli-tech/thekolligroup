@@ -24,7 +24,7 @@ export function CapabilitiesSection() {
             </h2>
           </div>
           <Link href="/services" className="tk-pill verm self-start md:self-auto">
-            View all 13 services &rarr;
+            View all services &rarr;
           </Link>
         </div>
 
@@ -120,7 +120,7 @@ export function CapabilitiesSection() {
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#342722]/10 pt-6">
                 <span className="font-mono-tech text-xs text-[#5C4B44]">
-                  13 specialized service offerings
+                  Specialized technology services
                 </span>
                 <Link href="/services" className="tk-pill verm">
                   Explore Services &rarr;

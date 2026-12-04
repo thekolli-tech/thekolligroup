@@ -18,7 +18,7 @@ export function ClosingCtaSection() {
             {siteConfig.tagline}
           </h2>
           <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-[#5C4B44] sm:text-lg">
-            Reach out via email to discuss enterprise software, artificial intelligence, cybersecurity, or our 13 specialized technology services.
+            Reach out via email to discuss enterprise software, artificial intelligence, cybersecurity, or our specialized technology services.
           </p>
 
           <div className="mt-9">

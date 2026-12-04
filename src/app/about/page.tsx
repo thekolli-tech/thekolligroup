@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
@@ -43,37 +42,29 @@ export default function AboutPage() {
             <p className="font-body text-base leading-relaxed text-[#5C4B44]">
               Our work is structured into three dedicated divisions—Enterprise Software, Artificial Intelligence, and Cybersecurity—ensuring architectural rigor across every layer of delivery.
             </p>
-            <div className="flex flex-wrap gap-3 pt-4">
-              <Link href="/enterprise-software" className="tk-btn tk-btn-primary">
-                Explore Divisions &rarr;
-              </Link>
-              <Link href="/contact" className="tk-btn">
-                Contact Us
+            <div className="pt-4">
+              <Link href="/services" className="tk-pill verm">
+                Explore Services &rarr;
               </Link>
             </div>
           </div>
 
-          <div className="border border-[#342722]/25 bg-[#FFFFFF] p-5 lg:col-span-5">
-            <div className="overflow-hidden bg-[#F8F4EC]">
-              <Image
-                src="/brand/charan-teja-kolli.jpg"
-                alt={`${siteConfig.founder} — Founder of ${siteConfig.legalName}`}
-                width={600}
-                height={660}
-                className="h-auto w-full object-cover grayscale contrast-105"
-                priority
-              />
+          <div className="tk-liquid-glass rounded-[28px] p-8 lg:col-span-5">
+            <div className="flex items-center justify-between border-b border-[#342722]/10 pb-4">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
+                {siteConfig.legalName}
+              </span>
+              <span className="font-mono-tech text-xs text-[#5C4B44]">
+                {siteConfig.contact.address.country}
+              </span>
             </div>
-            <div className="mt-4 flex items-center justify-between border-t border-[#342722]/15 pt-3">
-              <div>
-                <span className="block font-display text-xl font-bold text-[#342722]">
-                  {siteConfig.founder}
-                </span>
-                <span className="block font-mono-tech text-xs text-[#B77A50]">
-                  Founder &bull; {siteConfig.legalName}
-                </span>
-              </div>
-              <BrandLogo className="w-16" />
+
+            <div className="my-10 flex items-center justify-center">
+              <BrandLogo className="w-48" />
+            </div>
+
+            <div className="border-t border-[#342722]/10 pt-4 font-mono-tech text-xs text-[#5C4B44]">
+              {siteConfig.businessModel}
             </div>
           </div>
         </div>
