@@ -9,9 +9,6 @@ import { MobileNav } from "./MobileNav";
 
 const headerLinks = [
   { label: "About", href: "/about" },
-  { label: "Enterprise Software", href: "/enterprise-software" },
-  { label: "AI", href: "/artificial-intelligence" },
-  { label: "Cybersecurity", href: "/cybersecurity" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
   { label: "Careers", href: "/careers" },
@@ -86,9 +83,10 @@ export function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="tk-menu-drawer"
+              aria-label="Open full navigation"
               className="tk-pill"
             >
-              Menu
+              Want more?
             </button>
           </div>
         </header>
