@@ -6,16 +6,16 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#C5963E]/25 bg-[#342722] py-16 text-[#F8F4EC]">
+    <footer className="border-t border-[#C5963E]/20 bg-[#342722] py-16 text-[#F8F4EC]">
       <div className="tk-wrap grid grid-cols-1 gap-10 md:grid-cols-12">
-        {/* Brand Column */}
+        {/* Brand Column (Transparent Logo with zero background box) */}
         <div className="md:col-span-4">
           <Link
             href="/"
             className="inline-block no-underline"
             aria-label={`${siteConfig.legalName} Home`}
           >
-            <BrandLogo variant="dark" className="w-28" />
+            <BrandLogo className="w-24" />
           </Link>
 
           <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-[#D9B99B]">
@@ -65,7 +65,7 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Contact & Legal Column */}
+        {/* Contact & Legal Column (Email Only) */}
         <div className="md:col-span-3">
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F8F4EC]">
             Contact
@@ -77,16 +77,6 @@ export function Footer() {
                 className="transition-colors hover:text-[#F8F4EC]"
               >
                 {siteConfig.contact.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={siteConfig.contact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-[#F8F4EC]"
-              >
-                {siteConfig.contact.phone} (WhatsApp)
               </a>
             </li>
             <li className="font-mono-tech text-xs text-[#D9B99B]/80">
@@ -112,9 +102,7 @@ export function Footer() {
         <span>
           &copy; {siteConfig.metadataYear} {siteConfig.legalName}. All rights reserved.
         </span>
-        <span>
-          {siteConfig.positioning} &middot; {siteConfig.businessModel}
-        </span>
+        <span>{siteConfig.positioning}</span>
       </div>
     </footer>
   );

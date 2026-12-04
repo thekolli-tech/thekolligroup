@@ -41,8 +41,8 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
         clipPath: isOpen ? "inset(0 0 0 0)" : "inset(0 0 0 100%)",
         visibility: isOpen ? "visible" : "hidden",
         transition: isOpen
-          ? "clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1)"
-          : "clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.5s",
+          ? "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
+          : "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.45s",
       }}
       className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#342722] px-6 py-6 text-[#F8F4EC]"
     >
@@ -55,13 +55,13 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          className="inline-flex min-h-[44px] items-center border border-[#F8F4EC] px-5 font-body text-sm font-medium text-[#F8F4EC] hover:bg-[#F8F4EC] hover:text-[#342722] transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-[#F8F4EC]/50 px-5 font-body text-sm font-medium text-[#F8F4EC] hover:bg-[#F8F4EC] hover:text-[#342722] transition-colors cursor-pointer"
         >
           Close
         </button>
       </div>
 
-      {/* Navigation Links (All 9 destinations) */}
+      {/* Navigation Links */}
       <nav aria-label="Mobile Navigation" className="my-6 flex flex-col">
         {mainNavItems.map((item, idx) => {
           const isActive =
@@ -86,22 +86,12 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
         })}
       </nav>
 
-      {/* Bottom Contact Strip */}
+      {/* Bottom Contact Strip (Email Only) */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D9B99B]/20 pt-4 font-mono-tech text-xs text-[#D9B99B]">
         <span>{siteConfig.tagline}</span>
-        <div className="flex flex-wrap gap-5">
-          <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#F8F4EC]">
-            {siteConfig.contact.email}
-          </a>
-          <a
-            href={siteConfig.contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#F8F4EC]"
-          >
-            {siteConfig.contact.phone}
-          </a>
-        </div>
+        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#F8F4EC]">
+          {siteConfig.contact.email}
+        </a>
       </div>
     </div>
   );

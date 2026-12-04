@@ -35,7 +35,7 @@ export default function ProductsPage() {
                 <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A52E27]">
                   {siteConfig.products.status}
                 </span>
-                <BrandLogo variant="light" className="w-16" />
+                <BrandLogo className="w-16" />
               </div>
 
               <div className="mt-8 space-y-3">

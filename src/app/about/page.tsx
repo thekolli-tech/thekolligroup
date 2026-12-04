@@ -73,7 +73,7 @@ export default function AboutPage() {
                   Founder &bull; {siteConfig.legalName}
                 </span>
               </div>
-              <BrandLogo variant="light" className="w-16" />
+              <BrandLogo className="w-16" />
             </div>
           </div>
         </div>

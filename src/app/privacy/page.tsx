@@ -40,7 +40,7 @@ export default function PrivacyPage() {
               2. Information We Receive
             </h2>
             <p className="mt-3">
-              We collect personal or business contact details only when you voluntarily provide them via email ({siteConfig.contact.email}), WhatsApp, or direct inquiry forms—such as your name, email address, organization, and project requirements.
+              We collect personal or business contact details only when you voluntarily provide them via email ({siteConfig.contact.email}) or direct inquiry forms—such as your name, email address, organization, and project requirements.
             </p>
           </section>
 

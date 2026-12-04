@@ -79,7 +79,6 @@ export function getOrganizationJsonLd() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: siteConfig.contact.phone,
         contactType: "customer service",
         email: siteConfig.contact.email,
         availableLanguage: ["English"],

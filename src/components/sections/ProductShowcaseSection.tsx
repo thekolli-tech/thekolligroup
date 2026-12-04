@@ -3,102 +3,75 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function ProductShowcaseSection() {
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = stageRef.current;
+    const el = cardRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 30;
-    const rx = -((e.clientY - r.top) / r.height - 0.5) * 20;
-    el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-    el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    const rx = -((e.clientY - r.top) / r.height - 0.5) * 8;
+    el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
   };
 
   const handlePointerLeave = () => {
-    const el = stageRef.current;
+    const el = cardRef.current;
     if (!el) return;
-    el.style.removeProperty("--ry");
-    el.style.removeProperty("--rx");
+    el.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
   };
 
   return (
     <section
       id="products"
       aria-label="Products Launching Soon"
-      className="prod-band"
+      className="bg-[#B77A50] py-20 text-[#342722] lg:py-28"
     >
-      {/* Oversized Background Monogram Watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-2vw] bottom-[-5vw] font-display text-[42vw] font-extrabold leading-[0.8] tracking-[-0.08em] text-[#F8F4EC]/30"
-      >
-        TK
-      </div>
-
-      <div className="tk-wrap relative">
-        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#342722]">
-          Products
-        </p>
-        <h2 className="mt-2 font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] text-[#342722]">
-          {siteConfig.products.headline}
-        </h2>
-
-        {/* Interactive 3D Architectural Stage */}
+      <div className="tk-wrap">
         <div
-          ref={stageRef}
+          ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          aria-hidden="true"
-          className="stage"
+          className="tk-liquid-glass rounded-[32px] p-8 transition-transform duration-300 ease-out sm:p-12 lg:p-16"
         >
-          <div className="rot">
-            <div className="pl pa">
-              <span className="font-mono-tech text-xs text-[#342722]">
-                {siteConfig.products.status}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
+                Proprietary Software
               </span>
-              <i className="l w-[80%]" />
-              <i className="l w-[55%]" />
-              <i className="l w-[68%]" />
-              <div className="mt-7 flex gap-3">
-                <i className="h-[90px] flex-1 bg-[#B77A50]" />
-                <i className="h-[90px] flex-1 bg-[#342722]" />
-                <i className="h-[90px] flex-1 bg-[#B77A50]" />
+              <h2 className="mt-3 font-display text-[clamp(2.8rem,6.5vw,5.2rem)] font-extrabold leading-[0.95] text-[#342722]">
+                {siteConfig.products.headline}
+              </h2>
+              <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-[#342722]/85">
+                {siteConfig.products.summary}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/products" className="tk-pill verm big">
+                  Products &rarr;
+                </Link>
+                <a
+                  href={`mailto:${siteConfig.contact.email}?subject=Products%20Update`}
+                  className="tk-pill big"
+                >
+                  Notify via Mail
+                </a>
               </div>
             </div>
 
-            <div className="pl pb">
-              <i style={{ height: "40%" }} />
-              <i style={{ height: "70%" }} />
-              <i style={{ height: "55%" }} />
-              <i style={{ height: "90%" }} />
-              <i style={{ height: "35%" }} />
+            <div className="flex items-center justify-center lg:col-span-5">
+              <div className="w-full max-w-sm rounded-3xl border border-[#342722]/15 bg-[#F8F4EC]/75 p-8 text-center">
+                <BrandLogo className="mx-auto w-36" />
+                <div className="mt-6 space-y-2.5">
+                  <div className="mx-auto h-2 w-4/5 rounded-full bg-[#D9B99B]" />
+                  <div className="mx-auto h-2 w-3/5 rounded-full bg-[#D9B99B]" />
+                </div>
+                <p className="mt-6 font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
+                  {siteConfig.products.status}
+                </p>
+              </div>
             </div>
-
-            <div className="pl pc">TK</div>
-          </div>
-        </div>
-
-        {/* Honest Launching Soon Context Card */}
-        <div className="relative z-10 mt-4 ml-auto max-w-[470px] bg-[#342722] p-8 text-[#F8F4EC] md:-mt-14">
-          <p className="font-mono-tech text-xs uppercase tracking-wider text-[#D9B99B]">
-            {siteConfig.products.status}
-          </p>
-          <p className="mt-3 font-body text-base leading-relaxed text-[#F8F4EC]/95">
-            {siteConfig.products.summary}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/products" className="tk-pill verm big">
-              Products &rarr;
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[52px] items-center border border-[#D9B99B]/60 px-6 font-body text-sm font-medium text-[#F8F4EC] no-underline hover:bg-[#F8F4EC] hover:text-[#342722] transition-colors"
-            >
-              Get notified
-            </Link>
           </div>
         </div>
       </div>

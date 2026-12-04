@@ -37,24 +37,16 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="border border-[var(--ink)] p-8 md:p-10">
+      <div className="tk-liquid-glass rounded-3xl p-8 md:p-10">
         <span className="font-mono-tech text-xs uppercase tracking-widest text-[#A52E27]">
           Ready in Mail Client
         </span>
-        <h3 className="mt-2 font-display text-3xl font-bold">
+        <h3 className="mt-2 font-display text-3xl font-bold text-[#342722]">
           Your message is prepared.
         </h3>
-        <p className="mt-3 font-body text-base leading-relaxed text-[var(--ink)]/85">
+        <p className="mt-3 font-body text-base leading-relaxed text-[#5C4B44]">
           Your default mail client has been opened to send this inquiry directly to{" "}
-          <strong>{siteConfig.contact.email}</strong>. You can also reach us immediately on WhatsApp at{" "}
-          <a
-            href={siteConfig.contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline text-[#A52E27]"
-          >
-            {siteConfig.contact.phone}
-          </a>.
+          <strong className="text-[#342722]">{siteConfig.contact.email}</strong>.
         </p>
         <button
           type="button"
@@ -68,7 +60,7 @@ export function ContactForm() {
               message: "",
             });
           }}
-          className="tk-btn mt-6"
+          className="tk-pill mt-6"
         >
           Prepare another message
         </button>
@@ -79,7 +71,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-[var(--ink)] p-8 md:p-10 space-y-6"
+      className="tk-liquid-glass rounded-3xl p-8 md:p-10 space-y-6"
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
         <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B77A50]">

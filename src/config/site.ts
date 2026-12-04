@@ -10,21 +10,19 @@ export const siteConfig = {
   positioning: "Global technology company",
   businessModel: "Hybrid — proprietary products and technology services",
   description:
-    "THEKOLLI Technologies is an independent global technology company. We combine software engineering, artificial intelligence, cybersecurity, digital growth and business technology, and we treat them as one woven system.",
+    "THEKOLLI Technologies is an independent global technology company combining enterprise software, artificial intelligence, cybersecurity, and digital growth into one cohesive engineering practice.",
   metadataYear: "2026",
   logoPath: "/brand/thekolli-logo.png",
 
-  // Domains and URLs (unchanged)
+  // Domains and URLs
   domain: "https://thekolli.com",
   canonicalUrl: "https://thekolli.com",
 
-  // Verified Contact Details
+  // Verified Contact Details (Email only)
   contact: {
     email: "thekolli.in@gmail.com",
     inquiriesEmail: "thekolli.in@gmail.com",
     careersEmail: "thekolli.in@gmail.com",
-    phone: "+91 6366850605",
-    whatsapp: "https://wa.me/916366850605",
     address: {
       country: "India",
       coverage: "Operating globally across international time zones",
@@ -36,7 +34,6 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/thekolli",
     github: "https://github.com/thekolli-tech",
     x: "https://x.com/thekolli",
-    whatsapp: "https://wa.me/916366850605",
   },
 
   // Products status

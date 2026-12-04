@@ -1,67 +1,50 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function CompanyIntroSection() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const targets = el.querySelectorAll(".rv");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="company"
       aria-label="Company Introduction"
-      className="py-24 lg:py-32"
+      className="bg-[#F8F4EC] py-20 lg:py-28"
     >
       <div className="tk-wrap">
-        <h2 className="rv max-w-[18ch] font-display text-[clamp(2rem,5.4vw,4.9rem)] font-light leading-[1.04] tracking-[-0.04em]">
-          Technology, intelligence and creativity engineered for a changing world.
-        </h2>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="tk-liquid-glass rounded-[32px] p-8 sm:p-12 lg:p-16"
+        >
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <p className="tk-eyebrow">Who We Are</p>
+              <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.8rem)] font-bold leading-[1.03] text-[#342722]">
+                Technology, intelligence and creativity engineered for a changing world.
+              </h2>
+              <p className="mt-5 max-w-2xl font-body text-base leading-relaxed text-[#5C4B44] sm:text-lg">
+                {siteConfig.description}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link href="/about" className="tk-pill">
+                  About THEKOLLI &rarr;
+                </Link>
+                <span className="font-mono-tech text-xs text-[#B77A50]">
+                  {siteConfig.businessModel}
+                </span>
+              </div>
+            </div>
 
-        <div className="mt-16 flex flex-col items-start gap-8 md:flex-row md:items-end md:gap-14">
-          <div className="rv w-[min(280px,65%)]">
-            <BrandLogo variant="light" className="w-full" />
-            <p className="mt-3 font-mono-tech text-xs text-[#B77A50]">
-              THEKOLLI Technologies &mdash; Master Identity
-            </p>
-          </div>
-
-          <div className="max-w-[440px] md:ml-auto">
-            <p className="font-body text-[1.0625rem] leading-[1.7] text-[var(--ink)]/90">
-              {siteConfig.description}
-            </p>
-            <p className="mt-4 font-mono-tech text-xs text-[#B77A50]">
-              Engineering. Creativity. Business impact.
-            </p>
-            <div className="mt-6">
-              <Link href="/about" className="tk-pill">
-                About THEKOLLI &rarr;
-              </Link>
+            <div className="flex justify-start lg:col-span-4 lg:justify-end">
+              <BrandLogo className="w-48 sm:w-56" />
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

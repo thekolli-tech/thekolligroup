@@ -7,6 +7,15 @@ import { siteConfig } from "@/config/site";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MobileNav } from "./MobileNav";
 
+const headerLinks = [
+  { label: "About", href: "/about" },
+  { label: "Enterprise Software", href: "/enterprise-software" },
+  { label: "AI", href: "/artificial-intelligence" },
+  { label: "Cybersecurity", href: "/cybersecurity" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,19 +38,42 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg)]">
-        <div className="tk-wrap flex h-16 items-center justify-between gap-4">
-          {/* Official Burgundy & Gold K Logo */}
+      <div className="sticky top-3 z-40 px-4">
+        <header className="tk-liquid-glass mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 rounded-full px-5">
+          {/* Transparent Burgundy & Gold K Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 font-display text-[1.1rem] font-extrabold tracking-[0.16em] text-[var(--ink)] no-underline"
+            className="flex items-center gap-2.5 no-underline shrink-0"
             aria-label={`${siteConfig.legalName} home`}
           >
-            <BrandLogo variant="light" className="w-[62px]" priority />
+            <BrandLogo className="w-[54px]" priority />
           </Link>
 
-          {/* Right Actions: Contact + Menu (matches reference header cleanly) */}
-          <div className="flex items-center gap-2.5">
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden items-center gap-6 lg:flex"
+          >
+            {headerLinks.map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`whitespace-nowrap font-body text-sm font-medium transition-colors hover:text-[#8E1B22] ${
+                    isActive ? "text-[#8E1B22]" : "text-[#342722]/85"
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link href="/contact" className="tk-pill verm hidden sm:inline-flex">
               Contact
             </Link>
@@ -58,8 +90,8 @@ export function Navbar() {
               Menu
             </button>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       <MobileNav
         isOpen={menuOpen}
