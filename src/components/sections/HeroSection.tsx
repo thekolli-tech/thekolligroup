@@ -15,7 +15,7 @@ export function HeroSection() {
     <section
       id="top"
       aria-label="THEKOLLI Technologies Overview"
-      className="tk-arch-grid relative overflow-hidden border-b border-[var(--border-subtle)] py-14 lg:py-24"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#F8F4EC] py-14 lg:py-24"
     >
       {/* Subtle Solid-Tinted Ambient Depth Spheres for Liquid Glass Refraction (Zero Gradients) */}
       <div
