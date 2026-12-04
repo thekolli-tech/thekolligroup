@@ -2,49 +2,68 @@ export interface NavItem {
   label: string;
   href: string;
   description?: string;
-  hasDropdown?: boolean;
 }
 
 export const mainNavItems: NavItem[] = [
   {
-    label: "Company",
-    href: "/company",
-    description: "Our identity, principles, and strategic focus.",
+    label: "Home",
+    href: "/",
+    description: "THEKOLLI Technologies overview.",
   },
   {
-    label: "Engineering",
-    href: "/engineering",
-    description: "Methodologies, systems architecture, and rigor.",
+    label: "About",
+    href: "/about",
+    description: "Identity, leadership, and hybrid operating model.",
   },
   {
-    label: "Innovation",
-    href: "/innovation",
-    description: "Applied research, exploratory models, and future horizons.",
+    label: "Enterprise Software",
+    href: "/enterprise-software",
+    description: "Division 01 — Core systems and resilient software architecture.",
+  },
+  {
+    label: "Artificial Intelligence",
+    href: "/artificial-intelligence",
+    description: "Division 02 — Applied AI and workflow automation.",
+  },
+  {
+    label: "Cybersecurity",
+    href: "/cybersecurity",
+    description: "Division 03 — Digital trust and secure-by-design infrastructure.",
   },
   {
     label: "Products",
     href: "/products",
-    description: "Enterprise software platforms and engineering solutions.",
+    description: "Proprietary software products including TK Business Suite.",
   },
   {
-    label: "Careers",
-    href: "/careers",
-    description: "Opportunities for engineers, researchers, and builders.",
+    label: "Services",
+    href: "/services",
+    description: "Bespoke engineering, consulting, and technical delivery.",
+  },
+  {
+    label: "Insights",
+    href: "/insights",
+    description: "Architectural notes and engineering perspectives.",
   },
   {
     label: "Contact",
     href: "/contact",
-    description: "Initiate dialogue for partnerships and technical collaboration.",
+    description: "Start a conversation across any time zone.",
   },
 ];
 
 export const footerNavItems = {
-  navigation: [
-    { label: "Company", href: "/company" },
-    { label: "Engineering", href: "/engineering" },
-    { label: "Innovation", href: "/innovation" },
+  divisions: [
+    { label: "Enterprise Software", href: "/enterprise-software" },
+    { label: "Artificial Intelligence", href: "/artificial-intelligence" },
+    { label: "Cybersecurity", href: "/cybersecurity" },
+  ],
+  company: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
     { label: "Products", href: "/products" },
-    { label: "Careers", href: "/careers" },
+    { label: "Services", href: "/services" },
+    { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

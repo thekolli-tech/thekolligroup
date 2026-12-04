@@ -1,71 +1,35 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { Button } from "@/components/ui/Button";
-import { GraphiteEmblem } from "@/components/illustrations/GraphiteEmblem";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 export function ClosingCtaSection() {
   return (
     <section
-      id="closing-cta"
-      aria-label="Closing Call to Action"
-      className="relative border-t border-[#D9D9D9] bg-transparent py-28 lg:py-36 overflow-hidden"
+      id="contact"
+      aria-label="Contact THEKOLLI Technologies"
+      className="py-20 lg:py-28"
     >
-      <div className="paper-grid pointer-events-none absolute inset-0 opacity-30" />
+      <div className="tk-wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+        <div>
+          <p className="tk-eyebrow">Start a Dialogue</p>
+          <h2 className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] text-[#342722]">
+            {siteConfig.tagline}
+          </h2>
+          <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-[#5C4B44]">
+            Discuss enterprise software, applied AI, cybersecurity architecture, or TK Business Suite directly with our team.
+          </p>
+        </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-7"
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/contact" className="tk-btn tk-btn-primary tk-btn-lg">
+            Contact Us &rarr;
+          </Link>
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            className="tk-btn tk-btn-lg"
           >
-            <SectionEyebrow tag="INITIATE COLLABORATION">
-              NEXT STEP
-            </SectionEyebrow>
-
-            <h2 className="editorial-hero-title mt-4 text-[#242424]">
-              Let&apos;s engineer something meaningful.
-            </h2>
-
-            <p className="mt-6 max-w-xl font-hand-body text-xl leading-relaxed text-[#777777] sm:text-2xl">
-              Whether you are architecting a mission-critical platform, exploring autonomous reasoning layers, or looking for an engineering partner with relentless standards, we are ready to build.
-            </p>
-
-            <div className="mt-6 font-hand-annotation text-2xl text-[#242424]">
-              &ldquo;Where intelligence meets engineering.&rdquo;
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-5">
-              <Button href="/contact" variant="primary" size="lg" icon="arrow">
-                Start a conversation
-              </Button>
-              <Button href="/products" variant="secondary" size="lg">
-                View platforms
-              </Button>
-            </div>
-
-            <div className="mt-8 font-hand-draft text-xs text-[#777777]">
-              Direct corporate communications:{" "}
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="text-[#242424] underline hover:text-[#171717]"
-              >
-                {siteConfig.contact.email}
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Large Graphite Emblem */}
-          <div className="flex items-center justify-center lg:col-span-5">
-            <GraphiteEmblem size={340} withPencilReveal />
-          </div>
+            {siteConfig.contact.email}
+          </a>
         </div>
       </div>
     </section>

@@ -12,11 +12,11 @@ export function constructMetadata({
   title,
   description = siteConfig.description,
   path = "",
-  image = "/brand/monochrome-graphite-ribbon.png",
+  image = siteConfig.logoPath,
 }: MetadataProps = {}): Metadata {
   const fullTitle = title
-    ? `${title} — ${siteConfig.name}`
-    : `${siteConfig.name} — ${siteConfig.positioning}`;
+    ? `${title} — ${siteConfig.legalName}`
+    : `${siteConfig.legalName} — ${siteConfig.tagline}`;
   const url = `${siteConfig.domain}${path}`;
 
   return {
@@ -30,7 +30,7 @@ export function constructMetadata({
       title: fullTitle,
       description,
       url,
-      siteName: siteConfig.name,
+      siteName: siteConfig.legalName,
       locale: "en_US",
       type: "website",
       images: [
@@ -38,7 +38,7 @@ export function constructMetadata({
           url: image,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} — Graphite Emblem`,
+          alt: `${siteConfig.legalName} — ${siteConfig.tagline}`,
         },
       ],
     },
@@ -67,10 +67,10 @@ export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: siteConfig.name,
+    name: siteConfig.legalName,
     legalName: siteConfig.legalName,
     url: siteConfig.domain,
-    logo: `${siteConfig.domain}/brand/monochrome-graphite-ribbon.png`,
+    logo: `${siteConfig.domain}${siteConfig.logoPath}`,
     description: siteConfig.description,
     founder: {
       "@type": "Person",
@@ -86,11 +86,11 @@ export function getOrganizationJsonLd() {
       },
     ],
     knowsAbout: [
-      "Custom Software Development",
-      "SaaS Product Engineering",
-      "Artificial Intelligence & Agentic Automation",
-      "Cloud Infrastructure & DevOps",
-      "HRMS & People Systems",
+      "Enterprise Software",
+      "Artificial Intelligence",
+      "Cybersecurity",
+      "Proprietary Software Products",
+      "Technology Services",
     ],
     slogan: siteConfig.tagline,
   };
