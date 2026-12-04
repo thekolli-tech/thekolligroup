@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
+import { servicesCatalog } from "@/config/capabilities";
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     organization: "",
-    topic: "Enterprise Software",
+    topic: servicesCatalog[0].title,
     message: "",
   });
 
@@ -63,7 +64,7 @@ export function ContactForm() {
               name: "",
               email: "",
               organization: "",
-              topic: "Enterprise Software",
+              topic: servicesCatalog[0].title,
               message: "",
             });
           }}
@@ -167,11 +168,12 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
             className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-3 font-body text-base text-[var(--ink)] focus:border-[#8E1B22] focus:outline-none"
           >
-            <option value="Enterprise Software">Enterprise Software</option>
-            <option value="Artificial Intelligence">Artificial Intelligence</option>
-            <option value="Cybersecurity">Cybersecurity</option>
+            {servicesCatalog.map((service) => (
+              <option key={service.number} value={service.title}>
+                {service.number}. {service.title}
+              </option>
+            ))}
             <option value="Products (Launching Soon)">Products (Launching Soon)</option>
-            <option value="Technology Services">Technology Services</option>
           </select>
         </div>
       </div>
