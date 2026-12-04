@@ -46,6 +46,11 @@ export const mainNavItems: NavItem[] = [
     description: "Architectural notes and engineering perspectives.",
   },
   {
+    label: "Careers",
+    href: "/careers",
+    description: "Collaborate with THEKOLLI Technologies.",
+  },
+  {
     label: "Contact",
     href: "/contact",
     description: "Start a conversation across any time zone.",
@@ -64,6 +69,7 @@ export const footerNavItems = {
     { label: "Products", href: "/products" },
     { label: "Services", href: "/services" },
     { label: "Insights", href: "/insights" },
+    { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

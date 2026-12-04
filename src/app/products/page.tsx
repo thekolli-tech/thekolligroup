@@ -62,12 +62,9 @@ export default function ProductsPage() {
             <p className="font-body text-base leading-relaxed opacity-85">
               We are building proprietary software products designed with the same architectural precision we bring to our client engineering divisions.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="pt-2">
               <Link href="/contact" className="tk-pill verm big">
-                Get notified
-              </Link>
-              <Link href="/services" className="tk-pill big">
-                Explore services
+                Get notified &rarr;
               </Link>
             </div>
           </div>

@@ -21,13 +21,10 @@ export function ClosingCtaSection() {
             Reach out via email to discuss enterprise software, artificial intelligence, cybersecurity, or our 13 specialized technology services.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9">
             <Link href="/contact" className="tk-pill verm big">
               Start a conversation &rarr;
             </Link>
-            <a href={`mailto:${siteConfig.contact.email}`} className="tk-pill big">
-              {siteConfig.contact.email}
-            </a>
           </div>
         </div>
       </div>

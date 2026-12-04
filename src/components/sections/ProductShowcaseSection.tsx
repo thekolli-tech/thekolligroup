@@ -47,16 +47,10 @@ export function ProductShowcaseSection() {
               <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-[#342722]/85">
                 {siteConfig.products.summary}
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-8">
                 <Link href="/products" className="tk-pill verm big">
                   Products &rarr;
                 </Link>
-                <a
-                  href={`mailto:${siteConfig.contact.email}?subject=Products%20Update`}
-                  className="tk-pill big"
-                >
-                  Notify via Mail
-                </a>
               </div>
             </div>
 

@@ -47,13 +47,10 @@ export function HeroSection() {
             {siteConfig.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8">
             <Link href="/services" className="tk-pill verm big">
-              Explore 13 Services &rarr;
+              Explore Services &rarr;
             </Link>
-            <a href={`mailto:${siteConfig.contact.email}`} className="tk-pill big">
-              {siteConfig.contact.email}
-            </a>
           </div>
         </motion.div>
 

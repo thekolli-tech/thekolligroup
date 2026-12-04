@@ -14,6 +14,7 @@ const headerLinks = [
   { label: "Cybersecurity", href: "/cybersecurity" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export function Navbar() {
