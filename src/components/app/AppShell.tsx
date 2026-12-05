@@ -25,6 +25,7 @@ import {
   HelpCircle,
   Plus,
   ExternalLink,
+  Inbox,
 } from "lucide-react";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -158,12 +159,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     PRODUCT MODULES (18)
                   </span>
                   <Link
-                    href="/products/tk-business-suite"
-                    target="_blank"
+                    href="/app/dashboard"
                     className="font-hand-draft text-[10px] text-[#777777] hover:underline flex items-center gap-0.5"
                   >
                     <span>Overview</span>
-                    <ExternalLink className="h-2.5 w-2.5" />
                   </Link>
                 </div>
 
@@ -231,6 +230,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
 
                 <div className="space-y-0.5">
+                  <Link
+                    href="/app/inquiries"
+                    className={`flex items-center gap-2.5 px-2.5 py-1.5 text-sm transition-colors ${
+                      pathname.startsWith("/app/inquiries")
+                        ? "bg-[#242424] text-[#FFFFFF]"
+                        : "text-[#242424] hover:bg-[#F5F5F5]"
+                    }`}
+                  >
+                    <Inbox className="h-4 w-4" />
+                    <span className="font-hand-heading text-base">Inquiries &amp; Leads</span>
+                  </Link>
                   <Link
                     href="/app/settings/organisation"
                     className={`flex items-center gap-2.5 px-2.5 py-1.5 text-sm transition-colors ${
@@ -330,18 +340,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* ========================================== */}
         <div className="flex-1 flex flex-col min-w-0 bg-[#FCFCFC] overflow-y-auto">
           {/* Topbar */}
-          <header className="h-16 border-b border-[#D9D9D9] bg-[#FFFFFF] px-4 md:px-8 flex items-center justify-between sticky top-0 z-20">
+          <header className="h-16 border-b border-[#D9D9D9] bg-[#FFFFFF] px-3 sm:px-4 md:px-8 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-20">
             {/* Mobile menu trigger & Breadcrumbs */}
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2 border border-[#D9D9D9] text-[#242424]"
+                className="md:hidden shrink-0 p-2 border border-[#D9D9D9] text-[#242424]"
+                aria-label="Toggle navigation menu"
               >
                 {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
 
-              <nav className="flex items-center gap-1.5 font-hand-draft text-xs text-[#777777] overflow-x-auto whitespace-nowrap">
+              <nav className="flex min-w-0 items-center gap-1.5 font-hand-draft text-xs text-[#777777] overflow-x-auto whitespace-nowrap">
                 <Link href="/" className="hover:text-[#242424]">
                   THEKOLLI
                 </Link>
@@ -367,7 +378,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Topbar Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               {/* Quick Create Action */}
               <Link
                 href="/app/onboarding"
