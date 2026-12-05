@@ -5,6 +5,7 @@ import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { divisionsData } from "@/config/capabilities";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { FounderSection } from "@/components/sections/FounderSection";
 
 export const metadata: Metadata = constructMetadata({
   title: "About",
@@ -93,6 +94,9 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+
+        {/* Dedicated Founder & CEO Section */}
+        <FounderSection />
 
         {/* Engineering Approach, Long-Term Vision & Commitment */}
         <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
