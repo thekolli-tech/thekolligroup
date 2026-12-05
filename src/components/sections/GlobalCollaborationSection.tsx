@@ -179,12 +179,12 @@ export function GlobalCollaborationSection() {
           THEKOLLI works with businesses internationally. Tell us your time zone and we will meet you there.
         </p>
 
-        {/* 6 Real-Time Numberless Analog Clocks */}
-        <div className="my-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {/* 6 Real-Time Numberless Analog Clocks (No Outline Boxes) */}
+        <div className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
           {CITIES.map((city, idx) => (
             <div
               key={city.name}
-              className="tk-liquid-glass-dark flex flex-col items-center rounded-2xl p-5 text-center"
+              className="flex flex-col items-center text-center"
             >
               <AnalogClock angles={clocks[idx]} cityName={city.name} />
               <span className="mt-4 block font-mono-tech text-xs text-[#D9B99B]">
@@ -193,10 +193,6 @@ export function GlobalCollaborationSection() {
             </div>
           ))}
         </div>
-
-        <p className="font-mono-tech text-xs text-[#D9B99B]">
-          Current local time in six places.
-        </p>
       </div>
     </section>
   );
