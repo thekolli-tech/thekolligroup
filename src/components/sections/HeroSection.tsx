@@ -44,12 +44,18 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-[#5C4B44] sm:text-xl">
-            {siteConfig.description}
+            {siteConfig.heroSupportingCopy}
           </p>
 
-          <div className="mt-8">
-            <Link href="/services" className="tk-pill verm big">
-              Explore Services &rarr;
+          <div className="mt-8 flex flex-wrap items-center gap-6">
+            <Link href="#divisions" className="tk-pill verm big">
+              Explore Our Capabilities &rarr;
+            </Link>
+            <Link
+              href="/contact"
+              className="font-mono-tech text-xs uppercase tracking-widest text-[#342722] underline decoration-[#8E1B22]/50 underline-offset-4 transition-colors hover:text-[#8E1B22]"
+            >
+              Start a Conversation &rarr;
             </Link>
           </div>
         </motion.div>

@@ -6,30 +6,28 @@ export function DivisionsSection() {
   return (
     <section
       id="divisions"
-      aria-label="Core Divisions"
-      className="py-20 lg:py-28"
+      aria-label="Official Company Divisions"
+      className="border-t border-[var(--border-subtle)] bg-[#F8F4EC] py-20 lg:py-24"
     >
       <div className="tk-wrap">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="tk-eyebrow">Three Core Divisions</p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-bold text-[#342722]">
-              Focused engineering across three disciplines.
-            </h2>
-          </div>
-          <Link href="/services" className="tk-btn self-start md:self-auto">
-            View services &rarr;
-          </Link>
+        <div className="max-w-2xl">
+          <p className="tk-eyebrow">Official Divisions</p>
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-bold text-[#342722]">
+            Three divisions, unified by engineering rigor.
+          </h2>
+          <p className="mt-3 font-body text-base text-[#5C4B44]">
+            Every product and client engagement at THEKOLLI Technologies is anchored in our three core divisions.
+          </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {divisionsData.map((div) => (
             <article
               key={div.id}
-              className="flex flex-col justify-between border border-[#342722]/20 bg-[#FDFBF7] p-8 transition-colors hover:border-[#8E1B22]"
+              className="tk-liquid-glass flex flex-col justify-between rounded-[28px] p-8 transition-colors hover:border-[#8E1B22]/40"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#342722]/15 pb-4">
+                <div className="flex items-center justify-between border-b border-[#342722]/10 pb-4">
                   <span className="font-mono-tech text-xs font-medium text-[#8E1B22]">
                     DIVISION {div.index}
                   </span>
@@ -39,7 +37,7 @@ export function DivisionsSection() {
                 <h3 className="mt-6 font-display text-2xl font-bold text-[#342722]">
                   {div.title}
                 </h3>
-                <p className="mt-2 font-mono-tech text-xs text-[#B77A50]">
+                <p className="mt-2 font-mono-tech text-xs text-[#8E1B22]">
                   {div.subtitle}
                 </p>
                 <p className="mt-4 font-body text-sm leading-relaxed text-[#5C4B44]">

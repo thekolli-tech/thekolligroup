@@ -39,17 +39,20 @@ export function ProductShowcaseSection() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
-                Proprietary Software
+                Proprietary Products &middot; {siteConfig.products.status}
               </span>
-              <h2 className="mt-3 font-display text-[clamp(2.8rem,6.5vw,5.2rem)] font-extrabold leading-[0.95] text-[#342722]">
+              <h2 className="mt-3 font-display text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[0.98] text-[#342722]">
                 {siteConfig.products.headline}
               </h2>
               <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-[#342722]/85">
                 {siteConfig.products.summary}
               </p>
+              <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-[#342722]/80">
+                {siteConfig.products.subSummary}
+              </p>
               <div className="mt-8">
                 <Link href="/products" className="tk-pill verm big">
-                  Products &rarr;
+                  Explore Products &rarr;
                 </Link>
               </div>
             </div>

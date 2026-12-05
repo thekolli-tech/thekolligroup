@@ -18,9 +18,17 @@ export function ContactForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus("error");
       setErrorMessage("Please complete your name, email, and message.");
+      return;
+    }
+
+    if (!emailPattern.test(formData.email.trim())) {
+      setStatus("error");
+      setErrorMessage("Please enter a valid email address.");
       return;
     }
 
@@ -71,6 +79,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      noValidate
       className="tk-liquid-glass rounded-3xl p-8 md:p-10 space-y-6"
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
@@ -165,7 +174,7 @@ export function ContactForm() {
                 {service.number}. {service.title}
               </option>
             ))}
-            <option value="Products (Launching Soon)">Products (Launching Soon)</option>
+            <option value="Products (Coming Soon)">Products (Coming Soon)</option>
           </select>
         </div>
       </div>

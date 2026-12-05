@@ -2,58 +2,57 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { servicesCatalog, type ServiceOffering } from "@/config/capabilities";
+import { servicesCatalog, type OfficialDivision } from "@/config/capabilities";
 
-const CATEGORIES: Array<"All" | ServiceOffering["category"]> = [
+const DIVISIONS: Array<"All" | OfficialDivision> = [
   "All",
-  "AI & Intelligence",
-  "Software & Cloud",
-  "Security & Infrastructure",
-  "Growth & Digital",
+  "Enterprise Software",
+  "Artificial Intelligence",
+  "Cybersecurity",
 ];
 
 export default function ServicesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | ServiceOffering["category"]
+  const [selectedDivision, setSelectedDivision] = useState<
+    "All" | OfficialDivision
   >("All");
 
   const filteredServices =
-    selectedCategory === "All"
+    selectedDivision === "All"
       ? servicesCatalog
-      : servicesCatalog.filter((s) => s.category === selectedCategory);
+      : servicesCatalog.filter((s) => s.division === selectedDivision);
 
   return (
-    <div className="py-20 lg:py-28">
+    <div className="bg-[#F8F4EC] py-20 lg:py-28">
       <div className="tk-wrap">
         {/* Header */}
         <div className="max-w-3xl">
           <p className="tk-eyebrow">Technology Services</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold">
-            Services we offer.
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#342722]">
+            Services we deliver.
           </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed opacity-85">
-            From AI strategy, custom agents, and RAG systems to full-stack software, cybersecurity, cloud infrastructure, and digital growth—engineered as one coherent practice.
+          <p className="mt-6 font-body text-lg leading-relaxed text-[#5C4B44]">
+            Our three official divisions—Enterprise Software, Artificial Intelligence, and Cybersecurity—represent what THEKOLLI specializes in. Below are the specific services organizations can engage us to deliver.
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Division Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter services by category"
+          aria-label="Filter services by official division"
           className="mt-10 flex flex-wrap gap-2.5 border-b border-[var(--border-subtle)] pb-8"
         >
-          {CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat;
+          {DIVISIONS.map((div) => {
+            const active = selectedDivision === div;
             return (
               <button
-                key={cat}
+                key={div}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedCategory(cat)}
-                className={`tk-pill ${active ? "verm" : ""}`}
+                onClick={() => setSelectedDivision(div)}
+                className={`tk-pill cursor-pointer ${active ? "verm" : ""}`}
               >
-                {cat === "All" ? "All Services" : cat}
+                {div === "All" ? "All Divisions" : div}
               </button>
             );
           })}
@@ -73,16 +72,16 @@ export default function ServicesPage() {
                     {service.number}
                   </span>
                   <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B77A50]">
-                    {service.category}
+                    {service.division}
                   </span>
                 </div>
-                <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight">
+                <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight text-[#342722]">
                   {service.title}
                 </h2>
               </div>
 
               <div className="lg:col-span-7">
-                <ul className="space-y-2.5 font-body text-base leading-relaxed opacity-90">
+                <ul className="space-y-2.5 font-body text-base leading-relaxed text-[#5C4B44]">
                   {service.items.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-3">
                       <span
@@ -98,17 +97,23 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-[var(--ink)] bg-[var(--bg2)]/35 p-8 md:flex-row md:items-center lg:p-12">
-          <div>
-            <p className="tk-eyebrow">Start an Engagement</p>
-            <h3 className="mt-2 font-display text-3xl font-bold">
-              Tell us what you need built, automated, or secured.
-            </h3>
+        <div className="mt-14 rounded-[28px] bg-[#342722] p-8 text-[#F8F4EC] sm:p-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C5963E]">
+                Direct Engagement
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                Ready to scope an engagement?
+              </h2>
+              <p className="mt-2 font-body text-sm text-[#D9B99B]">
+                Share your requirements and our team will respond directly.
+              </p>
+            </div>
+            <Link href="/contact" className="tk-pill verm big self-start md:self-auto">
+              Start a Conversation &rarr;
+            </Link>
           </div>
-          <Link href="/contact" className="tk-pill verm big shrink-0">
-            Start a conversation &rarr;
-          </Link>
         </div>
       </div>
     </div>

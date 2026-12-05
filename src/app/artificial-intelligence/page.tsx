@@ -1,58 +1,96 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
-import { divisionsData } from "@/config/capabilities";
+import { DivisionPageView, type DivisionPageData } from "@/components/sections/DivisionPageView";
 
-const division = divisionsData[1];
+const data: DivisionPageData = {
+  index: "02",
+  id: "artificial-intelligence",
+  title: "Artificial Intelligence",
+  subtitle: "Applied intelligence with deterministic boundaries.",
+  positioning:
+    "Our Artificial Intelligence division builds practical AI-powered applications, intelligent automation workflows, and domain-grounded agent systems that integrate cleanly into real business operations.",
+  capabilities: [
+    {
+      title: "Applied AI Engineering",
+      detail: "Production-grade LLM and machine learning integrations engineered for accuracy, latency, and cost control.",
+    },
+    {
+      title: "AI-Powered Applications",
+      detail: "User-facing assistants, document intelligence tools, and adaptive software interfaces.",
+    },
+    {
+      title: "Intelligent Automation",
+      detail: "Automated triage, extraction, summarization, and approval routing across business workflows.",
+    },
+    {
+      title: "AI Agents",
+      detail: "Tool-using and multi-agent systems with explicit guardrails, structured outputs, and human oversight.",
+    },
+    {
+      title: "Business Process Intelligence",
+      detail: "Source-grounded RAG knowledge systems and operational analytics across internal documents and data.",
+    },
+    {
+      title: "AI Integration",
+      detail: "Embedding intelligence safely into existing enterprise software, databases, and helpdesk pipelines.",
+    },
+  ],
+  problemsAddressed: [
+    {
+      problem: "Repetitive manual document and ticket processing",
+      solution: "Structured extraction and routing pipelines that reduce manual review while preserving audit trails.",
+    },
+    {
+      problem: "Unreliable AI prototypes that fail in production",
+      solution: "Deterministic validation, evaluation harnesses, and fallback paths designed for real workloads.",
+    },
+    {
+      problem: "Organizational knowledge locked in scattered files",
+      solution: "Private, access-controlled RAG assistants grounded in verified internal policies and records.",
+    },
+    {
+      problem: "Unclear AI ROI and disconnected experiments",
+      solution: "Targeted feasibility planning and architecture aligned directly with measurable operational workflows.",
+    },
+  ],
+  engineeringApproach: [
+    {
+      step: "01",
+      title: "Use-Case & Feasibility Assessment",
+      detail: "Identifying workflows where AI creates measurable leverage without introducing unnecessary risk.",
+    },
+    {
+      step: "02",
+      title: "Grounded Architecture & Guardrails",
+      detail: "Combining retrieval, structured tool calling, and human-in-the-loop checkpoints.",
+    },
+    {
+      step: "03",
+      title: "Evaluation & Cost Optimization",
+      detail: "Continuous quality checks, latency tuning, and model selection matched to workload complexity.",
+    },
+  ],
+  engagementAreas: [
+    "AI strategy and technical feasibility planning",
+    "Custom AI agents and workflow automation",
+    "Private RAG and enterprise knowledge assistants",
+    "AI integration into existing software platforms",
+    "Multimodal and predictive intelligence features",
+  ],
+  ctaLabel: "Discuss Applied AI",
+  nextDivision: {
+    label: "Next: Cybersecurity",
+    href: "/cybersecurity",
+  },
+};
 
 export const metadata: Metadata = constructMetadata({
-  title: division.title,
-  description: division.description,
-  path: division.href,
+  title: data.title,
+  description: data.positioning,
+  path: "/artificial-intelligence",
 });
 
 export default function ArtificialIntelligencePage() {
-  return (
-    <div className="py-20 lg:py-28">
-      <div className="tk-wrap">
-        <div className="max-w-3xl">
-          <p className="tk-eyebrow">Division {division.index}</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#342722]">
-            {division.title}
-          </h1>
-          <p className="mt-4 font-mono-tech text-sm text-[#B77A50]">
-            {division.subtitle}
-          </p>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#5C4B44]">
-            {division.description}
-          </p>
-        </div>
-
-        <div className="my-14 h-px bg-[var(--border-subtle)]" />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {division.capabilities.map((cap, idx) => (
-            <div key={cap} className="border border-[#342722]/20 bg-[#FDFBF7] p-8">
-              <span className="font-mono-tech text-xs text-[#8E1B22]">
-                0{idx + 1}
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-bold text-[#342722]">
-                {cap}
-              </h2>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-wrap gap-4">
-          <Link href="/contact" className="tk-btn tk-btn-primary tk-btn-lg">
-            Discuss Applied AI &rarr;
-          </Link>
-          <Link href="/cybersecurity" className="tk-btn tk-btn-lg">
-            Next: Cybersecurity
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+  return <DivisionPageView data={data} />;
 }

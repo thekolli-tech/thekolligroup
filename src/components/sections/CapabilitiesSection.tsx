@@ -5,119 +5,69 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { disciplinesData } from "@/config/capabilities";
 
-/**
- * Generates an SVG horizontal jigsaw edge from (x1, y) to (x2, y).
- * Positive `depth` protrudes downward (+y); negative protrudes upward (-y).
- */
-function hTab(x1: number, x2: number, y: number, depth: number): string {
-  const dir = x2 > x1 ? 1 : -1;
-  const mx = (x1 + x2) / 2;
-  const n = 13 * dir;
-  const b = 22 * dir;
-  return [
-    `L ${mx - n} ${y}`,
-    `C ${mx - n + 3 * dir} ${y + depth * 0.35}, ${mx - b} ${y + depth * 0.22}, ${mx - b} ${y + depth * 0.66}`,
-    `C ${mx - b} ${y + depth * 1.08}, ${mx + b} ${y + depth * 1.08}, ${mx + b} ${y + depth * 0.66}`,
-    `C ${mx + b} ${y + depth * 0.22}, ${mx + n - 3 * dir} ${y + depth * 0.35}, ${mx + n} ${y}`,
-    `L ${x2} ${y}`,
-  ].join(" ");
+const CX = 250;
+const CY = 250;
+const R_INNER = 84;
+const R_OUTER = 204;
+const R_TEXT = 146;
+const GAP_DEG = 3.2;
+
+function toRad(deg: number): number {
+  return (deg * Math.PI) / 180;
+}
+
+function polar(r: number, deg: number): { x: number; y: number } {
+  const rad = toRad(deg);
+  return {
+    x: Number((CX + r * Math.cos(rad)).toFixed(2)),
+    y: Number((CY + r * Math.sin(rad)).toFixed(2)),
+  };
 }
 
 /**
- * Generates an SVG vertical jigsaw edge from (x, y1) to (x, y2).
- * Positive `depth` protrudes right (+x); negative protrudes left (-x).
+ * Builds an annular sector path with an interlocking step notch on the leading edge
+ * and a matching tab on the trailing edge so the 5 sectors visibly lock together.
  */
-function vTab(x: number, y1: number, y2: number, depth: number): string {
-  const dir = y2 > y1 ? 1 : -1;
-  const my = (y1 + y2) / 2;
-  const n = 13 * dir;
-  const b = 22 * dir;
+function buildSectorPath(startDeg: number, endDeg: number): string {
+  const a1 = startDeg + GAP_DEG / 2;
+  const a2 = endDeg - GAP_DEG / 2;
+  const rMid = (R_INNER + R_OUTER) / 2;
+  const tabDeg = 5.5;
+
+  const pOuterStart = polar(R_OUTER, a1);
+  const pOuterEnd = polar(R_OUTER, a2);
+
+  // Trailing edge (a2) steps outward (+tabDeg) in the middle band
+  const pTrailMidOut = polar(rMid + 14, a2);
+  const pTrailTabOut = polar(rMid + 14, a2 + tabDeg);
+  const pTrailTabIn = polar(rMid - 14, a2 + tabDeg);
+  const pTrailMidIn = polar(rMid - 14, a2);
+
+  const pInnerEnd = polar(R_INNER, a2);
+  const pInnerStart = polar(R_INNER, a1);
+
+  // Leading edge (a1) steps inward (+tabDeg) to receive the previous sector's tab
+  const pLeadMidIn = polar(rMid - 14, a1);
+  const pLeadNotchIn = polar(rMid - 14, a1 + tabDeg);
+  const pLeadNotchOut = polar(rMid + 14, a1 + tabDeg);
+  const pLeadMidOut = polar(rMid + 14, a1);
+
   return [
-    `L ${x} ${my - n}`,
-    `C ${x + depth * 0.35} ${my - n + 3 * dir}, ${x + depth * 0.22} ${my - b}, ${x + depth * 0.66} ${my - b}`,
-    `C ${x + depth * 1.08} ${my - b}, ${x + depth * 1.08} ${my + b}, ${x + depth * 0.66} ${my + b}`,
-    `C ${x + depth * 0.22} ${my + b}, ${x + depth * 0.35} ${my + n - 3 * dir}, ${x} ${my + n}`,
-    `L ${x} ${y2}`,
+    `M ${pOuterStart.x} ${pOuterStart.y}`,
+    `A ${R_OUTER} ${R_OUTER} 0 0 1 ${pOuterEnd.x} ${pOuterEnd.y}`,
+    `L ${pTrailMidOut.x} ${pTrailMidOut.y}`,
+    `L ${pTrailTabOut.x} ${pTrailTabOut.y}`,
+    `L ${pTrailTabIn.x} ${pTrailTabIn.y}`,
+    `L ${pTrailMidIn.x} ${pTrailMidIn.y}`,
+    `L ${pInnerEnd.x} ${pInnerEnd.y}`,
+    `A ${R_INNER} ${R_INNER} 0 0 0 ${pInnerStart.x} ${pInnerStart.y}`,
+    `L ${pLeadMidIn.x} ${pLeadMidIn.y}`,
+    `L ${pLeadNotchIn.x} ${pLeadNotchIn.y}`,
+    `L ${pLeadNotchOut.x} ${pLeadNotchOut.y}`,
+    `L ${pLeadMidOut.x} ${pLeadMidOut.y}`,
+    "Z",
   ].join(" ");
 }
-
-const R = 24; // Outer puzzle board corner radius
-const D = 22; // Jigsaw tab depth
-
-const PUZZLE_PIECES = [
-  {
-    // 01: Top-Left (0..240, 0..170)
-    path: [
-      `M ${R} 0`,
-      `L 240 0`,
-      vTab(240, 0, 170, D),
-      hTab(240, 0, 170, D),
-      `L 0 ${R}`,
-      `Q 0 0 ${R} 0 Z`,
-    ].join(" "),
-    cx: 112,
-    cy: 85,
-    origin: "112px 85px",
-  },
-  {
-    // 02: Top-Right (240..480, 0..170)
-    path: [
-      `M 240 0`,
-      `L ${480 - R} 0`,
-      `Q 480 0 480 ${R}`,
-      `L 480 170`,
-      hTab(480, 240, 170, D),
-      vTab(240, 170, 0, D),
-      `Z`,
-    ].join(" "),
-    cx: 368,
-    cy: 85,
-    origin: "368px 85px",
-  },
-  {
-    // 03: Mid-Left (0..240, 170..340)
-    path: [
-      `M 0 170`,
-      hTab(0, 240, 170, D),
-      vTab(240, 170, 340, D),
-      hTab(240, 0, 340, D),
-      `Z`,
-    ].join(" "),
-    cx: 112,
-    cy: 262,
-    origin: "112px 262px",
-  },
-  {
-    // 04: Mid-Right (240..480, 170..340)
-    path: [
-      `M 240 170`,
-      hTab(240, 480, 170, D),
-      `L 480 340`,
-      hTab(480, 240, 340, D),
-      vTab(240, 340, 170, D),
-      `Z`,
-    ].join(" "),
-    cx: 368,
-    cy: 262,
-    origin: "368px 262px",
-  },
-  {
-    // 05: Bottom-Full (0..480, 340..510)
-    path: [
-      `M 0 340`,
-      hTab(0, 240, 340, D),
-      hTab(240, 480, 340, D),
-      `L 480 ${510 - R}`,
-      `Q 480 510 ${480 - R} 510`,
-      `L ${R} 510`,
-      `Q 0 510 0 ${510 - R}`,
-      `Z`,
-    ].join(" "),
-    cx: 240,
-    cy: 432,
-    origin: "240px 432px",
-  },
-];
 
 function DisciplineMotif({ patternClass, active }: { patternClass: string; active: boolean }) {
   const stroke = active ? "#C5963E" : "#8E1B22";
@@ -172,11 +122,40 @@ export function CapabilitiesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const current = disciplinesData[activeIndex];
 
-  // Paint inactive puzzle pieces first, then the active piece on top
+  // 5 radial sectors, 72 deg each, starting with 01 centered at top (-90 deg)
+  const sectors = disciplinesData.map((d, i) => {
+    const centerDeg = -90 + i * 72;
+    const startDeg = centerDeg - 36;
+    const endDeg = centerDeg + 36;
+    const textPos = polar(R_TEXT, centerDeg);
+    const rad = toRad(centerDeg);
+    const offsetX = Number((Math.cos(rad) * 11).toFixed(2));
+    const offsetY = Number((Math.sin(rad) * 11).toFixed(2));
+    return {
+      d,
+      i,
+      centerDeg,
+      path: buildSectorPath(startDeg, endDeg),
+      textPos,
+      offsetX,
+      offsetY,
+    };
+  });
+
+  // Paint inactive sectors first, active sector on top
   const renderOrder = [
-    ...disciplinesData.map((d, i) => ({ d, i })).filter(({ i }) => i !== activeIndex),
-    { d: disciplinesData[activeIndex], i: activeIndex },
+    ...sectors.filter((s) => s.i !== activeIndex),
+    sectors[activeIndex],
   ];
+
+  // Precision degree ticks around the outer perimeter (every 12 degrees = 30 ticks)
+  const ticks = Array.from({ length: 30 }, (_, idx) => {
+    const deg = idx * 12;
+    const isMajor = idx % 6 === 0;
+    const p1 = polar(isMajor ? 216 : 220, deg);
+    const p2 = polar(228, deg);
+    return { idx, p1, p2, isMajor };
+  });
 
   return (
     <section
@@ -186,102 +165,170 @@ export function CapabilitiesSection() {
     >
       <div className="tk-wrap">
         <div className="max-w-3xl">
-          <p className="tk-eyebrow">Capabilities</p>
+          <p className="tk-eyebrow">Service Capabilities</p>
           <h2 className="mt-2 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-[#342722]">
-            Five disciplines, one weave.
+            Five capabilities, one weave.
           </h2>
           <p className="mt-3 font-body text-base text-[#5C4B44] md:text-lg">
-            Select any puzzle piece to inspect how our engineering, intelligence, security, and advisory practices interlock.
+            Rotate through the architectural dial to inspect how our engineering, intelligence, security, and advisory practices interlock across our three divisions.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Interactive 5-Piece Interlocking Jigsaw Puzzle */}
+        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Interactive 5-Sector Architectural Astrolabe Dial */}
           <div className="lg:col-span-5">
             <svg
-              viewBox="-6 -6 492 522"
+              viewBox="0 0 500 500"
               role="tablist"
-              aria-label="Engineering Disciplines Puzzle"
-              className="mx-auto w-full max-w-[460px] overflow-visible select-none"
+              aria-label="Engineering Capabilities Dial"
+              className="mx-auto w-full max-w-[440px] select-none overflow-visible"
             >
-              {renderOrder.map(({ d, i }) => {
-                const geom = PUZZLE_PIECES[i];
-                const isOn = i === activeIndex;
+              {/* Outer Architectural Calibration Ring */}
+              <circle
+                cx={CX}
+                cy={CY}
+                r={228}
+                fill="none"
+                stroke="#342722"
+                strokeOpacity="0.16"
+                strokeWidth="1"
+                strokeDasharray="3 5"
+              />
+              {ticks.map((t) => (
+                <line
+                  key={t.idx}
+                  x1={t.p1.x}
+                  y1={t.p1.y}
+                  x2={t.p2.x}
+                  y2={t.p2.y}
+                  stroke={t.isMajor ? "#8E1B22" : "#342722"}
+                  strokeOpacity={t.isMajor ? 0.55 : 0.22}
+                  strokeWidth={t.isMajor ? 1.5 : 1}
+                />
+              ))}
+
+              {/* 5 Interlocking Radial Sectors */}
+              {renderOrder.map((s) => {
+                const isOn = s.i === activeIndex;
                 return (
                   <g
-                    key={d.id}
+                    key={s.d.id}
                     role="tab"
                     aria-selected={isOn}
-                    aria-label={`${d.index} ${d.title}`}
+                    aria-label={`${s.d.index} ${s.d.title}`}
                     tabIndex={0}
-                    onClick={() => setActiveIndex(i)}
+                    onClick={() => setActiveIndex(s.i)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        setActiveIndex(i);
+                        setActiveIndex(s.i);
                       }
                     }}
                     style={{
-                      transformOrigin: geom.origin,
-                      transform: isOn ? "translateY(-4px) scale(1.025)" : "translateY(0) scale(1)",
-                      transition: "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      transform: isOn
+                        ? `translate(${s.offsetX}px, ${s.offsetY}px)`
+                        : "translate(0px, 0px)",
+                      transition: "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)",
                       cursor: "pointer",
                       outline: "none",
                     }}
                   >
                     <path
-                      d={geom.path}
+                      d={s.path}
                       fill={isOn ? "#342722" : "#F8F4EC"}
-                      fillOpacity={isOn ? 1 : 0.9}
-                      stroke={isOn ? "#C5963E" : "#D9B99B"}
-                      strokeWidth={isOn ? 3.5 : 5}
+                      fillOpacity={isOn ? 1 : 0.92}
+                      stroke={isOn ? "#C5963E" : "#342722"}
+                      strokeOpacity={isOn ? 1 : 0.16}
+                      strokeWidth={isOn ? 2.5 : 1.2}
                       strokeLinejoin="round"
                     />
                     <text
-                      x={geom.cx}
-                      y={geom.cy - 18}
+                      x={s.textPos.x}
+                      y={s.textPos.y - 7}
                       textAnchor="middle"
                       fill={isOn ? "#C5963E" : "#8E1B22"}
-                      fontSize="12"
+                      fontSize="11"
                       fontFamily="var(--font-mono-tech), monospace"
-                      letterSpacing="2"
+                      letterSpacing="1.8"
                     >
-                      {d.index}
+                      {s.d.index}
                     </text>
                     <text
-                      x={geom.cx}
-                      y={geom.cy + 10}
+                      x={s.textPos.x}
+                      y={s.textPos.y + 13}
                       textAnchor="middle"
                       fill={isOn ? "#F8F4EC" : "#342722"}
-                      fontSize={i === 4 ? "20" : "18"}
+                      fontSize="15"
                       fontWeight="700"
                       fontFamily="var(--font-display), sans-serif"
                     >
-                      {i === 4 ? "IT Consulting & Business" : d.shortLabel}
-                    </text>
-                    <text
-                      x={geom.cx}
-                      y={geom.cy + 32}
-                      textAnchor="middle"
-                      fill={isOn ? "#D9B99B" : "#5C4B44"}
-                      fontSize="11"
-                      fontFamily="var(--font-mono-tech), monospace"
-                    >
-                      {isOn ? "Selected Piece" : "Click to inspect"}
+                      {s.d.shortLabel}
                     </text>
                   </g>
                 );
               })}
+
+              {/* Central Architectural Core Hub */}
+              <circle
+                cx={CX}
+                cy={CY}
+                r={68}
+                fill="#342722"
+                stroke="#C5963E"
+                strokeWidth="2"
+              />
+              <circle
+                cx={CX}
+                cy={CY}
+                r={58}
+                fill="none"
+                stroke="#F8F4EC"
+                strokeOpacity="0.16"
+                strokeWidth="1"
+              />
+              <text
+                x={CX}
+                y={CY - 12}
+                textAnchor="middle"
+                fill="#C5963E"
+                fontSize="10"
+                fontFamily="var(--font-mono-tech), monospace"
+                letterSpacing="2.4"
+              >
+                ACTIVE
+              </text>
+              <text
+                x={CX}
+                y={CY + 14}
+                textAnchor="middle"
+                fill="#F8F4EC"
+                fontSize="22"
+                fontWeight="700"
+                fontFamily="var(--font-display), sans-serif"
+              >
+                {current.index} / 05
+              </text>
+              <text
+                x={CX}
+                y={CY + 32}
+                textAnchor="middle"
+                fill="#D9B99B"
+                fontSize="9.5"
+                fontFamily="var(--font-mono-tech), monospace"
+                letterSpacing="1.5"
+              >
+                {current.shortLabel.toUpperCase()}
+              </text>
             </svg>
           </div>
 
-          {/* Active Puzzle Piece Detail Stage */}
+          {/* Active Capability Detail Stage */}
           <div className="lg:col-span-7">
             <div className="rounded-[28px] bg-[#342722] p-7 text-[#F8F4EC] shadow-2xl sm:p-9 lg:p-11">
               <div className="flex items-center justify-between border-b border-[#F8F4EC]/12 pb-4">
                 <div className="flex items-center gap-3">
                   <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C5963E]">
-                    Piece {current.index}
+                    Capability {current.index}
                   </span>
                   <span className="h-1 w-1 rounded-full bg-[#C5963E]" />
                   <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D9B99B]">

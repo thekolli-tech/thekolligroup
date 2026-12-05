@@ -10,7 +10,9 @@ export const siteConfig = {
   positioning: "Global technology company",
   businessModel: "Hybrid — proprietary products and technology services",
   description:
-    "THEKOLLI Technologies is an independent global technology company combining enterprise software, artificial intelligence, cybersecurity, and digital growth into one cohesive engineering practice.",
+    "THEKOLLI Technologies is a global technology company building proprietary technology products and delivering enterprise software, artificial intelligence, and cybersecurity solutions for a global market.",
+  heroSupportingCopy:
+    "We engineer enterprise software, artificial intelligence and cybersecurity solutions to help businesses build, operate and evolve.",
   metadataYear: "2026",
   logoPath: "/brand/thekolli-logo.png",
 
@@ -36,12 +38,14 @@ export const siteConfig = {
     x: "https://x.com/thekolli",
   },
 
-  // Products status
+  // Products status (Day 2: Coming Soon, no internal product disclosure)
   products: {
-    status: "Launching Soon",
-    headline: "Launching Soon.",
+    status: "COMING SOON",
+    headline: "Something new is being engineered.",
     summary:
-      "Our proprietary software products are currently in development. Details will be shared as they are ready for release.",
+      "We are developing a portfolio of proprietary technology products designed to solve meaningful business and technology challenges.",
+    subSummary:
+      "Our next chapter is taking shape. More details will be revealed soon.",
   },
 } as const;
 

@@ -36,15 +36,15 @@ export function Navbar() {
 
   return (
     <>
-      <div className="sticky top-3 z-40 px-4">
-        <header className="tk-liquid-glass mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 rounded-full px-5">
+      <div className="sticky top-3 z-40 px-3 sm:px-4">
+        <header className="tk-liquid-glass mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 sm:gap-4 rounded-full px-3.5 sm:px-5">
           {/* Transparent Burgundy & Gold K Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 no-underline shrink-0"
+            className="flex items-center gap-2 no-underline shrink-0"
             aria-label={`${siteConfig.legalName} home`}
           >
-            <BrandLogo className="w-[54px]" priority showTechnologies />
+            <BrandLogo className="w-[44px] sm:w-[54px]" priority showTechnologies />
           </Link>
 
           {/* Desktop Navigation */}
@@ -84,7 +84,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="tk-menu-drawer"
               aria-label="Open full navigation"
-              className="tk-pill"
+              className="tk-pill !px-3.5 sm:!px-5 !text-xs sm:!text-sm"
             >
               Want more?
             </button>

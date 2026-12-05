@@ -156,9 +156,15 @@ export const divisionsData: DivisionItem[] = [
   },
 ];
 
+export type OfficialDivision =
+  | "Enterprise Software"
+  | "Artificial Intelligence"
+  | "Cybersecurity";
+
 export interface ServiceOffering {
   number: string;
   title: string;
+  division: OfficialDivision;
   category: "AI & Intelligence" | "Software & Cloud" | "Growth & Digital" | "Security & Infrastructure";
   items: string[];
 }
@@ -167,6 +173,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "01",
     title: "AI Strategy, Consulting & Product Planning",
+    division: "Artificial Intelligence",
     category: "AI & Intelligence",
     items: [
       "AI strategy, opportunity assessment and implementation roadmaps",
@@ -178,6 +185,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "02",
     title: "Custom AI Agents & Multi-Agent Systems",
+    division: "Artificial Intelligence",
     category: "AI & Intelligence",
     items: [
       "Custom AI agents for business operations and customer-facing workflows",
@@ -189,6 +197,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "03",
     title: "AI Automation & Business Process Automation",
+    division: "Artificial Intelligence",
     category: "AI & Intelligence",
     items: [
       "Workflow automation across business applications, teams and data sources",
@@ -200,6 +209,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "04",
     title: "Custom LLM Development, RAG & Knowledge Systems",
+    division: "Artificial Intelligence",
     category: "AI & Intelligence",
     items: [
       "Custom large language model (LLM) application development and fine-tuning",
@@ -211,6 +221,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "05",
     title: "AI-Powered Software & Application Development",
+    division: "Enterprise Software",
     category: "Software & Cloud",
     items: [
       "Custom software and enterprise application development",
@@ -223,6 +234,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "06",
     title: "Multimodal AI, Computer Vision & Predictive Intelligence",
+    division: "Artificial Intelligence",
     category: "AI & Intelligence",
     items: [
       "Computer vision for image and video analysis",
@@ -234,6 +246,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "07",
     title: "Enterprise AI Integration & Legacy Modernization",
+    division: "Enterprise Software",
     category: "Software & Cloud",
     items: [
       "AI integration with existing enterprise software and databases",
@@ -245,6 +258,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "08",
     title: "AI Security, Testing & Responsible AI",
+    division: "Cybersecurity",
     category: "Security & Infrastructure",
     items: [
       "AI security reviews, vulnerability assessments and red-team testing",
@@ -256,6 +270,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "09",
     title: "Private AI Infrastructure, Cloud & Model Optimization",
+    division: "Cybersecurity",
     category: "Security & Infrastructure",
     items: [
       "Private AI deployment and infrastructure planning",
@@ -267,6 +282,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "10",
     title: "Website, Web Application & Mobile Development",
+    division: "Enterprise Software",
     category: "Software & Cloud",
     items: [
       "Corporate websites, landing pages and e-commerce websites",
@@ -278,6 +294,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "11",
     title: "Digital Marketing, SEO & GEO",
+    division: "Enterprise Software",
     category: "Growth & Digital",
     items: [
       "Search Engine Optimization (SEO) and technical SEO",
@@ -290,6 +307,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "12",
     title: "IT Infrastructure, Integration & Technical Support",
+    division: "Cybersecurity",
     category: "Security & Infrastructure",
     items: [
       "IT infrastructure planning, setup and management",
@@ -302,6 +320,7 @@ export const servicesCatalog: ServiceOffering[] = [
   {
     number: "13",
     title: "Cybersecurity, Privacy & Compliance Support",
+    division: "Cybersecurity",
     category: "Security & Infrastructure",
     items: [
       "Cybersecurity assessments and security audits",
