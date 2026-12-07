@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
@@ -48,15 +49,16 @@ export function ProductShowcaseSection() {
               <div>
                 <div className="flex items-center justify-between border-b border-[#22D3EE]/15 pb-5">
                   <div className="flex items-center gap-3">
-                    <DomainKIcon variant="technologies" className="h-10 w-10" />
-                    <div>
-                      <span className="block font-display text-sm font-bold tracking-[0.16em] text-[#F1F5F9]">
-                        THEKOLLI TECH
-                      </span>
-                      <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#22D3EE]">
-                        A THEKOLLI GROUP Product
-                      </span>
-                    </div>
+                    <Image
+                      src="/brand/thekolli-technologies-logo.png"
+                      alt="THEKOLLI Technologies"
+                      width={120}
+                      height={80}
+                      className="h-10 w-auto object-contain"
+                    />
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#22D3EE]">
+                      A THEKOLLI GROUP Product
+                    </span>
                   </div>
                   <span className="rounded-full border border-[#22D3EE]/30 bg-[#0B1324] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#22D3EE]">
                     Technology

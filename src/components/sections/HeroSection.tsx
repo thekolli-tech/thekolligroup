@@ -48,8 +48,8 @@ export function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <Link href="#divisions" className="tk-pill verm big">
-              Explore Our Capabilities &rarr;
+            <Link href="#ecosystem" className="tk-pill verm big">
+              Explore Our Brands &rarr;
             </Link>
             <Link
               href="/contact"

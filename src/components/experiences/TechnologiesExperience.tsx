@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
-import { DomainKIcon } from "@/components/brand/DomainKIcon";
+import { servicesCatalog, type OfficialDivision } from "@/config/capabilities";
 
 const TECH_DIVISIONS = [
   {
@@ -37,9 +38,19 @@ const TECH_DIVISIONS = [
   },
 ];
 
+const SERVICE_FILTERS: Array<"All" | OfficialDivision> = [
+  "All",
+  "Enterprise Software",
+  "Artificial Intelligence",
+  "Cybersecurity",
+];
+
 export function TechnologiesExperience() {
   const heroRef = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const [selectedDivision, setSelectedDivision] = useState<
+    "All" | OfficialDivision
+  >("All");
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -50,28 +61,32 @@ export function TechnologiesExperience() {
   const prismScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 48]);
 
+  const filteredServices =
+    selectedDivision === "All"
+      ? servicesCatalog
+      : servicesCatalog.filter((s) => s.division === selectedDivision);
+
   return (
     <div className="min-h-screen bg-[#060B14] text-[#F1F5F9] selection:bg-[#22D3EE] selection:text-[#060B14]">
-      {/* Standalone THEKOLLI TECH Header */}
+      {/* Standalone THEKOLLI TECHNOLOGIES Header */}
       <div className="sticky top-0 z-40 border-b border-[#22D3EE]/15 bg-[#060B14]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/products/technologies"
             className="flex items-center gap-3 no-underline"
           >
-            <DomainKIcon variant="technologies" className="h-9 w-9" />
-            <div>
-              <span className="block font-display text-sm font-bold tracking-[0.16em] text-[#F1F5F9]">
-                THEKOLLI TECH
-              </span>
-              <span className="block font-mono-tech text-[9px] uppercase tracking-[0.22em] text-[#22D3EE]">
-                A THEKOLLI GROUP Product
-              </span>
-            </div>
+            <Image
+              src="/brand/thekolli-technologies-logo.png"
+              alt="THEKOLLI Technologies logo"
+              width={120}
+              height={80}
+              priority
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           <nav
-            aria-label="THEKOLLI TECH Navigation"
+            aria-label="THEKOLLI Technologies Navigation"
             className="hidden items-center gap-7 md:flex"
           >
             <a
@@ -81,17 +96,17 @@ export function TechnologiesExperience() {
               Divisions
             </a>
             <a
+              href="#services"
+              className="font-mono-tech text-xs text-[#94A3B8] no-underline transition-colors hover:text-[#22D3EE]"
+            >
+              Services
+            </a>
+            <a
               href="#architecture"
               className="font-mono-tech text-xs text-[#94A3B8] no-underline transition-colors hover:text-[#22D3EE]"
             >
               Architecture
             </a>
-            <Link
-              href="/services"
-              className="font-mono-tech text-xs text-[#94A3B8] no-underline transition-colors hover:text-[#22D3EE]"
-            >
-              Services
-            </Link>
             <Link
               href="/"
               className="font-mono-tech text-xs text-[#818CF8] no-underline transition-colors hover:text-[#F1F5F9]"
@@ -117,7 +132,7 @@ export function TechnologiesExperience() {
         </div>
       </div>
 
-      {/* Immersive Full-Viewport Hero with Sculptural 3D-Perspective Geometric Lattice */}
+      {/* Immersive Hero with Sculptural 3D-Perspective Geometric Lattice */}
       <section
         ref={heroRef}
         className="relative overflow-hidden border-b border-[#22D3EE]/12 bg-[#060B14] py-20 lg:py-32"
@@ -133,7 +148,7 @@ export function TechnologiesExperience() {
             <div className="inline-flex items-center gap-2.5 rounded-full border border-[#22D3EE]/30 bg-[#0B1324] px-4 py-1.5">
               <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#22D3EE]">
-                THEKOLLI TECH &middot; A THEKOLLI GROUP Product
+                THEKOLLI TECHNOLOGIES &middot; A THEKOLLI GROUP Product
               </span>
             </div>
 
@@ -142,22 +157,22 @@ export function TechnologiesExperience() {
             </h1>
 
             <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-[#94A3B8]">
-              Precision enterprise software, applied artificial intelligence, and cybersecurity engineered as one coherent systems practice.
+              Precision enterprise software, applied artificial intelligence, cybersecurity, and technology services engineered as one coherent systems practice.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <a
-                href="#divisions"
+                href="#services"
                 className="rounded-full bg-[#22D3EE] px-7 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#060B14] no-underline transition-colors hover:bg-[#67E8F9]"
               >
-                Explore Divisions &rarr;
+                Explore Software Services &rarr;
               </a>
-              <Link
-                href="/services"
+              <a
+                href="#divisions"
                 className="font-mono-tech text-xs uppercase tracking-widest text-[#818CF8] underline decoration-[#818CF8]/40 underline-offset-4 hover:text-[#F1F5F9]"
               >
-                View Service Catalog &rarr;
-              </Link>
+                Core Divisions &rarr;
+              </a>
             </div>
           </motion.div>
 
@@ -169,7 +184,7 @@ export function TechnologiesExperience() {
                   ? undefined
                   : { rotate: prismRotate, scale: prismScale }
               }
-              className="relative flex w-full max-w-[380px] items-center justify-center rounded-[32px] border border-[#22D3EE]/25 bg-[#0B1324] p-10 shadow-2xl"
+              className="relative flex w-full max-w-[390px] items-center justify-center rounded-[32px] border border-[#22D3EE]/25 bg-[#0B1324] p-10 shadow-2xl"
             >
               <svg
                 viewBox="0 0 280 280"
@@ -177,7 +192,6 @@ export function TechnologiesExperience() {
                 fill="none"
                 aria-hidden="true"
               >
-                {/* Isometric Octahedral / Cubic Wireframe Lattice */}
                 <polygon
                   points="140,20 244,80 244,200 140,260 36,200 36,80"
                   stroke="#22D3EE"
@@ -196,17 +210,21 @@ export function TechnologiesExperience() {
                 <circle cx="140" cy="140" r="46" stroke="#22D3EE" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="4 4" />
               </svg>
               <div className="absolute flex flex-col items-center">
-                <DomainKIcon variant="technologies" className="h-20 w-20" />
-                <span className="mt-2 font-mono-tech text-[10px] uppercase tracking-[0.28em] text-[#22D3EE]">
-                  THEKOLLI TECH
-                </span>
+                <Image
+                  src="/brand/thekolli-technologies-logo.png"
+                  alt="THEKOLLI Technologies"
+                  width={260}
+                  height={175}
+                  priority
+                  className="w-44 sm:w-48 h-auto object-contain"
+                />
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Dark Section: Three Technology Divisions */}
+      {/* Three Technology Divisions */}
       <section id="divisions" className="bg-[#0B1324] py-24 lg:py-28">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <motion.div
@@ -269,6 +287,83 @@ export function TechnologiesExperience() {
         </div>
       </section>
 
+      {/* Full Software & Technology Services Catalog (Lives in THEKOLLI Technologies) */}
+      <section id="services" className="border-t border-[#22D3EE]/15 bg-[#060B14] py-24 lg:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <p className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#22D3EE]">
+              Technology &amp; Software Services
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold text-[#F1F5F9]">
+              Services we deliver.
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-[#94A3B8]">
+              Explore our engineering, artificial intelligence, software, cybersecurity, and digital infrastructure offerings organized across our three core divisions.
+            </p>
+          </div>
+
+          {/* Division Filter Pills */}
+          <div
+            role="tablist"
+            aria-label="Filter software services by division"
+            className="mt-10 flex flex-wrap gap-2.5 border-b border-[#22D3EE]/15 pb-8"
+          >
+            {SERVICE_FILTERS.map((div) => {
+              const active = selectedDivision === div;
+              return (
+                <button
+                  key={div}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedDivision(div)}
+                  className={`rounded-full px-5 py-2 font-mono-tech text-xs transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#22D3EE] font-semibold text-[#060B14]"
+                      : "border border-[#22D3EE]/25 bg-[#0B1324] text-[#94A3B8] hover:border-[#22D3EE]/60 hover:text-[#F1F5F9]"
+                  }`}
+                >
+                  {div === "All" ? "All Services" : div}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Services Grid */}
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {filteredServices.map((service) => (
+              <article
+                key={service.number}
+                className="rounded-[24px] border border-[#22D3EE]/18 bg-[#0B1324] p-7 sm:p-8"
+              >
+                <div className="flex items-center justify-between border-b border-[#22D3EE]/12 pb-4">
+                  <span className="font-mono-tech text-xs font-medium text-[#22D3EE]">
+                    {service.number}
+                  </span>
+                  <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#818CF8]">
+                    {service.division}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-xl font-bold text-[#F1F5F9] sm:text-2xl">
+                  {service.title}
+                </h3>
+                <ul className="mt-4 space-y-2.5 font-body text-sm leading-relaxed text-[#94A3B8]">
+                  {service.items.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#22D3EE]"
+                      />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Editorial Dark-to-Light Contrast Section: Systems Architecture */}
       <section
         id="architecture"
@@ -313,10 +408,16 @@ export function TechnologiesExperience() {
       {/* Standalone Footer */}
       <footer className="border-t border-[#22D3EE]/15 bg-[#060B14] py-12">
         <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div className="flex items-center gap-3">
-            <DomainKIcon variant="technologies" className="h-7 w-7" />
+          <div className="flex items-center gap-4">
+            <Image
+              src="/brand/thekolli-technologies-logo.png"
+              alt="THEKOLLI Technologies"
+              width={100}
+              height={66}
+              className="h-9 w-auto object-contain"
+            />
             <span className="font-mono-tech text-xs text-[#94A3B8]">
-              THEKOLLI TECH &mdash; A THEKOLLI GROUP Product
+              A THEKOLLI GROUP Product
             </span>
           </div>
           <div className="flex items-center gap-6 font-mono-tech text-xs">
