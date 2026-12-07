@@ -34,7 +34,7 @@ export function ProductShowcaseSection() {
         </motion.div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Independent Brand 1: THEKOLLI TECH */}
+          {/* Independent Brand 1: THEKOLLI TECHNOLOGIES (Pure Black + Cyan/Teal) */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -43,10 +43,10 @@ export function ProductShowcaseSection() {
           >
             <Link
               href="/products/technologies"
-              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#22D3EE]/30 bg-[#060B14] p-8 text-[#F1F5F9] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
+              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#00E5DF]/30 bg-[#000000] p-8 text-[#FFFFFF] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#22D3EE]/15 pb-5">
+                <div className="flex items-center justify-between border-b border-[#00E5DF]/20 pb-5">
                   <div className="flex items-center gap-3">
                     <Image
                       src="/brand/thekolli-technologies-logo.png"
@@ -55,35 +55,35 @@ export function ProductShowcaseSection() {
                       height={80}
                       className="h-10 w-auto object-contain"
                     />
-                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#22D3EE]">
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#00E5DF]">
                       A THEKOLLI GROUP Product
                     </span>
                   </div>
-                  <span className="rounded-full border border-[#22D3EE]/30 bg-[#0B1324] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#22D3EE]">
+                  <span className="rounded-full border border-[#00E5DF]/35 bg-[#0A0A0A] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#00E5DF]">
                     Technology
                   </span>
                 </div>
 
-                <h3 className="mt-8 font-display text-3xl font-bold text-[#F1F5F9] sm:text-4xl">
+                <h3 className="mt-8 font-display text-3xl font-bold text-[#FFFFFF] sm:text-4xl">
                   Software, AI &amp; Cybersecurity.
                 </h3>
-                <p className="mt-3 font-body text-base leading-relaxed text-[#94A3B8]">
+                <p className="mt-3 font-body text-base leading-relaxed text-[#A3A3A3]">
                   Precision enterprise platforms, applied artificial intelligence, and security-by-design systems built for global scale.
                 </p>
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-[#22D3EE]/15 pt-5">
-                <span className="font-mono-tech text-xs text-[#818CF8]">
+              <div className="mt-10 flex items-center justify-between border-t border-[#00E5DF]/15 pt-5">
+                <span className="font-mono-tech text-xs text-[#00E5DF]">
                   Enter THEKOLLI TECH
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#22D3EE] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#060B14] transition-transform group-hover:translate-x-1">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#00E5DF] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#000000] transition-transform group-hover:translate-x-1">
                   Open Experience &rarr;
                 </span>
               </div>
             </Link>
           </motion.div>
 
-          {/* Independent Brand 2: ARANYA */}
+          {/* Independent Brand 2: ARANYA (Off-White + Forest Green + Gold) */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -92,10 +92,10 @@ export function ProductShowcaseSection() {
           >
             <Link
               href="/products/aranya"
-              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#1B3B2B]/20 bg-[#FAF6EE] p-8 text-[#1B3B2B] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
+              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#0D3B26]/18 bg-[#F9F7F2] p-8 text-[#0D3B26] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#1B3B2B]/15 pb-5">
+                <div className="flex items-center justify-between border-b border-[#0D3B26]/14 pb-5">
                   <div className="flex items-center gap-3">
                     <Image
                       src="/brand/aranya-logo.png"
@@ -104,28 +104,28 @@ export function ProductShowcaseSection() {
                       height={80}
                       className="h-11 w-auto object-contain"
                     />
-                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C26D4A]">
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B59449]">
                       A THEKOLLI GROUP Product
                     </span>
                   </div>
-                  <span className="rounded-full border border-[#1B3B2B]/20 bg-[#F1E9DA] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#1B3B2B]">
+                  <span className="rounded-full border border-[#0D3B26]/20 bg-[#F2EFE6] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#0D3B26]">
                     Botanical Care
                   </span>
                 </div>
 
-                <h3 className="mt-8 font-display text-3xl font-bold text-[#1B3B2B] sm:text-4xl">
+                <h3 className="mt-8 font-display text-3xl font-bold text-[#0D3B26] sm:text-4xl">
                   Rooted in Nature. Made for You.
                 </h3>
-                <p className="mt-3 font-body text-base leading-relaxed text-[#465E4F]">
+                <p className="mt-3 font-body text-base leading-relaxed text-[#385742]">
                   An Indian botanical beauty and personal care house uniting natural heritage with contemporary international luxury.
                 </p>
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-[#1B3B2B]/15 pt-5">
-                <span className="font-mono-tech text-xs text-[#4A7C59]">
+              <div className="mt-10 flex items-center justify-between border-t border-[#0D3B26]/14 pt-5">
+                <span className="font-mono-tech text-xs text-[#4B7351]">
                   Enter ARANYA
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#FAF6EE] transition-transform group-hover:translate-x-1">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#0D3B26] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#F9F7F2] transition-transform group-hover:translate-x-1">
                   Open Experience &rarr;
                 </span>
               </div>
