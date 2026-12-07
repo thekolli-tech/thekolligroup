@@ -2,13 +2,13 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "framer-motion";
-import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
 const BOTANICAL_PILLARS = [
   {
@@ -61,15 +61,14 @@ export function AranyaExperience() {
             href="/products/aranya"
             className="flex items-center gap-3 no-underline"
           >
-            <DomainKIcon variant="aranya" className="h-9 w-9" />
-            <div>
-              <span className="block font-display text-sm font-bold tracking-[0.22em] text-[#1B3B2B]">
-                ARANYA
-              </span>
-              <span className="block font-mono-tech text-[9px] uppercase tracking-[0.22em] text-[#C26D4A]">
-                A THEKOLLI GROUP Product
-              </span>
-            </div>
+            <Image
+              src="/brand/aranya-logo.png"
+              alt="THEKOLLI's ARANYA logo"
+              width={120}
+              height={80}
+              priority
+              className="h-11 w-auto object-contain"
+            />
           </Link>
 
           <nav
@@ -220,11 +219,15 @@ export function AranyaExperience() {
                   />
                 </motion.svg>
 
-                <DomainKIcon variant="aranya" className="mt-2 h-12 w-12" />
-                <span className="mt-3 font-display text-xl font-bold tracking-[0.22em] text-[#1B3B2B]">
-                  ARANYA
-                </span>
-                <span className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C26D4A]">
+                <Image
+                  src="/brand/aranya-logo.png"
+                  alt="THEKOLLI's ARANYA"
+                  width={260}
+                  height={175}
+                  priority
+                  className="mt-3 w-48 sm:w-52 h-auto object-contain"
+                />
+                <span className="mt-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#C26D4A]">
                   A THEKOLLI GROUP Product
                 </span>
               </div>
@@ -341,10 +344,16 @@ export function AranyaExperience() {
       {/* Standalone Footer */}
       <footer className="border-t border-[#1B3B2B]/15 bg-[#F1E9DA] py-12">
         <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div className="flex items-center gap-3">
-            <DomainKIcon variant="aranya" className="h-7 w-7" />
+          <div className="flex items-center gap-4">
+            <Image
+              src="/brand/aranya-logo.png"
+              alt="THEKOLLI's ARANYA"
+              width={100}
+              height={66}
+              className="h-9 w-auto object-contain"
+            />
             <span className="font-mono-tech text-xs text-[#465E4F]">
-              ARANYA &mdash; A THEKOLLI GROUP Product &middot; Botanical Beauty &amp; Personal Care
+              A THEKOLLI GROUP Product &middot; Botanical Beauty &amp; Personal Care
             </span>
           </div>
           <div className="flex items-center gap-6 font-mono-tech text-xs">

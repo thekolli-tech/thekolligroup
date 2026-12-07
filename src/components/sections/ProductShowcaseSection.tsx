@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
 export function ProductShowcaseSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -98,15 +97,16 @@ export function ProductShowcaseSection() {
               <div>
                 <div className="flex items-center justify-between border-b border-[#1B3B2B]/15 pb-5">
                   <div className="flex items-center gap-3">
-                    <DomainKIcon variant="aranya" className="h-10 w-10" />
-                    <div>
-                      <span className="block font-display text-sm font-bold tracking-[0.2em] text-[#1B3B2B]">
-                        ARANYA
-                      </span>
-                      <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C26D4A]">
-                        A THEKOLLI GROUP Product
-                      </span>
-                    </div>
+                    <Image
+                      src="/brand/aranya-logo.png"
+                      alt="THEKOLLI's ARANYA"
+                      width={120}
+                      height={80}
+                      className="h-11 w-auto object-contain"
+                    />
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C26D4A]">
+                      A THEKOLLI GROUP Product
+                    </span>
                   </div>
                   <span className="rounded-full border border-[#1B3B2B]/20 bg-[#F1E9DA] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#1B3B2B]">
                     Botanical Care

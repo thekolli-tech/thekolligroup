@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
 export const metadata: Metadata = constructMetadata({
   title: "Products & Brands — THEKOLLI GROUP",
@@ -90,15 +89,16 @@ export default function ProductsPage() {
             <div>
               <div className="flex items-center justify-between border-b border-[#1B3B2B]/15 pb-5">
                 <div className="flex items-center gap-3">
-                  <DomainKIcon variant="aranya" className="h-10 w-10" />
-                  <div>
-                    <span className="block font-display text-sm font-bold tracking-[0.18em] text-[#1B3B2B]">
-                      ARANYA
-                    </span>
-                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#4A7C59]">
-                      A THEKOLLI GROUP Product
-                    </span>
-                  </div>
+                  <Image
+                    src="/brand/aranya-logo.png"
+                    alt="THEKOLLI's ARANYA"
+                    width={120}
+                    height={80}
+                    className="h-11 w-auto object-contain"
+                  />
+                  <span className="block font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#4A7C59]">
+                    A THEKOLLI GROUP Product
+                  </span>
                 </div>
                 <span className="rounded-full border border-[#1B3B2B]/20 bg-[#1B3B2B]/8 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#1B3B2B]">
                   Botanical Care
