@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
-  createInquirySchema,
-  INQUIRY_CONFIRMATION_BODY,
-  INQUIRY_CONFIRMATION_TITLE,
+  CONTACT_CONFIRMATION_BODY,
+  CONTACT_CONFIRMATION_TITLE,
+  contactSubmissionSchema,
   INQUIRY_TYPES,
   type InquiryTypeOption,
-} from "@/lib/inquiries";
+} from "@/lib/contact";
 
 interface FormState {
   fullName: string;
@@ -39,7 +39,6 @@ export function ContactForm() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -59,7 +58,7 @@ export function ContactForm() {
     if (isSubmitting) return;
 
     setFormError("");
-    const parsed = createInquirySchema.safeParse(formData);
+    const parsed = contactSubmissionSchema.safeParse(formData);
     if (!parsed.success) {
       const nextErrors: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
@@ -77,7 +76,7 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/v1/inquiries", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
@@ -87,7 +86,6 @@ export function ContactForm() {
         success?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
-        inquiry?: { referenceCode?: string };
       };
 
       if (!res.ok || !data.success) {
@@ -96,16 +94,15 @@ export function ContactForm() {
         }
         setFormError(
           data.error ||
-            "We could not record your inquiry right now. Please try again."
+            "We could not deliver your enquiry right now. Please try again."
         );
         return;
       }
 
-      setSubmittedRef(data.inquiry?.referenceCode ?? null);
       setIsSuccess(true);
     } catch {
       setFormError(
-        "Unable to reach the inquiry service. Please check your connection and try again."
+        "Unable to reach the contact service. Please check your connection and try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -120,24 +117,18 @@ export function ContactForm() {
         className="tk-liquid-glass rounded-3xl p-8 md:p-10"
       >
         <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
-          Inquiry Confirmed
+          Enquiry Sent
         </span>
         <h3 className="mt-2 font-display text-3xl font-bold text-[#342722]">
-          {INQUIRY_CONFIRMATION_TITLE}
+          {CONTACT_CONFIRMATION_TITLE}
         </h3>
         <p className="mt-3 font-body text-base leading-relaxed text-[#5C4B44]">
-          {INQUIRY_CONFIRMATION_BODY}
+          {CONTACT_CONFIRMATION_BODY}
         </p>
-        {submittedRef && (
-          <p className="mt-4 font-mono-tech text-xs text-[#8E1B22]">
-            Reference ID: {submittedRef}
-          </p>
-        )}
         <button
           type="button"
           onClick={() => {
             setIsSuccess(false);
-            setSubmittedRef(null);
             setFormData(INITIAL_STATE);
             setFieldErrors({});
             setFormError("");

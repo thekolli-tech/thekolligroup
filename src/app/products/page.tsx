@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import { BrandLogo } from "@/components/brand/BrandLogo";
+import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Products — Coming Soon",
+  title: "Products & Brands — THEKOLLI GROUP",
   description:
-    "Something new is being engineered at THEKOLLI Technologies. Proprietary technology products coming soon.",
+    "Explore THEKOLLI Technologies and ARANYA by THEKOLLI GROUP — dedicated ventures under THEKOLLI GROUP.",
   path: "/products",
 });
 
@@ -20,120 +20,109 @@ export default function ProductsPage() {
           <div className="inline-flex items-center gap-2.5 rounded-full border border-[#8E1B22]/25 bg-[#8E1B22]/6 px-4 py-1.5">
             <span className="h-2 w-2 rounded-full bg-[#C5963E]" aria-hidden="true" />
             <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-[#8E1B22]">
-              {siteConfig.products.status}
+              {siteConfig.legalName} &middot; Brands &amp; Products
             </span>
           </div>
 
-          <h1 className="mt-6 font-display text-[clamp(2.6rem,6.5vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#342722]">
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,6.5vw,5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#342722]">
             {siteConfig.products.headline}
           </h1>
           <p className="mt-6 font-body text-lg leading-relaxed text-[#5C4B44] sm:text-xl">
             {siteConfig.products.summary}
           </p>
           <p className="mt-3 font-body text-base leading-relaxed text-[#5C4B44]">
-            {siteConfig.products.subSummary}
+            Select a dedicated destination below to enter its standalone brand experience.
           </p>
         </div>
 
         <div className="my-14 h-px bg-[var(--border-subtle)]" />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Abstract Architectural Composition */}
-          <div className="rounded-[32px] bg-[#342722] p-8 text-[#F8F4EC] shadow-2xl md:p-12 lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F8F4EC]/12 pb-5">
-              <span className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#C5963E]">
-                {siteConfig.products.status}
-              </span>
-              <span className="font-mono-tech text-xs text-[#D9B99B]">
-                {siteConfig.legalName}
-              </span>
-            </div>
-
-            <div className="my-10 flex flex-col items-center justify-center py-6">
-              <div className="relative flex items-center justify-center">
-                <svg
-                  viewBox="0 0 280 200"
-                  className="h-44 w-64 sm:h-48 sm:w-72"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <rect
-                    x="18"
-                    y="18"
-                    width="244"
-                    height="164"
-                    rx="18"
-                    stroke="#C5963E"
-                    strokeOpacity="0.35"
-                    strokeWidth="1"
-                  />
-                  <rect
-                    x="44"
-                    y="38"
-                    width="192"
-                    height="124"
-                    rx="12"
-                    stroke="#F8F4EC"
-                    strokeOpacity="0.16"
-                    strokeWidth="1"
-                  />
-                  <line x1="18" y1="100" x2="262" y2="100" stroke="#C5963E" strokeOpacity="0.18" strokeWidth="1" />
-                  <line x1="140" y1="18" x2="140" y2="182" stroke="#C5963E" strokeOpacity="0.18" strokeWidth="1" />
-                  <circle cx="140" cy="100" r="38" stroke="#8E1B22" strokeWidth="1.5" />
-                </svg>
-                <div className="absolute flex items-center justify-center rounded-2xl bg-[#F8F4EC] px-6 py-4 shadow-lg">
-                  <BrandLogo className="w-20" />
+        {/* Dedicated Brand Portals */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* Portal 1: THEKOLLI TECHNOLOGIES */}
+          <Link
+            href="/products/technologies"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[32px] border border-[#22D3EE]/30 bg-[#060B14] p-8 text-[#F1F5F9] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1 sm:p-10"
+          >
+            <div>
+              <div className="flex items-center justify-between border-b border-[#22D3EE]/20 pb-5">
+                <div className="flex items-center gap-3">
+                  <DomainKIcon variant="technologies" className="h-10 w-10" />
+                  <div>
+                    <span className="block font-display text-sm font-bold tracking-[0.14em] text-[#F1F5F9]">
+                      THEKOLLI TECH
+                    </span>
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#22D3EE]">
+                      A THEKOLLI GROUP Product
+                    </span>
+                  </div>
                 </div>
+                <span className="rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#22D3EE]">
+                  Tech Brand
+                </span>
               </div>
+
+              <h2 className="mt-8 font-display text-3xl font-bold text-[#F1F5F9] sm:text-4xl">
+                THEKOLLI TECH
+              </h2>
+              <p className="mt-3 font-body text-base leading-relaxed text-[#94A3B8]">
+                Enterprise Software, Artificial Intelligence, and Cybersecurity engineered for modern global organizations.
+              </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 border-t border-[#F8F4EC]/12 pt-5 text-center">
-              <div className="rounded-xl border border-[#F8F4EC]/10 bg-[#F8F4EC]/5 px-3 py-3">
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#C5963E]">
-                  Division 01
-                </span>
-                <p className="mt-1 font-display text-xs font-semibold text-[#F8F4EC]">
-                  Enterprise Software
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#F8F4EC]/10 bg-[#F8F4EC]/5 px-3 py-3">
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#C5963E]">
-                  Division 02
-                </span>
-                <p className="mt-1 font-display text-xs font-semibold text-[#F8F4EC]">
-                  Artificial Intelligence
-                </p>
-              </div>
-              <div className="rounded-xl border border-[#F8F4EC]/10 bg-[#F8F4EC]/5 px-3 py-3">
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#C5963E]">
-                  Division 03
-                </span>
-                <p className="mt-1 font-display text-xs font-semibold text-[#F8F4EC]">
-                  Cybersecurity
-                </p>
-              </div>
+            <div className="mt-10 flex items-center justify-between border-t border-[#22D3EE]/15 pt-5">
+              <span className="font-mono-tech text-xs text-[#818CF8]">
+                Dedicated Technology Website
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#22D3EE] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#060B14] transition-transform group-hover:translate-x-1">
+                Open Technologies &rarr;
+              </span>
             </div>
-          </div>
+          </Link>
 
-          <div className="space-y-6 lg:col-span-5">
-            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
-              Proprietary Products
-            </p>
-            <h2 className="font-display text-3xl font-bold text-[#342722]">
-              Built with architectural precision.
-            </h2>
-            <p className="font-body text-base leading-relaxed text-[#5C4B44]">
-              Our product engineering effort draws directly from our three core divisions—combining resilient software architecture, applied intelligence, and security-by-design.
-            </p>
-            <p className="font-body text-base leading-relaxed text-[#5C4B44]">
-              While our upcoming products remain in private development, you can reach out directly to express interest or discuss enterprise engagements.
-            </p>
-            <div className="pt-2">
-              <Link href="/contact" className="tk-pill verm big">
-                Stay Informed &rarr;
-              </Link>
+          {/* Portal 2: ARANYA BY THEKOLLI GROUP */}
+          <Link
+            href="/products/aranya"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[32px] border border-[#1B3B2B]/25 bg-[#FAF6EE] p-8 text-[#1B3B2B] shadow-xl no-underline transition-transform duration-300 hover:-translate-y-1 sm:p-10"
+          >
+            <div>
+              <div className="flex items-center justify-between border-b border-[#1B3B2B]/15 pb-5">
+                <div className="flex items-center gap-3">
+                  <DomainKIcon variant="aranya" className="h-10 w-10" />
+                  <div>
+                    <span className="block font-display text-sm font-bold tracking-[0.18em] text-[#1B3B2B]">
+                      ARANYA
+                    </span>
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#4A7C59]">
+                      A THEKOLLI GROUP Product
+                    </span>
+                  </div>
+                </div>
+                <span className="rounded-full border border-[#1B3B2B]/20 bg-[#1B3B2B]/8 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#1B3B2B]">
+                  Botanical Care
+                </span>
+              </div>
+
+              <h2 className="mt-8 font-display text-3xl font-bold text-[#1B3B2B] sm:text-4xl">
+                ARANYA
+              </h2>
+              <p className="mt-1 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#B59449]">
+                ROOTED IN NATURE. MADE FOR YOU.
+              </p>
+              <p className="mt-3 font-body text-base leading-relaxed text-[#465E4F]">
+                Botanical Beauty &amp; Personal Care crafted with pure plant-derived formulations and mindful simplicity.
+              </p>
             </div>
-          </div>
+
+            <div className="mt-10 flex items-center justify-between border-t border-[#1B3B2B]/15 pt-5">
+              <span className="font-mono-tech text-xs text-[#4A7C59]">
+                Botanical Beauty &amp; Personal Care
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#FAF6EE] transition-transform group-hover:translate-x-1">
+                Open ARANYA &rarr;
+              </span>
+            </div>
+          </Link>
         </div>
       </div>
     </div>

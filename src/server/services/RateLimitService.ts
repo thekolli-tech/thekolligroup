@@ -1,5 +1,16 @@
 import crypto from "crypto";
-import { db } from "@/lib/db";
+
+interface BucketEntry {
+  timestamps: number[];
+}
+
+const globalRateStore = globalThis as unknown as {
+  __tkContactThrottleStore?: Map<string, BucketEntry>;
+};
+
+const store =
+  globalRateStore.__tkContactThrottleStore ??
+  (globalRateStore.__tkContactThrottleStore = new Map<string, BucketEntry>());
 
 export function hashIpAddress(ip: string): string {
   return crypto.createHash("sha256").update(ip).digest("hex").slice(0, 24);
@@ -22,83 +33,23 @@ export interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
-export interface RateLimitStoreAdapter {
-  incrementBucket(
-    key: string,
-    now: Date,
-    windowMs: number
-  ): Promise<{ count: number; expiresAt: Date }>;
-  cleanupExpired(now: Date): Promise<number>;
-}
-
-const prismaRateLimitAdapter: RateLimitStoreAdapter = {
-  async incrementBucket(key: string, now: Date, windowMs: number) {
-    const nextExpiresAt = new Date(now.getTime() + windowMs);
-    const rows = await db.$queryRaw<Array<{ count: number; expiresAt: Date }>>`
-      INSERT INTO "RateLimitBucket" ("key", "count", "windowStart", "expiresAt", "updatedAt")
-      VALUES (${key}, 1, ${now}, ${nextExpiresAt}, ${now})
-      ON CONFLICT ("key") DO UPDATE SET
-        "count" = CASE
-          WHEN "RateLimitBucket"."expiresAt" <= ${now} THEN 1
-          ELSE "RateLimitBucket"."count" + 1
-        END,
-        "windowStart" = CASE
-          WHEN "RateLimitBucket"."expiresAt" <= ${now} THEN ${now}
-          ELSE "RateLimitBucket"."windowStart"
-        END,
-        "expiresAt" = CASE
-          WHEN "RateLimitBucket"."expiresAt" <= ${now} THEN ${nextExpiresAt}
-          ELSE "RateLimitBucket"."expiresAt"
-        END,
-        "updatedAt" = ${now}
-      RETURNING "count", "expiresAt";
-    `;
-
-    const row = rows[0];
-    return {
-      count: Number(row?.count ?? 1),
-      expiresAt: row?.expiresAt ? new Date(row.expiresAt) : nextExpiresAt,
-    };
-  },
-
-  async cleanupExpired(now: Date) {
-    const result = await db.rateLimitBucket.deleteMany({
-      where: { expiresAt: { lte: now } },
-    });
-    return result.count;
-  },
-};
-
-let activeAdapter: RateLimitStoreAdapter = prismaRateLimitAdapter;
-
-export function setRateLimitAdapterForTest(
-  adapter: RateLimitStoreAdapter | null
-): void {
-  activeAdapter = adapter ?? prismaRateLimitAdapter;
-}
-
-export async function checkRateLimit(
+export function checkRateLimit(
   key: string,
   maxRequests = 5,
-  windowMs = 15 * 60 * 1000,
-  now = new Date()
-): Promise<RateLimitResult> {
-  // Opportunistic expired-bucket cleanup (~5% of requests) to keep table compact without extra cron
-  if (Math.random() < 0.05) {
-    void activeAdapter.cleanupExpired(now).catch(() => {});
-  }
+  windowMs = 15 * 60 * 1000
+): RateLimitResult {
+  const now = Date.now();
+  const cutoff = now - windowMs;
+  const entry = store.get(key) ?? { timestamps: [] };
+  entry.timestamps = entry.timestamps.filter((t) => t > cutoff);
 
-  const { count, expiresAt } = await activeAdapter.incrementBucket(
-    key,
-    now,
-    windowMs
-  );
-
-  if (count > maxRequests) {
+  if (entry.timestamps.length >= maxRequests) {
+    const oldest = entry.timestamps[0] ?? now;
     const retryAfterSeconds = Math.max(
       1,
-      Math.ceil((expiresAt.getTime() - now.getTime()) / 1000)
+      Math.ceil((oldest + windowMs - now) / 1000)
     );
+    store.set(key, entry);
     return {
       allowed: false,
       remaining: 0,
@@ -106,15 +57,15 @@ export async function checkRateLimit(
     };
   }
 
+  entry.timestamps.push(now);
+  store.set(key, entry);
   return {
     allowed: true,
-    remaining: Math.max(0, maxRequests - count),
+    remaining: Math.max(0, maxRequests - entry.timestamps.length),
     retryAfterSeconds: 0,
   };
 }
 
-export async function cleanupExpiredRateLimits(
-  now = new Date()
-): Promise<number> {
-  return activeAdapter.cleanupExpired(now);
+export function resetRateLimitStore(): void {
+  store.clear();
 }

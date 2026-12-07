@@ -7,7 +7,11 @@ import { Footer } from "./Footer";
 export function ConditionalFooter() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/app")) {
+  if (
+    pathname?.startsWith("/app") ||
+    pathname?.startsWith("/products/technologies") ||
+    pathname?.startsWith("/products/aranya")
+  ) {
     return null;
   }
 

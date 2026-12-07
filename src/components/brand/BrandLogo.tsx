@@ -6,17 +6,19 @@ interface BrandLogoProps {
   className?: string;
   priority?: boolean;
   showTechnologies?: boolean;
+  sublabel?: string;
   technologiesLayout?: "inline" | "stacked";
 }
 
 /**
- * Official THEKOLLI Technologies Master Brand Logo
+ * Official THEKOLLI GROUP Master Brand Logo
  * Uses the transparent-background burgundy-and-gold K PNG with zero box or backdrop.
  */
 export function BrandLogo({
   className = "w-24",
   priority = false,
   showTechnologies = false,
+  sublabel = "Group",
   technologiesLayout = "inline",
 }: BrandLogoProps) {
   if (!showTechnologies) {
@@ -48,7 +50,7 @@ export function BrandLogo({
           />
         </div>
         <span className="mt-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#5C4B44]">
-          Technologies
+          {sublabel}
         </span>
       </div>
     );
@@ -68,7 +70,7 @@ export function BrandLogo({
       </div>
       <span className="h-4 sm:h-5 w-px bg-[#342722]/20" aria-hidden="true" />
       <span className="font-mono-tech text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.26em] text-[#5C4B44]">
-        Technologies
+        {sublabel}
       </span>
     </div>
   );

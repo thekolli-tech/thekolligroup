@@ -25,7 +25,6 @@ import {
   HelpCircle,
   Plus,
   ExternalLink,
-  Inbox,
 } from "lucide-react";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -230,17 +229,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
 
                 <div className="space-y-0.5">
-                  <Link
-                    href="/app/inquiries"
-                    className={`flex items-center gap-2.5 px-2.5 py-1.5 text-sm transition-colors ${
-                      pathname.startsWith("/app/inquiries")
-                        ? "bg-[#242424] text-[#FFFFFF]"
-                        : "text-[#242424] hover:bg-[#F5F5F5]"
-                    }`}
-                  >
-                    <Inbox className="h-4 w-4" />
-                    <span className="font-hand-heading text-base">Inquiries &amp; Leads</span>
-                  </Link>
                   <Link
                     href="/app/settings/organisation"
                     className={`flex items-center gap-2.5 px-2.5 py-1.5 text-sm transition-colors ${

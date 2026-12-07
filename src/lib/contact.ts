@@ -13,21 +13,6 @@ export const INQUIRY_TYPES = [
 
 export type InquiryTypeOption = (typeof INQUIRY_TYPES)[number];
 
-export const INQUIRY_STATUSES = [
-  "NEW",
-  "REVIEWING",
-  "CONTACTED",
-  "QUALIFIED",
-  "CONVERTED",
-  "CLOSED",
-  "SPAM",
-] as const;
-
-export type InquiryStatusValue = (typeof INQUIRY_STATUSES)[number];
-
-/**
- * Strips ASCII control characters (except newlines/tabs in messages) to prevent header/log injection.
- */
 export function sanitizeSingleLine(value: string): string {
   return value.replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -55,7 +40,7 @@ const optionalTrimmed = (max: number) =>
     .optional()
     .or(z.literal("").transform(() => undefined));
 
-export const createInquirySchema = z.object({
+export const contactSubmissionSchema = z.object({
   fullName: z
     .string({ required_error: "Full name is required." })
     .transform((v) => sanitizeSingleLine(v))
@@ -111,33 +96,8 @@ export const createInquirySchema = z.object({
   website: z.string().max(200).optional(), // Honeypot field
 });
 
-export type CreateInquiryInput = z.infer<typeof createInquirySchema>;
+export type ContactSubmissionInput = z.infer<typeof contactSubmissionSchema>;
 
-export const updateInquirySchema = z
-  .object({
-    status: z.enum(INQUIRY_STATUSES).optional(),
-    internalNotes: z
-      .string()
-      .transform((v) => sanitizeMultiline(v))
-      .pipe(z.string().max(5000, "Internal notes must be 5000 characters or fewer."))
-      .nullable()
-      .optional(),
-  })
-  .refine(
-    (data) => data.status !== undefined || data.internalNotes !== undefined,
-    { message: "At least one field (status or internalNotes) must be provided." }
-  );
-
-export type UpdateInquiryInput = z.infer<typeof updateInquirySchema>;
-
-export function generateInquiryReference(date = new Date()): string {
-  const y = date.getUTCFullYear();
-  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const d = String(date.getUTCDate()).padStart(2, "0");
-  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-  return `INQ-${y}${m}${d}-${rand}`;
-}
-
-export const INQUIRY_CONFIRMATION_TITLE = "Your inquiry has been received.";
-export const INQUIRY_CONFIRMATION_BODY =
+export const CONTACT_CONFIRMATION_TITLE = "Your inquiry has been received.";
+export const CONTACT_CONFIRMATION_BODY =
   "Thank you for contacting THEKOLLI Technologies. Our team will review your message and get in touch if further discussion is required.";

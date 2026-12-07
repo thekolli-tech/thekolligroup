@@ -1,75 +1,134 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
-import { BrandLogo } from "@/components/brand/BrandLogo";
+import { motion, useReducedMotion } from "framer-motion";
+import { DomainKIcon } from "@/components/brand/DomainKIcon";
 
 export function ProductShowcaseSection() {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
-    const rx = -((e.clientY - r.top) / r.height - 0.5) * 8;
-    el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-  };
-
-  const handlePointerLeave = () => {
-    const el = cardRef.current;
-    if (!el) return;
-    el.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
-  };
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
-      id="products"
-      aria-label="Products Launching Soon"
-      className="bg-[#B77A50] py-20 text-[#342722] lg:py-28"
+      id="ecosystem"
+      aria-label="THEKOLLI GROUP Brand Ecosystem"
+      className="bg-[#B77A50] py-24 text-[#342722] lg:py-32"
     >
       <div className="tk-wrap">
-        <div
-          ref={cardRef}
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-          className="tk-liquid-glass rounded-[32px] p-8 transition-transform duration-300 ease-out sm:p-12 lg:p-16"
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl"
         >
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
-                Proprietary Products &middot; {siteConfig.products.status}
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[0.98] text-[#342722]">
-                {siteConfig.products.headline}
-              </h2>
-              <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-[#342722]/85">
-                {siteConfig.products.summary}
-              </p>
-              <p className="mt-3 max-w-xl font-body text-base leading-relaxed text-[#342722]/80">
-                {siteConfig.products.subSummary}
-              </p>
-              <div className="mt-8">
-                <Link href="/products" className="tk-pill verm big">
-                  Explore Products &rarr;
-                </Link>
-              </div>
-            </div>
+          <p className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#F8F4EC]">
+            Our Brand Ecosystem
+          </p>
+          <h2 className="mt-3 font-display text-[clamp(2.4rem,5.5vw,4.4rem)] font-bold leading-[0.98] text-[#F8F4EC]">
+            Independent brands, one architectural standard.
+          </h2>
+          <p className="mt-5 font-body text-lg leading-relaxed text-[#F8F4EC]/90">
+            THEKOLLI GROUP builds and stewards distinct ventures—each operating with its own identity, craft, and dedicated digital experience.
+          </p>
+        </motion.div>
 
-            <div className="flex items-center justify-center lg:col-span-5">
-              <div className="w-full max-w-sm rounded-3xl border border-[#342722]/15 bg-[#F8F4EC]/75 p-8 text-center">
-                <BrandLogo className="mx-auto w-36" />
-                <div className="mt-6 space-y-2.5">
-                  <div className="mx-auto h-2 w-4/5 rounded-full bg-[#D9B99B]" />
-                  <div className="mx-auto h-2 w-3/5 rounded-full bg-[#D9B99B]" />
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* Independent Brand 1: THEKOLLI TECH */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              href="/products/technologies"
+              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#22D3EE]/30 bg-[#060B14] p-8 text-[#F1F5F9] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#22D3EE]/15 pb-5">
+                  <div className="flex items-center gap-3">
+                    <DomainKIcon variant="technologies" className="h-10 w-10" />
+                    <div>
+                      <span className="block font-display text-sm font-bold tracking-[0.16em] text-[#F1F5F9]">
+                        THEKOLLI TECH
+                      </span>
+                      <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#22D3EE]">
+                        A THEKOLLI GROUP Product
+                      </span>
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-[#22D3EE]/30 bg-[#0B1324] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#22D3EE]">
+                    Technology
+                  </span>
                 </div>
-                <p className="mt-6 font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
-                  {siteConfig.products.status}
+
+                <h3 className="mt-8 font-display text-3xl font-bold text-[#F1F5F9] sm:text-4xl">
+                  Software, AI &amp; Cybersecurity.
+                </h3>
+                <p className="mt-3 font-body text-base leading-relaxed text-[#94A3B8]">
+                  Precision enterprise platforms, applied artificial intelligence, and security-by-design systems built for global scale.
                 </p>
               </div>
-            </div>
-          </div>
+
+              <div className="mt-10 flex items-center justify-between border-t border-[#22D3EE]/15 pt-5">
+                <span className="font-mono-tech text-xs text-[#818CF8]">
+                  Enter THEKOLLI TECH
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#22D3EE] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#060B14] transition-transform group-hover:translate-x-1">
+                  Open Experience &rarr;
+                </span>
+              </div>
+            </Link>
+          </motion.div>
+
+          {/* Independent Brand 2: ARANYA */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              href="/products/aranya"
+              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#1B3B2B]/20 bg-[#FAF6EE] p-8 text-[#1B3B2B] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-[#1B3B2B]/15 pb-5">
+                  <div className="flex items-center gap-3">
+                    <DomainKIcon variant="aranya" className="h-10 w-10" />
+                    <div>
+                      <span className="block font-display text-sm font-bold tracking-[0.2em] text-[#1B3B2B]">
+                        ARANYA
+                      </span>
+                      <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C26D4A]">
+                        A THEKOLLI GROUP Product
+                      </span>
+                    </div>
+                  </div>
+                  <span className="rounded-full border border-[#1B3B2B]/20 bg-[#F1E9DA] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#1B3B2B]">
+                    Botanical Care
+                  </span>
+                </div>
+
+                <h3 className="mt-8 font-display text-3xl font-bold text-[#1B3B2B] sm:text-4xl">
+                  Rooted in Nature. Made for You.
+                </h3>
+                <p className="mt-3 font-body text-base leading-relaxed text-[#465E4F]">
+                  An Indian botanical beauty and personal care house uniting natural heritage with contemporary international luxury.
+                </p>
+              </div>
+
+              <div className="mt-10 flex items-center justify-between border-t border-[#1B3B2B]/15 pt-5">
+                <span className="font-mono-tech text-xs text-[#4A7C59]">
+                  Enter ARANYA
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#FAF6EE] transition-transform group-hover:translate-x-1">
+                  Open Experience &rarr;
+                </span>
+              </div>
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
