@@ -10,7 +10,7 @@ export function ConditionalFooter() {
   if (
     pathname?.startsWith("/app") ||
     pathname?.startsWith("/products/technologies") ||
-    pathname?.startsWith("/products/aranya")
+    pathname?.startsWith("/products/rituals")
   ) {
     return null;
   }

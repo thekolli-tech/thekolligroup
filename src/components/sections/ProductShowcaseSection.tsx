@@ -34,7 +34,7 @@ export function ProductShowcaseSection() {
         </motion.div>
 
         <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {/* Independent Brand 1: THEKOLLI TECHNOLOGIES (Pure Black + Cyan/Teal) */}
+          {/* Independent Brand 1: THEKOLLI TECHNOLOGIES */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -83,7 +83,7 @@ export function ProductShowcaseSection() {
             </Link>
           </motion.div>
 
-          {/* Independent Brand 2: ARANYA (Off-White + Forest Green + Gold) */}
+          {/* Independent Brand 2: THEKOLLI RITUALS */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -91,29 +91,34 @@ export function ProductShowcaseSection() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              href="/products/aranya"
-              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#0D3B26]/18 bg-[#F9F7F2] p-8 text-[#0D3B26] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
+              href="/products/rituals"
+              className="group flex h-full flex-col justify-between rounded-[32px] border border-[#193B25]/18 bg-[#F9F7F2] p-8 text-[#193B25] shadow-2xl no-underline transition-transform duration-300 hover:-translate-y-1.5 sm:p-10"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#0D3B26]/14 pb-5">
+                <div className="flex items-center justify-between border-b border-[#193B25]/14 pb-5">
                   <div className="flex items-center gap-3">
                     <Image
-                      src="/brand/aranya-logo.png"
-                      alt="THEKOLLI's ARANYA"
-                      width={120}
-                      height={80}
-                      className="h-11 w-auto object-contain"
+                      src="/brand/thekolli-rituals-logo.png"
+                      alt="THEKOLLI RITUALS"
+                      width={56}
+                      height={56}
+                      className="h-11 w-11 object-contain"
                     />
-                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B59449]">
-                      A THEKOLLI GROUP Product
-                    </span>
+                    <div>
+                      <span className="block font-display text-sm font-bold tracking-[0.14em] text-[#193B25]">
+                        THEKOLLI RITUALS
+                      </span>
+                      <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#4B7351]">
+                        A THEKOLLI GROUP Product
+                      </span>
+                    </div>
                   </div>
-                  <span className="rounded-full border border-[#0D3B26]/20 bg-[#F2EFE6] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#0D3B26]">
+                  <span className="rounded-full border border-[#193B25]/20 bg-[#F2EFE6] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#193B25]">
                     Botanical Care
                   </span>
                 </div>
 
-                <h3 className="mt-8 font-display text-3xl font-bold text-[#0D3B26] sm:text-4xl">
+                <h3 className="mt-8 font-display text-3xl font-bold text-[#193B25] sm:text-4xl">
                   Rooted in Nature. Made for You.
                 </h3>
                 <p className="mt-3 font-body text-base leading-relaxed text-[#385742]">
@@ -121,11 +126,11 @@ export function ProductShowcaseSection() {
                 </p>
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-[#0D3B26]/14 pt-5">
+              <div className="mt-10 flex items-center justify-between border-t border-[#193B25]/14 pt-5">
                 <span className="font-mono-tech text-xs text-[#4B7351]">
-                  Enter ARANYA
+                  Enter THEKOLLI RITUALS
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#0D3B26] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#F9F7F2] transition-transform group-hover:translate-x-1">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#193B25] px-5 py-2.5 font-mono-tech text-xs font-semibold text-[#F9F7F2] transition-transform group-hover:translate-x-1">
                   Open Experience &rarr;
                 </span>
               </div>
