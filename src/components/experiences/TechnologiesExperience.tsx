@@ -78,11 +78,19 @@ export function TechnologiesExperience() {
             <Image
               src="/brand/thekolli-technologies-logo.png"
               alt="THEKOLLI Technologies logo"
-              width={120}
-              height={80}
+              width={64}
+              height={64}
               priority
-              className="h-10 w-auto object-contain"
+              className="h-10 w-10 object-contain"
             />
+            <div>
+              <span className="block font-display text-sm font-bold tracking-[0.16em] text-[#FFFFFF]">
+                THEKOLLI TECHNOLOGIES
+              </span>
+              <span className="block font-mono-tech text-[9px] uppercase tracking-[0.2em] text-[#00E5DF]">
+                A THEKOLLI GROUP Product
+              </span>
+            </div>
           </Link>
 
           <nav
@@ -214,9 +222,9 @@ export function TechnologiesExperience() {
                   src="/brand/thekolli-technologies-logo.png"
                   alt="THEKOLLI Technologies"
                   width={260}
-                  height={175}
+                  height={260}
                   priority
-                  className="w-44 sm:w-48 h-auto object-contain"
+                  className="h-auto w-40 object-contain sm:w-44"
                 />
               </div>
             </motion.div>
@@ -406,17 +414,22 @@ export function TechnologiesExperience() {
       {/* Standalone Footer */}
       <footer className="border-t border-[#00E5DF]/15 bg-[#000000] py-12">
         <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3.5">
             <Image
               src="/brand/thekolli-technologies-logo.png"
               alt="THEKOLLI Technologies"
-              width={100}
-              height={66}
-              className="h-9 w-auto object-contain"
+              width={64}
+              height={64}
+              className="h-9 w-9 object-contain"
             />
-            <span className="font-mono-tech text-xs text-[#A3A3A3]">
-              A THEKOLLI GROUP Product
-            </span>
+            <div>
+              <span className="block font-display text-sm font-bold tracking-[0.14em] text-[#FFFFFF]">
+                THEKOLLI TECHNOLOGIES
+              </span>
+              <span className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#00E5DF]">
+                A THEKOLLI GROUP Product
+              </span>
+            </div>
           </div>
           <div className="flex items-center gap-6 font-mono-tech text-xs">
             <Link href="/products" className="text-[#A3A3A3] no-underline hover:text-[#00E5DF]">

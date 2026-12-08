@@ -47,13 +47,18 @@ export default function ProductsPage() {
                   <Image
                     src="/brand/thekolli-technologies-logo.png"
                     alt="THEKOLLI Technologies"
-                    width={120}
-                    height={80}
-                    className="h-10 w-auto object-contain"
+                    width={56}
+                    height={56}
+                    className="h-11 w-11 object-contain"
                   />
-                  <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#00E5DF]">
-                    A THEKOLLI GROUP Product
-                  </span>
+                  <div>
+                    <span className="block font-display text-sm font-bold tracking-[0.14em] text-[#FFFFFF]">
+                      THEKOLLI TECHNOLOGIES
+                    </span>
+                    <span className="block font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#00E5DF]">
+                      A THEKOLLI GROUP Product
+                    </span>
+                  </div>
                 </div>
                 <span className="rounded-full border border-[#00E5DF]/35 bg-[#0A0A0A] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-widest text-[#00E5DF]">
                   Tech Brand
