@@ -12,10 +12,10 @@ interface BrandLogoProps {
 
 /**
  * Official THEKOLLI GROUP Master Brand Logo
- * Uses the transparent-background burgundy-and-gold K PNG with zero box or backdrop.
+ * Uses the transparent brushed-gold and crimson sculpted K PNG with zero box or backdrop.
  */
 export function BrandLogo({
-  className = "w-24",
+  className = "w-14",
   priority = false,
   showTechnologies = false,
   sublabel = "Group",
@@ -27,7 +27,7 @@ export function BrandLogo({
         <Image
           src={siteConfig.logoPath}
           alt={`${siteConfig.legalName} logo`}
-          width={1200}
+          width={800}
           height={800}
           priority={priority}
           className="h-auto w-full object-contain"
@@ -43,13 +43,16 @@ export function BrandLogo({
           <Image
             src={siteConfig.logoPath}
             alt={`${siteConfig.legalName} logo`}
-            width={1200}
+            width={800}
             height={800}
             priority={priority}
             className="h-auto w-full object-contain"
           />
         </div>
-        <span className="mt-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#5C4B44]">
+        <span className="mt-3 font-display text-lg font-bold tracking-[0.26em] text-[#342722]">
+          {siteConfig.name}
+        </span>
+        <span className="mt-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#8E1B22]">
           {sublabel}
         </span>
       </div>
@@ -57,21 +60,25 @@ export function BrandLogo({
   }
 
   return (
-    <div className="inline-flex items-center gap-2 sm:gap-3 bg-transparent">
+    <div className="inline-flex items-center gap-2.5 sm:gap-3 bg-transparent">
       <div className={className}>
         <Image
           src={siteConfig.logoPath}
           alt={`${siteConfig.legalName} logo`}
-          width={1200}
+          width={800}
           height={800}
           priority={priority}
           className="h-auto w-full object-contain"
         />
       </div>
-      <span className="h-4 sm:h-5 w-px bg-[#342722]/20" aria-hidden="true" />
-      <span className="font-mono-tech text-[9px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.26em] text-[#5C4B44]">
-        {sublabel}
-      </span>
+      <div className="flex flex-col leading-none">
+        <span className="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#342722]">
+          {siteConfig.name}
+        </span>
+        <span className="mt-0.5 font-mono-tech text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.26em] text-[#8E1B22]">
+          {sublabel}
+        </span>
+      </div>
     </div>
   );
 }

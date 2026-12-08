@@ -17,7 +17,7 @@ export function Footer() {
                 className="inline-block no-underline"
                 aria-label={`${siteConfig.legalName} Home`}
               >
-                <BrandLogo className="w-24" showTechnologies />
+                <BrandLogo className="w-12" showTechnologies />
               </Link>
 
               <p className="mt-5 max-w-sm font-body text-sm leading-relaxed text-[#5C4B44]">

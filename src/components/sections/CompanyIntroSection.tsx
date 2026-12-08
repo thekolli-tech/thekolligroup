@@ -76,7 +76,7 @@ export function CompanyIntroSection() {
             </div>
 
             <div className="flex justify-start lg:col-span-4 lg:justify-end">
-              <BrandLogo className="w-44 sm:w-52" showTechnologies technologiesLayout="stacked" />
+              <BrandLogo className="w-36 sm:w-40" showTechnologies technologiesLayout="stacked" />
             </div>
           </div>
         </motion.div>
