@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { footerNavItems } from "@/config/navigation";
+import { deliverySteps } from "@/config/capabilities";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function Footer() {
@@ -29,41 +32,66 @@ export function Footer() {
               </p>
             </div>
 
-            {/* Divisions Column */}
+            {/* Delivery Lifecycle Column (Replaces Divisions) */}
             <div className="md:col-span-3">
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F5F5F7]">
-                Divisions
+                How We Deliver
               </h3>
-              <ul className="mt-4 space-y-2.5 font-body text-sm text-[#A1A1AA]">
-                {footerNavItems.divisions.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="no-underline transition-colors hover:text-[#D4A359]"
-                    >
-                      {item.label}
-                    </Link>
+              <ul className="mt-4 space-y-2.5 font-mono-tech text-xs text-[#A1A1AA]">
+                {deliverySteps.map((item) => (
+                  <li key={item.step} className="flex items-center gap-2.5">
+                    <span className="text-[#D4A359]">{item.step}</span>
+                    <span className="text-[#E4E4E7]">{item.title}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Navigation Column */}
+            {/* Ecosystem & Social Column (Replaces Company) */}
             <div className="md:col-span-2">
               <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#F5F5F7]">
-                Company
+                Connect
               </h3>
               <ul className="mt-4 space-y-2.5 font-body text-sm text-[#A1A1AA]">
-                {footerNavItems.company.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="no-underline transition-colors hover:text-[#D4A359]"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+                <li>
+                  <a
+                    href={siteConfig.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline transition-colors hover:text-[#D4A359]"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteConfig.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline transition-colors hover:text-[#D4A359]"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteConfig.links.x}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline transition-colors hover:text-[#D4A359]"
+                  >
+                    X (Twitter)
+                  </a>
+                </li>
+                <li className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="font-mono-tech text-xs text-[#D4A359] transition-colors hover:text-[#E8C68A] cursor-pointer"
+                  >
+                    Back to top &uarr;
+                  </button>
+                </li>
               </ul>
             </div>
 
