@@ -61,7 +61,7 @@ export function InnovationSection() {
               {innovationStages.map((stage) => (
                 <div
                   key={stage.step}
-                  className="border border-[#D9D9D9] bg-[#FFFFFF] p-4.5 transition-colors hover:border-[#242424]"
+                  className="border border-[#D9D9D9] bg-[#09090B] p-4.5 transition-colors hover:border-[#242424]"
                 >
                   <div className="flex items-center gap-2 font-hand-draft text-xs font-bold text-[#242424]">
                     <span>[{stage.step}]</span>
@@ -87,7 +87,7 @@ export function InnovationSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8 }}
-            className="border border-[#D9D9D9] bg-[#FFFFFF] p-6 lg:col-span-5 shadow-xs"
+            className="border border-[#D9D9D9] bg-[#09090B] p-6 lg:col-span-5 shadow-xs"
           >
             <AbstractStructureIllustration
               caption="STRUCTURAL KINEMATICS / EXPERIMENTAL BLUEPRINT"

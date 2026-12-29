@@ -15,16 +15,16 @@ export function HeroSection() {
     <section
       id="top"
       aria-label="THEKOLLI GROUP Technology Overview"
-      className="relative overflow-hidden border-b border-[#DCE2F2] bg-[#FFFFFF] py-14 lg:py-24"
+      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] py-14 lg:py-24"
     >
-      {/* Clean Liquid-Glass Ambient Sky Glow (Ice Blue & Warm Gold) */}
+      {/* Warm Champagne Gold & Silver Ambient Studio Glow for Liquid Glass Refraction */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[6%] h-96 w-96 rounded-full bg-[#DBEAFE]/60 blur-3xl"
+        className="pointer-events-none absolute -top-28 right-[8%] h-96 w-96 rounded-full bg-[#D4A359]/18 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-80px] left-[42%] h-72 w-72 rounded-full bg-[#FEF3C7]/55 blur-3xl"
+        className="pointer-events-none absolute bottom-[-80px] left-[40%] h-80 w-80 rounded-full bg-[#E4E4E7]/10 blur-3xl"
       />
 
       <div className="tk-wrap relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -35,15 +35,15 @@ export function HeroSection() {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7"
         >
-          <span className="tk-pill text-xs font-mono-tech uppercase tracking-widest text-[#9E1B24] !min-h-[34px] !px-4">
+          <span className="tk-pill text-xs font-mono-tech uppercase tracking-widest text-[#E8C68A] !min-h-[34px] !px-4">
             {siteConfig.legalName} &middot; {siteConfig.positioning}
           </span>
 
-          <h1 className="mt-6 font-display text-[clamp(3rem,6.5vw,5.4rem)] font-bold leading-[0.97] tracking-[-0.035em] text-[#0B1120]">
+          <h1 className="mt-6 font-display text-[clamp(3rem,6.5vw,5.4rem)] font-bold leading-[0.97] tracking-[-0.035em] text-[#F5F5F7]">
             {siteConfig.tagline}
           </h1>
 
-          <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-[#475569] sm:text-xl">
+          <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-[#A1A1AA] sm:text-xl">
             {siteConfig.heroSupportingCopy}
           </p>
 
@@ -51,10 +51,7 @@ export function HeroSection() {
             <Link href="#ecosystem" className="tk-pill verm big">
               Explore Divisions &rarr;
             </Link>
-            <Link
-              href="/contact"
-              className="tk-pill big"
-            >
+            <Link href="/contact" className="tk-pill big">
               Start a Conversation &rarr;
             </Link>
           </div>
@@ -69,16 +66,16 @@ export function HeroSection() {
         >
           <div className="tk-liquid-glass rounded-[28px] p-7 sm:p-8">
             {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-[#DCE2F2] pb-4">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#475569]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#A1A1AA]">
                 Core Architecture
               </span>
-              <span className="font-mono-tech text-[11px] font-semibold text-[#9E1B24]">
+              <span className="font-mono-tech text-[11px] font-semibold text-[#D4A359]">
                 0{activeIdx + 1} / 03
               </span>
             </div>
 
-            {/* Transparent Gold & Crimson K Logo */}
+            {/* Transparent Brushed-Silver & Gold K Logo */}
             <div className="my-7 flex items-center justify-center">
               <BrandLogo
                 className="w-32 sm:w-36"
@@ -92,7 +89,7 @@ export function HeroSection() {
             <div
               role="tablist"
               aria-label="Core Divisions"
-              className="grid grid-cols-3 gap-1.5 rounded-2xl border border-[#DCE2F2] bg-[#F4F6FB] p-1.5"
+              className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-[#09090B]/70 p-1.5"
             >
               {divisionsData.map((div, idx) => {
                 const active = idx === activeIdx;
@@ -105,8 +102,8 @@ export function HeroSection() {
                     onClick={() => setActiveIdx(idx)}
                     className={`rounded-xl px-2 py-2.5 text-center font-mono-tech text-[11px] transition-all duration-300 cursor-pointer ${
                       active
-                        ? "bg-[#0B1120] text-[#FFFFFF] shadow-sm"
-                        : "text-[#475569] hover:text-[#0B1120]"
+                        ? "bg-[#D4A359] font-semibold text-[#09090B] shadow-sm"
+                        : "text-[#A1A1AA] hover:text-[#F5F5F7]"
                     }`}
                   >
                     {div.index} &middot;{" "}
@@ -126,15 +123,15 @@ export function HeroSection() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <h2 className="font-display text-2xl font-bold text-[#0B1120]">
+                  <h2 className="font-display text-2xl font-bold text-[#F5F5F7]">
                     {current.title}
                   </h2>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-[#475569]">
+                  <p className="mt-2 font-body text-sm leading-relaxed text-[#A1A1AA]">
                     {current.description}
                   </p>
                   <Link
                     href={current.href}
-                    className="mt-3 inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-wider text-[#9E1B24] no-underline hover:underline"
+                    className="mt-3 inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-wider text-[#D4A359] no-underline hover:underline"
                   >
                     Explore {current.title} &rarr;
                   </Link>

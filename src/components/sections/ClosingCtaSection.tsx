@@ -7,15 +7,15 @@ export function ClosingCtaSection() {
     <section
       id="contact"
       aria-label="Closing Call to Action"
-      className="bg-[#F4F6FB] py-20 lg:py-28"
+      className="bg-[#111115] py-20 lg:py-28"
     >
       <div className="tk-wrap">
-        <div className="tk-liquid-glass rounded-[32px] p-8 sm:p-12 lg:p-16">
+        <div className="tk-liquid-glass-dark rounded-[32px] p-8 sm:p-12 lg:p-16">
           <p className="tk-eyebrow">Start a Dialogue</p>
-          <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#0B1120]">
+          <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#F5F5F7]">
             {siteConfig.tagline}
           </h2>
-          <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-[#475569] sm:text-lg">
+          <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
             Reach out via email to discuss enterprise software, artificial intelligence, cybersecurity, or our specialized technology services.
           </p>
 

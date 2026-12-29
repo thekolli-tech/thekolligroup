@@ -20,7 +20,7 @@ export default function ContactPage() {
           <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold">
             Start a conversation.
           </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#475569]">
+          <p className="mt-6 font-body text-lg leading-relaxed text-[#A1A1AA]">
             THEKOLLI Technologies works with businesses internationally. Reach out via email and we will respond directly.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function ContactPage() {
               <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B77A50]">
                 Direct Email
               </span>
-              <h2 className="mt-2 font-display text-2xl font-bold text-[#0B1120]">
+              <h2 className="mt-2 font-display text-2xl font-bold text-[#F5F5F7]">
                 Reach us via mail
               </h2>
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
                   <dd className="mt-1">
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="font-body text-lg font-medium text-[#0B1120] underline decoration-[#9E1B24] underline-offset-4 hover:text-[#9E1B24]"
+                      className="font-body text-lg font-medium text-[#F5F5F7] underline decoration-[#D4A359] underline-offset-4 hover:text-[#D4A359]"
                     >
                       {siteConfig.contact.email}
                     </a>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                   <dt className="font-mono-tech text-xs uppercase text-[#B77A50]">
                     Global Presence
                   </dt>
-                  <dd className="mt-1 font-body text-base text-[#475569]">
+                  <dd className="mt-1 font-body text-base text-[#A1A1AA]">
                     {siteConfig.contact.address.country} &mdash; {siteConfig.contact.address.coverage}
                   </dd>
                 </div>

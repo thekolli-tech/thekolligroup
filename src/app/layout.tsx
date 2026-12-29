@@ -35,7 +35,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = constructMetadata();
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#09090B",
   width: "device-width",
   initialScale: 1,
 };
@@ -59,10 +59,10 @@ export default function RootLayout({
         />
         <link rel="icon" href={siteConfig.logoPath} />
       </head>
-      <body className="m-0 p-0 flex min-h-screen flex-col antialiased selection:bg-[#9E1B24] selection:text-[#FFFFFF]">
+      <body className="m-0 p-0 flex min-h-screen flex-col antialiased selection:bg-[#D4A359] selection:text-[#09090B]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#9E1B24] focus:text-[#FFFFFF] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-sm"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#D4A359] focus:text-[#09090B] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-sm"
         >
           Skip to content
         </a>

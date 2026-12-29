@@ -44,18 +44,18 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
           ? "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
           : "clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.45s",
       }}
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#0B1120] px-6 py-6 text-[#FFFFFF]"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#09090B] px-6 py-6 text-[#F5F5F7]"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between">
-        <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C99A3D]">
+        <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
           {siteConfig.legalName}
         </span>
         <button
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          className="inline-flex min-h-[44px] items-center rounded-full border border-[#FFFFFF]/30 px-5 font-body text-sm font-medium text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B1120] transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 font-body text-sm font-medium text-[#F5F5F7] hover:bg-[#F5F5F7] hover:text-[#09090B] transition-colors cursor-pointer"
         >
           Close
         </button>
@@ -73,11 +73,11 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className={`group flex items-baseline gap-4 border-b border-[#FFFFFF]/12 py-2.5 font-display text-2xl leading-tight no-underline transition-colors hover:text-[#C99A3D] ${
-                isActive ? "font-bold text-[#C99A3D]" : "font-normal text-[#FFFFFF]"
+              className={`group flex items-baseline gap-4 border-b border-white/10 py-2.5 font-display text-2xl leading-tight no-underline transition-colors hover:text-[#D4A359] ${
+                isActive ? "font-bold text-[#D4A359]" : "font-normal text-[#F5F5F7]"
               }`}
             >
-              <span className="font-mono-tech text-xs text-[#94A3B8]">
+              <span className="font-mono-tech text-xs text-[#A1A1AA]">
                 {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
               </span>
               <span>{item.label}</span>
@@ -87,9 +87,9 @@ export function MobileNav({ isOpen, onClose, pathname }: MobileNavProps) {
       </nav>
 
       {/* Bottom Contact Strip (Email Only) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#FFFFFF]/15 pt-4 font-mono-tech text-xs text-[#94A3B8]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 font-mono-tech text-xs text-[#A1A1AA]">
         <span>{siteConfig.tagline}</span>
-        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#FFFFFF]">
+        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#F5F5F7]">
           {siteConfig.contact.email}
         </a>
       </div>

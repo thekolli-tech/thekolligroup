@@ -10,12 +10,12 @@ export function InsightsSection() {
     <section
       id="insights"
       aria-label="Insights and Engineering Perspectives"
-      className="bg-[#FFFFFF] py-20 lg:py-28"
+      className="border-b border-white/10 bg-[#09090B] py-20 lg:py-28"
     >
       <div className="tk-wrap">
         <div className="max-w-2xl">
           <p className="tk-eyebrow">Insights</p>
-          <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold text-[#0B1120]">
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold text-[#F5F5F7]">
             Engineering perspectives.
           </h2>
         </div>
@@ -29,17 +29,17 @@ export function InsightsSection() {
               className="tk-liquid-glass group flex flex-col justify-between rounded-3xl p-8 text-left cursor-pointer"
             >
               <div>
-                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#9E1B24]">
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#D4A359]">
                   {article.tag}
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[#0B1120] transition-colors group-hover:text-[#9E1B24]">
+                <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-[#F5F5F7] transition-colors group-hover:text-[#E8C68A]">
                   {article.title}
                 </h3>
-                <p className="mt-4 font-body text-sm leading-relaxed text-[#475569]">
+                <p className="mt-4 font-body text-sm leading-relaxed text-[#A1A1AA]">
                   {article.excerpt}
                 </p>
               </div>
-              <span className="mt-6 inline-block font-mono-tech text-xs font-medium text-[#9E1B24]">
+              <span className="mt-6 inline-block font-mono-tech text-xs font-medium text-[#D4A359]">
                 Read note &rarr;
               </span>
             </button>
@@ -53,15 +53,15 @@ export function InsightsSection() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="insight-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1120]/55 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-6 backdrop-blur-md"
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="tk-liquid-glass max-w-2xl w-full rounded-[28px] p-8 md:p-10 text-[#0B1120]"
+            className="tk-liquid-glass max-w-2xl w-full rounded-[28px] p-8 md:p-10 text-[#F5F5F7]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#DCE2F2] pb-4">
-              <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#9E1B24]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#D4A359]">
                 {selectedArticle.tag}
               </span>
               <button
@@ -75,16 +75,16 @@ export function InsightsSection() {
 
             <h3
               id="insight-modal-title"
-              className="mt-6 font-display text-3xl font-bold leading-tight text-[#0B1120]"
+              className="mt-6 font-display text-3xl font-bold leading-tight text-[#F5F5F7]"
             >
               {selectedArticle.title}
             </h3>
 
-            <p className="mt-4 font-body text-lg font-medium leading-relaxed text-[#0B1120]">
+            <p className="mt-4 font-body text-lg font-medium leading-relaxed text-[#E4E4E7]">
               {selectedArticle.excerpt}
             </p>
 
-            <div className="mt-5 space-y-4 font-body text-base leading-relaxed text-[#475569]">
+            <div className="mt-5 space-y-4 font-body text-base leading-relaxed text-[#A1A1AA]">
               {selectedArticle.body.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}

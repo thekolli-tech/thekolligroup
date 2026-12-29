@@ -22,16 +22,16 @@ export default function ServicesPage() {
       : servicesCatalog.filter((s) => s.division === selectedDivision);
 
   return (
-    <div className="bg-[#FFFFFF] py-20 lg:py-28">
+    <div className="bg-[#09090B] py-20 lg:py-28">
       <div className="tk-wrap">
         {/* Header */}
         <div className="max-w-3xl">
           <p className="tk-eyebrow">Technology Services</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#0B1120]">
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#F5F5F7]">
             Services we deliver.
           </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#475569]">
-            Our three official divisionsâ€”Enterprise Software, Artificial Intelligence, and Cybersecurityâ€”represent what THEKOLLI specializes in. Below are the specific services organizations can engage us to deliver.
+          <p className="mt-6 font-body text-lg leading-relaxed text-[#A1A1AA]">
+            Our three official divisionsÃ¢â‚¬â€Enterprise Software, Artificial Intelligence, and CybersecurityÃ¢â‚¬â€represent what THEKOLLI specializes in. Below are the specific services organizations can engage us to deliver.
           </p>
         </div>
 
@@ -68,25 +68,25 @@ export default function ServicesPage() {
             >
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono-tech text-xs font-medium text-[#9E1B24]">
+                  <span className="font-mono-tech text-xs font-medium text-[#D4A359]">
                     {service.number}
                   </span>
                   <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B77A50]">
                     {service.division}
                   </span>
                 </div>
-                <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight text-[#0B1120]">
+                <h2 className="mt-2 font-display text-[clamp(1.6rem,3vw,2.3rem)] font-bold leading-tight text-[#F5F5F7]">
                   {service.title}
                 </h2>
               </div>
 
               <div className="lg:col-span-7">
-                <ul className="space-y-2.5 font-body text-base leading-relaxed text-[#475569]">
+                <ul className="space-y-2.5 font-body text-base leading-relaxed text-[#A1A1AA]">
                   {service.items.map((bullet) => (
                     <li key={bullet} className="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#9E1B24]"
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D4A359]"
                       />
                       <span>{bullet}</span>
                     </li>
@@ -97,16 +97,16 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-[28px] bg-[#0B1120] p-8 text-[#FFFFFF] sm:p-10">
+        <div className="mt-14 rounded-[28px] bg-[#F5F5F7] p-8 text-[#09090B] sm:p-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
-              <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C99A3D]">
+              <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
                 Direct Engagement
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
                 Ready to scope an engagement?
               </h2>
-              <p className="mt-2 font-body text-sm text-[#DCE2F2]">
+              <p className="mt-2 font-body text-sm text-[#27272A]">
                 Share your requirements and our team will respond directly.
               </p>
             </div>

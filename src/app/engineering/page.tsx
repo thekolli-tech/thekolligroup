@@ -17,10 +17,10 @@ export default function EngineeringPage() {
       <div className="tk-wrap">
         <div className="max-w-3xl">
           <p className="tk-eyebrow">Engineering Divisions</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#0B1120]">
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#F5F5F7]">
             Three core divisions, engineered as one practice.
           </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#475569]">
+          <p className="mt-6 font-body text-lg leading-relaxed text-[#A1A1AA]">
             We structure our engineering work across Enterprise Software, Artificial Intelligence, and Cybersecurity.
           </p>
         </div>
@@ -32,13 +32,13 @@ export default function EngineeringPage() {
             <article
               key={item.id}
               id={item.id}
-              className="grid grid-cols-1 gap-8 border-t border-[#0B1120]/20 pt-8 lg:grid-cols-12"
+              className="grid grid-cols-1 gap-8 border-t border-[#F5F5F7]/20 pt-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-4">
-                <span className="font-mono-tech text-xs text-[#9E1B24]">
+                <span className="font-mono-tech text-xs text-[#D4A359]">
                   DIVISION {item.index}
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-bold text-[#0B1120]">
+                <h2 className="mt-2 font-display text-3xl font-bold text-[#F5F5F7]">
                   {item.title}
                 </h2>
                 <p className="mt-2 font-mono-tech text-xs text-[#B77A50]">
@@ -47,7 +47,7 @@ export default function EngineeringPage() {
               </div>
 
               <div className="lg:col-span-5">
-                <p className="font-body text-base leading-relaxed text-[#475569]">
+                <p className="font-body text-base leading-relaxed text-[#A1A1AA]">
                   {item.description}
                 </p>
               </div>
@@ -56,10 +56,10 @@ export default function EngineeringPage() {
                 <span className="font-mono-tech text-xs uppercase tracking-wider text-[#B77A50]">
                   Focus Areas
                 </span>
-                <ul className="mt-3 space-y-2 font-body text-sm text-[#0B1120]">
+                <ul className="mt-3 space-y-2 font-body text-sm text-[#F5F5F7]">
                   {item.capabilities.map((cap) => (
                     <li key={cap} className="flex items-start gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#9E1B24]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D4A359]" />
                       <span>{cap}</span>
                     </li>
                   ))}

@@ -12,7 +12,7 @@ interface BrandLogoProps {
 
 /**
  * Official THEKOLLI GROUP Master Brand Logo
- * Uses the transparent brushed-gold and crimson sculpted K PNG with zero box or backdrop.
+ * Uses the transparent brushed-silver and champagne-gold sculpted K PNG with zero box or backdrop.
  */
 export function BrandLogo({
   className = "w-14",
@@ -49,10 +49,10 @@ export function BrandLogo({
             className="h-auto w-full object-contain"
           />
         </div>
-        <span className="mt-3 font-display text-lg font-bold tracking-[0.26em] text-[#0B1120]">
+        <span className="mt-3 font-display text-lg font-bold tracking-[0.26em] text-[#F5F5F7]">
           {siteConfig.name}
         </span>
-        <span className="mt-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#9E1B24]">
+        <span className="mt-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#D4A359]">
           {sublabel}
         </span>
       </div>
@@ -72,10 +72,10 @@ export function BrandLogo({
         />
       </div>
       <div className="flex flex-col leading-none">
-        <span className="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#0B1120]">
+        <span className="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#F5F5F7]">
           {siteConfig.name}
         </span>
-        <span className="mt-0.5 font-mono-tech text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.26em] text-[#9E1B24]">
+        <span className="mt-0.5 font-mono-tech text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.26em] text-[#D4A359]">
           {sublabel}
         </span>
       </div>

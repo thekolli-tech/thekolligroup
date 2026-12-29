@@ -62,8 +62,8 @@ export function Navbar() {
                   href={item.href}
                   className={`whitespace-nowrap rounded-full px-4 py-2 font-body text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-[#FFFFFF] text-[#9E1B24] shadow-[0_2px_10px_rgba(15,23,42,0.06),0_0_0_1px_rgba(116,137,239,0.22)]"
-                      : "text-[#0B1120]/80 hover:bg-[#FFFFFF]/65 hover:text-[#0B1120]"
+                      ? "bg-[#FFFFFF]/12 text-[#E8C68A] shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_1px_rgba(212,163,89,0.35)]"
+                      : "text-[#D4D4D8] hover:bg-[#FFFFFF]/8 hover:text-[#F5F5F7]"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >

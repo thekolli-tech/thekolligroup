@@ -9,12 +9,12 @@ export function EngineeringPhilosophySection() {
     <section
       id="innovation"
       aria-label="Innovation and Engineering Philosophy"
-      className="border-b border-[#DCE2F2] bg-[#F4F6FB] py-20 lg:py-28"
+      className="border-b border-white/10 bg-[#111115] py-20 lg:py-28"
     >
       <div className="tk-wrap">
         <div className="max-w-2xl">
           <p className="tk-eyebrow">Innovation &amp; Approach</p>
-          <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold text-[#0B1120]">
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold text-[#F5F5F7]">
             How we engineer.
           </h2>
         </div>
@@ -33,16 +33,16 @@ export function EngineeringPhilosophySection() {
               }}
               className="tk-liquid-glass rounded-3xl p-7"
             >
-              <span className="font-mono-tech text-xs font-semibold text-[#9E1B24]">
+              <span className="font-mono-tech text-xs font-semibold text-[#D4A359]">
                 {station.number}
               </span>
-              <h3 className="mt-3 font-display text-2xl font-bold text-[#0B1120]">
+              <h3 className="mt-3 font-display text-2xl font-bold text-[#F5F5F7]">
                 {station.title}
               </h3>
-              <p className="mt-3 font-body text-sm font-medium text-[#0B1120]">
+              <p className="mt-3 font-body text-sm font-medium text-[#E4E4E7]">
                 {station.summary}
               </p>
-              <p className="mt-2 font-body text-sm leading-relaxed text-[#475569]">
+              <p className="mt-2 font-body text-sm leading-relaxed text-[#A1A1AA]">
                 {station.detail}
               </p>
             </motion.div>

@@ -70,7 +70,7 @@ function buildSectorPath(startDeg: number, endDeg: number): string {
 }
 
 function DisciplineMotif({ patternClass, active }: { patternClass: string; active: boolean }) {
-  const stroke = active ? "#C99A3D" : "#9E1B24";
+  const stroke = active ? "#D4A359" : "#D4A359";
   const muted = active ? "rgba(248,244,236,0.22)" : "rgba(52,39,34,0.18)";
 
   switch (patternClass) {
@@ -161,15 +161,15 @@ export function CapabilitiesSection() {
     <section
       id="capabilities"
       aria-label="Capabilities"
-      className="bg-[#DCE2F2] py-20 lg:py-28"
+      className="bg-[#27272A] py-20 lg:py-28"
     >
       <div className="tk-wrap">
         <div className="max-w-3xl">
           <p className="tk-eyebrow">Service Capabilities</p>
-          <h2 className="mt-2 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-[#0B1120]">
+          <h2 className="mt-2 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-bold leading-[1.02] text-[#F5F5F7]">
             Five capabilities, one weave.
           </h2>
-          <p className="mt-3 font-body text-base text-[#475569] md:text-lg">
+          <p className="mt-3 font-body text-base text-[#A1A1AA] md:text-lg">
             Rotate through the architectural dial to inspect how our engineering, intelligence, security, and advisory practices interlock across our three divisions.
           </p>
         </div>
@@ -189,7 +189,7 @@ export function CapabilitiesSection() {
                 cy={CY}
                 r={228}
                 fill="none"
-                stroke="#0B1120"
+                stroke="#F5F5F7"
                 strokeOpacity="0.16"
                 strokeWidth="1"
                 strokeDasharray="3 5"
@@ -201,7 +201,7 @@ export function CapabilitiesSection() {
                   y1={t.p1.y}
                   x2={t.p2.x}
                   y2={t.p2.y}
-                  stroke={t.isMajor ? "#9E1B24" : "#0B1120"}
+                  stroke={t.isMajor ? "#D4A359" : "#F5F5F7"}
                   strokeOpacity={t.isMajor ? 0.55 : 0.22}
                   strokeWidth={t.isMajor ? 1.5 : 1}
                 />
@@ -235,9 +235,9 @@ export function CapabilitiesSection() {
                   >
                     <path
                       d={s.path}
-                      fill={isOn ? "#0B1120" : "#FFFFFF"}
+                      fill={isOn ? "#F5F5F7" : "#09090B"}
                       fillOpacity={isOn ? 1 : 0.92}
-                      stroke={isOn ? "#C99A3D" : "#0B1120"}
+                      stroke={isOn ? "#D4A359" : "#F5F5F7"}
                       strokeOpacity={isOn ? 1 : 0.16}
                       strokeWidth={isOn ? 2.5 : 1.2}
                       strokeLinejoin="round"
@@ -246,7 +246,7 @@ export function CapabilitiesSection() {
                       x={s.textPos.x}
                       y={s.textPos.y - 7}
                       textAnchor="middle"
-                      fill={isOn ? "#C99A3D" : "#9E1B24"}
+                      fill={isOn ? "#D4A359" : "#D4A359"}
                       fontSize="11"
                       fontFamily="var(--font-mono-tech), monospace"
                       letterSpacing="1.8"
@@ -257,7 +257,7 @@ export function CapabilitiesSection() {
                       x={s.textPos.x}
                       y={s.textPos.y + 13}
                       textAnchor="middle"
-                      fill={isOn ? "#FFFFFF" : "#0B1120"}
+                      fill={isOn ? "#09090B" : "#F5F5F7"}
                       fontSize="15"
                       fontWeight="700"
                       fontFamily="var(--font-display), sans-serif"
@@ -273,8 +273,8 @@ export function CapabilitiesSection() {
                 cx={CX}
                 cy={CY}
                 r={68}
-                fill="#0B1120"
-                stroke="#C99A3D"
+                fill="#F5F5F7"
+                stroke="#D4A359"
                 strokeWidth="2"
               />
               <circle
@@ -282,7 +282,7 @@ export function CapabilitiesSection() {
                 cy={CY}
                 r={58}
                 fill="none"
-                stroke="#FFFFFF"
+                stroke="#09090B"
                 strokeOpacity="0.16"
                 strokeWidth="1"
               />
@@ -290,7 +290,7 @@ export function CapabilitiesSection() {
                 x={CX}
                 y={CY - 12}
                 textAnchor="middle"
-                fill="#C99A3D"
+                fill="#D4A359"
                 fontSize="10"
                 fontFamily="var(--font-mono-tech), monospace"
                 letterSpacing="2.4"
@@ -301,7 +301,7 @@ export function CapabilitiesSection() {
                 x={CX}
                 y={CY + 14}
                 textAnchor="middle"
-                fill="#FFFFFF"
+                fill="#09090B"
                 fontSize="22"
                 fontWeight="700"
                 fontFamily="var(--font-display), sans-serif"
@@ -312,7 +312,7 @@ export function CapabilitiesSection() {
                 x={CX}
                 y={CY + 32}
                 textAnchor="middle"
-                fill="#DCE2F2"
+                fill="#27272A"
                 fontSize="9.5"
                 fontFamily="var(--font-mono-tech), monospace"
                 letterSpacing="1.5"
@@ -324,14 +324,14 @@ export function CapabilitiesSection() {
 
           {/* Active Capability Detail Stage */}
           <div className="lg:col-span-7">
-            <div className="rounded-[28px] bg-[#0B1120] p-7 text-[#FFFFFF] shadow-2xl sm:p-9 lg:p-11">
-              <div className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-4">
+            <div className="rounded-[28px] bg-[#F5F5F7] p-7 text-[#09090B] shadow-2xl sm:p-9 lg:p-11">
+              <div className="flex items-center justify-between border-b border-[#09090B]/12 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono-tech text-xs uppercase tracking-widest text-[#C99A3D]">
+                  <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
                     Capability {current.index}
                   </span>
-                  <span className="h-1 w-1 rounded-full bg-[#C99A3D]" />
-                  <span className="font-mono-tech text-xs uppercase tracking-widest text-[#DCE2F2]">
+                  <span className="h-1 w-1 rounded-full bg-[#D4A359]" />
+                  <span className="font-mono-tech text-xs uppercase tracking-widest text-[#27272A]">
                     {current.shortLabel}
                   </span>
                 </div>
@@ -346,13 +346,13 @@ export function CapabilitiesSection() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <h3 className="mt-7 font-display text-3xl font-bold leading-tight text-[#FFFFFF] sm:text-4xl">
+                  <h3 className="mt-7 font-display text-3xl font-bold leading-tight text-[#09090B] sm:text-4xl">
                     {current.title}
                   </h3>
-                  <p className="mt-2 font-mono-tech text-xs text-[#C99A3D]">
+                  <p className="mt-2 font-mono-tech text-xs text-[#D4A359]">
                     {current.summary}
                   </p>
-                  <p className="mt-5 font-body text-base leading-relaxed text-[#DCE2F2]">
+                  <p className="mt-5 font-body text-base leading-relaxed text-[#27272A]">
                     {current.description}
                   </p>
 
@@ -360,9 +360,9 @@ export function CapabilitiesSection() {
                     {current.focusAreas.map((area, areaIdx) => (
                       <div
                         key={area}
-                        className="flex items-center gap-3 rounded-xl border border-[#FFFFFF]/12 bg-[#FFFFFF]/6 px-4 py-3 font-body text-sm font-medium text-[#FFFFFF]"
+                        className="flex items-center gap-3 rounded-xl border border-[#09090B]/12 bg-[#09090B]/6 px-4 py-3 font-body text-sm font-medium text-[#09090B]"
                       >
-                        <span className="font-mono-tech text-[11px] text-[#C99A3D]">
+                        <span className="font-mono-tech text-[11px] text-[#D4A359]">
                           0{areaIdx + 1}
                         </span>
                         <span>{area}</span>
@@ -372,8 +372,8 @@ export function CapabilitiesSection() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#FFFFFF]/12 pt-6">
-                <span className="font-mono-tech text-xs text-[#DCE2F2]/80">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#09090B]/12 pt-6">
+                <span className="font-mono-tech text-xs text-[#27272A]/80">
                   Specialized technology services
                 </span>
                 <Link href="/services" className="tk-pill verm">

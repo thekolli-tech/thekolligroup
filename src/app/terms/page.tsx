@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <div className="py-20 lg:py-28">
       <div className="tk-wrap max-w-4xl">
-        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#9E1B24]">
+        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
           Legal &amp; Governance
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold">

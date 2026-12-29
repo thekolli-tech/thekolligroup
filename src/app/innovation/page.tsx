@@ -16,14 +16,14 @@ export default function InnovationPage() {
     <div className="py-20 lg:py-28">
       <div className="tk-wrap">
         <div className="max-w-3xl">
-          <p className="font-mono-tech text-xs uppercase tracking-widest text-[#9E1B24]">
+          <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
             Innovation &amp; Approach
           </p>
           <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.98]">
             How we engineer.
           </h1>
           <p className="mt-6 font-body text-lg leading-relaxed text-[var(--ink)]/85">
-            True innovation is not the pursuit of noveltyâ€”it is the disciplined refinement of architecture, specification, experimentation, and practical execution.
+            True innovation is not the pursuit of noveltyÃ¢â‚¬â€it is the disciplined refinement of architecture, specification, experimentation, and practical execution.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function InnovationPage() {
               key={station.number}
               className="border border-[var(--ink)] p-8 transition-colors hover:bg-[var(--bg2)]/25"
             >
-              <span className="font-mono-tech text-xs text-[#9E1B24]">
+              <span className="font-mono-tech text-xs text-[#D4A359]">
                 {station.number}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold">

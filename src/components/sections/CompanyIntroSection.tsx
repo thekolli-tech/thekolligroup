@@ -29,7 +29,7 @@ export function CompanyIntroSection() {
     <section
       id="company"
       aria-label="Company Introduction and Hybrid Model"
-      className="border-b border-[#DCE2F2] bg-[#F4F6FB] py-20 lg:py-24"
+      className="border-b border-white/10 bg-[#111115] py-20 lg:py-24"
     >
       <div className="tk-wrap">
         <motion.div
@@ -42,10 +42,10 @@ export function CompanyIntroSection() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="tk-eyebrow">Who We Are &middot; Hybrid Model</p>
-              <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.03] text-[#0B1120]">
+              <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.03] text-[#F5F5F7]">
                 Proprietary software platforms and specialized engineering, built under one roof.
               </h2>
-              <p className="mt-5 max-w-2xl font-body text-base leading-relaxed text-[#475569] sm:text-lg">
+              <p className="mt-5 max-w-2xl font-body text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
                 {siteConfig.description}
               </p>
 
@@ -53,15 +53,15 @@ export function CompanyIntroSection() {
                 {HYBRID_PILLARS.map((pillar) => (
                   <div
                     key={pillar.index}
-                    className="rounded-2xl border border-[#DCE2F2] bg-[#FFFFFF]/80 p-5 shadow-[inset_0_1px_0_#ffffff]"
+                    className="rounded-2xl border border-white/10 bg-[#09090B]/60 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
                   >
-                    <span className="font-mono-tech text-[11px] font-semibold text-[#9E1B24]">
+                    <span className="font-mono-tech text-[11px] font-semibold text-[#D4A359]">
                       {pillar.index}
                     </span>
-                    <h3 className="mt-1.5 font-display text-base font-bold text-[#0B1120]">
+                    <h3 className="mt-1.5 font-display text-base font-bold text-[#F5F5F7]">
                       {pillar.label}
                     </h3>
-                    <p className="mt-1.5 font-body text-xs leading-relaxed text-[#475569]">
+                    <p className="mt-1.5 font-body text-xs leading-relaxed text-[#A1A1AA]">
                       {pillar.detail}
                     </p>
                   </div>

@@ -79,10 +79,10 @@ function AnalogClock({
         cx="50"
         cy="50"
         r="46"
-        fill="#0F172A"
-        fillOpacity="0.85"
-        stroke="#FFFFFF"
-        strokeOpacity="0.18"
+        fill="#141418"
+        fillOpacity="0.9"
+        stroke="#F5F5F7"
+        strokeOpacity="0.16"
         strokeWidth="1.2"
       />
 
@@ -94,8 +94,8 @@ function AnalogClock({
           y1={t.y1}
           x2={t.x2}
           y2={t.y2}
-          stroke={t.isCardinal ? "#C99A3D" : "#FFFFFF"}
-          strokeOpacity={t.isCardinal ? 0.95 : 0.3}
+          stroke={t.isCardinal ? "#D4A359" : "#F5F5F7"}
+          strokeOpacity={t.isCardinal ? 0.95 : 0.28}
           strokeWidth={t.isCardinal ? "1.6" : "1"}
           strokeLinecap="round"
         />
@@ -107,7 +107,7 @@ function AnalogClock({
         y1="50"
         x2="50"
         y2="27"
-        stroke="#FFFFFF"
+        stroke="#F5F5F7"
         strokeWidth="2.8"
         strokeLinecap="round"
         transform={`rotate(${hourDeg} 50 50)`}
@@ -119,7 +119,7 @@ function AnalogClock({
         y1="50"
         x2="50"
         y2="17"
-        stroke="#FFFFFF"
+        stroke="#E4E4E7"
         strokeWidth="1.8"
         strokeLinecap="round"
         transform={`rotate(${minuteDeg} 50 50)`}
@@ -131,14 +131,14 @@ function AnalogClock({
         y1="56"
         x2="50"
         y2="15"
-        stroke="#C99A3D"
+        stroke="#D4A359"
         strokeWidth="1.1"
         strokeLinecap="round"
         transform={`rotate(${secondDeg} 50 50)`}
       />
 
       {/* Center Pin */}
-      <circle cx="50" cy="50" r="2.6" fill="#C99A3D" />
+      <circle cx="50" cy="50" r="2.6" fill="#D4A359" />
     </svg>
   );
 }
@@ -166,16 +166,16 @@ export function GlobalCollaborationSection() {
     <section
       id="global"
       aria-label="Global Collaboration"
-      className="bg-[#0B1120] py-20 text-[#FFFFFF] lg:py-28"
+      className="border-b border-white/10 bg-[#09090B] py-20 text-[#F5F5F7] lg:py-28"
     >
       <div className="tk-wrap">
-        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#C99A3D]">
+        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
           Global Collaboration
         </p>
         <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(2.2rem,5.5vw,4.2rem)] font-bold">
           Open to the world.
         </h2>
-        <p className="mt-5 max-w-[54ch] font-body text-base leading-relaxed text-[#CBD5E1]">
+        <p className="mt-5 max-w-[54ch] font-body text-base leading-relaxed text-[#A1A1AA]">
           THEKOLLI GROUP works with businesses internationally. Tell us your time zone and we will meet you there.
         </p>
 
@@ -187,7 +187,7 @@ export function GlobalCollaborationSection() {
               className="flex flex-col items-center text-center"
             >
               <AnalogClock angles={clocks[idx]} cityName={city.name} />
-              <span className="mt-4 block font-mono-tech text-xs text-[#CBD5E1]">
+              <span className="mt-4 block font-mono-tech text-xs text-[#A1A1AA]">
                 {city.name}
               </span>
             </div>

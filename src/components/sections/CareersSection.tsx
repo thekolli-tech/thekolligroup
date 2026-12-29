@@ -41,7 +41,7 @@ export function CareersSection() {
 
         {/* Collaboration Profiles */}
         <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <div className="border border-[#D9D9D9] bg-[#FFFFFF] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
+          <div className="border border-[#D9D9D9] bg-[#09090B] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
             <Terminal className="h-6 w-6 text-[#242424]" />
             <h3 className="mt-4 font-hand-heading text-xl font-bold uppercase text-[#242424]">
               Systems &amp; Software Engineers
@@ -51,7 +51,7 @@ export function CareersSection() {
             </p>
           </div>
 
-          <div className="border border-[#D9D9D9] bg-[#FFFFFF] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
+          <div className="border border-[#D9D9D9] bg-[#09090B] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
             <Compass className="h-6 w-6 text-[#242424]" />
             <h3 className="mt-4 font-hand-heading text-xl font-bold uppercase text-[#242424]">
               AI &amp; Applied Researchers
@@ -61,7 +61,7 @@ export function CareersSection() {
             </p>
           </div>
 
-          <div className="border border-[#D9D9D9] bg-[#FFFFFF] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
+          <div className="border border-[#D9D9D9] bg-[#09090B] p-6 text-left transition-colors hover:border-[#242424] shadow-xs">
             <Lightbulb className="h-6 w-6 text-[#242424]" />
             <h3 className="mt-4 font-hand-heading text-xl font-bold uppercase text-[#242424]">
               Design &amp; Architecture Collaborators

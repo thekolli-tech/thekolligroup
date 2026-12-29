@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand & Liquid Glass Tech Palette */
-  --bg: #ffffff;
-  --panel: #f4f6fb;
-  --cloud: #eceffc;
-  --line: #dce2f2;
+  /* Obsidian, Brushed Silver & Champagne Gold Liquid Glass Palette */
+  --bg: #09090b;
+  --panel: #111115;
+  --cloud: #18181d;
+  --line: rgba(255, 255, 255, 0.11);
 
-  --ink: #0b1120;
-  --mist: #475569;
-  --royal: #101840;
+  --ink: #f5f5f7;
+  --mist: #a1a1aa;
+  --silver: #e4e4e7;
 
-  /* THEKOLLI GROUP Logo Accents (Crimson + Brushed Gold) */
-  --verm: #9e1b24;
-  --burgundy: #8e1b22;
-  --gold: #c99a3d;
+  /* Champagne Gold & Bronze Accents from THEKOLLI Logo */
+  --gold: #d4a359;
+  --gold-light: #e8c68a;
+  --gold-deep: #b8863b;
+  --verm: #d4a359;
+  --burgundy: #b8863b;
 
-  /* Legacy variable aliases for backward compatibility */
-  --ivory: #ffffff;
-  --walnut: #0b1120;
-  --sand: #c99a3d;
-  --pale: #e2e8f0;
-  --bg2: #f4f6fb;
-  --border-subtle: rgba(15, 23, 42, 0.09);
+  /* Legacy aliases */
+  --ivory: #f5f5f7;
+  --walnut: #09090b;
+  --sand: #d4a359;
+  --pale: #27272a;
+  --bg2: #111115;
+  --border-subtle: rgba(255, 255, 255, 0.11);
 
   --font-display: var(--font-bricolage), "Manrope", system-ui, sans-serif;
   --font-body: var(--font-instrument), system-ui, sans-serif;
@@ -57,7 +59,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--verm);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -105,28 +107,25 @@ h6 {
     padding: 0 24px;
   }
 
-  /* Floating Iridescent Liquid-Glass Pill Navbar (inspired by seovirji.com) */
+  /* Floating Obsidian & Silver-Gold Liquid Glass Navbar */
   .tk-liquid-nav {
     position: relative;
     background:
       linear-gradient(
         112deg,
-        rgba(249, 251, 255, 0.90) 2%,
-        rgba(218, 227, 255, 0.48) 18%,
-        rgba(255, 255, 255, 0.72) 38%,
-        rgba(241, 244, 255, 0.62) 60%,
-        rgba(255, 244, 213, 0.48) 84%,
-        rgba(255, 255, 255, 0.68) 96%
+        rgba(28, 28, 34, 0.88) 4%,
+        rgba(18, 18, 22, 0.76) 45%,
+        rgba(32, 27, 20, 0.80) 82%,
+        rgba(22, 22, 26, 0.88) 98%
       ),
-      rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(25px) saturate(165%);
-    -webkit-backdrop-filter: blur(25px) saturate(165%);
+      rgba(12, 12, 15, 0.65);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
     box-shadow:
-      0 0 0 1px rgba(141, 155, 221, 0.28),
-      0 12px 36px rgba(15, 23, 42, 0.08),
-      0 3px 8px rgba(15, 23, 42, 0.03),
-      inset 0 2px 2px #ffffff,
-      inset 0 -2px 6px rgba(116, 135, 233, 0.12);
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 18px 42px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.22),
+      inset 0 -1px 4px rgba(212, 163, 89, 0.08);
     transition:
       box-shadow 0.35s ease,
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -140,12 +139,11 @@ h6 {
     border-radius: inherit;
     background: linear-gradient(
       115deg,
-      rgba(162, 184, 255, 0.65) 0%,
-      #ffffff 18%,
-      rgba(149, 167, 249, 0.65) 38%,
-      #edefff 58%,
-      rgba(255, 228, 163, 0.95) 82%,
-      rgba(170, 181, 255, 0.48) 100%
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(228, 228, 231, 0.14) 24%,
+      rgba(212, 163, 89, 0.55) 56%,
+      rgba(255, 255, 255, 0.28) 82%,
+      rgba(212, 163, 89, 0.22) 100%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -155,21 +153,21 @@ h6 {
     pointer-events: none;
   }
 
-  /* Specular Top-Lit Liquid Glass Cards */
+  /* Specular Top-Lit Dark Liquid Glass Cards */
   .tk-liquid-glass {
     position: relative;
     background: linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.94),
-      rgba(244, 246, 251, 0.82)
+      rgba(28, 28, 34, 0.78),
+      rgba(15, 15, 19, 0.88)
     );
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    border: 1px solid rgba(220, 226, 242, 0.95);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     box-shadow:
-      0 18px 46px -12px rgba(15, 23, 42, 0.08),
-      0 2px 8px rgba(15, 23, 42, 0.03),
-      inset 0 1px 1px #ffffff;
+      0 22px 54px -14px rgba(0, 0, 0, 0.65),
+      0 2px 10px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16);
     transition:
       transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -177,37 +175,37 @@ h6 {
   }
 
   .tk-liquid-glass:hover {
-    border-color: rgba(148, 163, 214, 0.55);
+    border-color: rgba(212, 163, 89, 0.42);
     box-shadow:
-      0 24px 56px -12px rgba(15, 23, 42, 0.12),
-      0 4px 12px rgba(15, 23, 42, 0.04),
-      inset 0 1px 1px #ffffff;
+      0 28px 64px -14px rgba(0, 0, 0, 0.78),
+      0 0 28px -8px rgba(212, 163, 89, 0.14),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24);
   }
 
   .tk-liquid-glass-dark {
     position: relative;
     background: linear-gradient(
-      160deg,
-      rgba(15, 23, 42, 0.94),
-      rgba(11, 17, 32, 0.96)
+      155deg,
+      rgba(34, 28, 20, 0.52),
+      rgba(14, 14, 18, 0.94)
     );
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(212, 163, 89, 0.28);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-      0 24px 56px -12px rgba(2, 6, 23, 0.45);
+      inset 0 1px 0 rgba(232, 198, 138, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+      0 26px 60px -12px rgba(0, 0, 0, 0.72);
     transition:
       transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
       border-color 0.3s ease;
   }
 
   .tk-liquid-glass-dark:hover {
-    border-color: rgba(201, 154, 61, 0.45);
+    border-color: rgba(232, 198, 138, 0.52);
   }
 
-  /* Liquid Glass Pills & CTAs */
+  /* Liquid Glass Pills & Champagne Gold CTAs */
   .tk-pill,
   .tk-btn {
     font-family: var(--font-body);
@@ -220,13 +218,17 @@ h6 {
     justify-content: center;
     gap: 8px;
     border-radius: 9999px;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(236, 239, 252, 0.72));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.04)
+    );
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     box-shadow:
-      inset 0 1px 1px #ffffff,
-      0 2px 8px rgba(15, 23, 42, 0.05);
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 4px 14px rgba(0, 0, 0, 0.3);
     color: var(--ink);
     cursor: pointer;
     text-decoration: none;
@@ -235,29 +237,31 @@ h6 {
 
   .tk-pill:hover,
   .tk-btn:hover {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #ffffff;
+    background: #f5f5f7;
+    border-color: #f5f5f7;
+    color: #09090b;
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px -8px rgba(11, 17, 32, 0.35);
+    box-shadow: 0 10px 26px -8px rgba(245, 245, 247, 0.32);
   }
 
   .tk-pill.verm,
   .tk-btn-primary {
-    background: linear-gradient(135deg, #a81f28, #83161d);
-    border-color: rgba(255, 255, 255, 0.24);
+    background: linear-gradient(135deg, #e8c68a, #c99449);
+    border-color: rgba(255, 255, 255, 0.35);
     box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.32),
-      0 10px 24px -8px rgba(142, 27, 34, 0.45);
-    color: #ffffff;
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      0 10px 26px -8px rgba(212, 163, 89, 0.45);
+    color: #09090b;
+    font-weight: 600;
   }
 
   .tk-pill.verm:hover,
   .tk-btn-primary:hover {
-    background: linear-gradient(135deg, #0b1120, #1e293b);
-    border-color: #0b1120;
-    color: #ffffff;
+    background: linear-gradient(135deg, #f3d7a4, #d4a359);
+    border-color: #f3d7a4;
+    color: #09090b;
     transform: translateY(-1px);
+    box-shadow: 0 14px 32px -8px rgba(212, 163, 89, 0.58);
   }
 
   .tk-pill.big,
@@ -272,12 +276,12 @@ h6 {
     font-size: 0.75rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--verm);
+    color: var(--gold);
   }
 }
 
 .tk-arch-grid {
-  background-color: #ffffff;
+  background-color: #09090b;
 }
 
 @media (prefers-reduced-motion: reduce) {

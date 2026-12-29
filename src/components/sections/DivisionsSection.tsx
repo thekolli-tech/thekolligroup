@@ -7,15 +7,15 @@ export function DivisionsSection() {
     <section
       id="divisions"
       aria-label="Official Company Divisions"
-      className="border-t border-[var(--border-subtle)] bg-[#FFFFFF] py-20 lg:py-24"
+      className="border-t border-[var(--border-subtle)] bg-[#09090B] py-20 lg:py-24"
     >
       <div className="tk-wrap">
         <div className="max-w-2xl">
           <p className="tk-eyebrow">Official Divisions</p>
-          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-bold text-[#0B1120]">
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,4.8vw,3.8rem)] font-bold text-[#F5F5F7]">
             Three divisions, unified by engineering rigor.
           </h2>
-          <p className="mt-3 font-body text-base text-[#475569]">
+          <p className="mt-3 font-body text-base text-[#A1A1AA]">
             Every product and client engagement at THEKOLLI Technologies is anchored in our three core divisions.
           </p>
         </div>
@@ -24,30 +24,30 @@ export function DivisionsSection() {
           {divisionsData.map((div) => (
             <article
               key={div.id}
-              className="tk-liquid-glass flex flex-col justify-between rounded-[28px] p-8 transition-colors hover:border-[#9E1B24]/40"
+              className="tk-liquid-glass flex flex-col justify-between rounded-[28px] p-8 transition-colors hover:border-[#D4A359]/40"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#0B1120]/10 pb-4">
-                  <span className="font-mono-tech text-xs font-medium text-[#9E1B24]">
+                <div className="flex items-center justify-between border-b border-[#F5F5F7]/10 pb-4">
+                  <span className="font-mono-tech text-xs font-medium text-[#D4A359]">
                     DIVISION {div.index}
                   </span>
-                  <span className="h-2 w-2 rotate-45 bg-[#C99A3D]" aria-hidden="true" />
+                  <span className="h-2 w-2 rotate-45 bg-[#D4A359]" aria-hidden="true" />
                 </div>
 
-                <h3 className="mt-6 font-display text-2xl font-bold text-[#0B1120]">
+                <h3 className="mt-6 font-display text-2xl font-bold text-[#F5F5F7]">
                   {div.title}
                 </h3>
-                <p className="mt-2 font-mono-tech text-xs text-[#9E1B24]">
+                <p className="mt-2 font-mono-tech text-xs text-[#D4A359]">
                   {div.subtitle}
                 </p>
-                <p className="mt-4 font-body text-sm leading-relaxed text-[#475569]">
+                <p className="mt-4 font-body text-sm leading-relaxed text-[#A1A1AA]">
                   {div.description}
                 </p>
 
-                <ul className="mt-6 space-y-2 border-t border-[#0B1120]/10 pt-5 font-body text-sm text-[#0B1120]">
+                <ul className="mt-6 space-y-2 border-t border-[#F5F5F7]/10 pt-5 font-body text-sm text-[#F5F5F7]">
                   {div.capabilities.map((cap) => (
                     <li key={cap} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#9E1B24]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D4A359]" />
                       <span>{cap}</span>
                     </li>
                   ))}
@@ -57,7 +57,7 @@ export function DivisionsSection() {
               <div className="mt-8 pt-2">
                 <Link
                   href={div.href}
-                  className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[#9E1B24] no-underline hover:underline"
+                  className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[#D4A359] no-underline hover:underline"
                 >
                   Explore {div.title} &rarr;
                 </Link>
