@@ -12,6 +12,7 @@ const headerLinks = [
   { label: "Why Us", href: "/why-us" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
+  { label: "Clients", href: "/clients" },
   { label: "Blogs", href: "/blogs" },
   { label: "FAQs", href: "/faqs" },
   { label: "Careers", href: "/careers" },

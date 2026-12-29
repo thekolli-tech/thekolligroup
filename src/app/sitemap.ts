@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/why-us",
     "/services",
     "/products",
+    "/clients",
     "/blogs",
     "/insights",
     "/faqs",

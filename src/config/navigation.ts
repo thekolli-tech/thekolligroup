@@ -41,6 +41,11 @@ export const mainNavItems: NavItem[] = [
     description: "Proprietary software products — Launching Soon.",
   },
   {
+    label: "Clients",
+    href: "/clients",
+    description: "Organizations partnering with THEKOLLI GROUP.",
+  },
+  {
     label: "Services",
     href: "/services",
     description: "Bespoke engineering, consulting, and technical delivery.",
