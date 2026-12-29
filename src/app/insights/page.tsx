@@ -4,47 +4,49 @@ import { constructMetadata } from "@/lib/seo";
 import { insightsData } from "@/config/philosophy";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Insights",
+  title: "Insights | THEKOLLI GROUP",
   description:
-    "Engineering perspectives and architectural notes from THEKOLLI Technologies.",
+    "Engineering perspectives and architectural notes from THEKOLLI GROUP.",
   path: "/insights",
 });
 
 export default function InsightsPage() {
   return (
-    <div className="py-20 lg:py-28">
+    <div className="bg-[#09090B] py-20 lg:py-28">
       <div className="tk-wrap">
-        <div className="max-w-3xl">
-          <p className="tk-eyebrow">Insights</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#F5F5F7]">
-            Engineering perspectives.
-          </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#A1A1AA]">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="tk-eyebrow">Insights</p>
+            <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-semibold text-[#F5F5F7]">
+              Engineering perspectives.
+            </h1>
+          </div>
+          <p className="max-w-md font-body text-base leading-relaxed text-[#A1A1AA] md:text-right">
             Architectural notes on systems thinking, digital trust, and practical automation.
           </p>
         </div>
 
-        <div className="my-14 h-px bg-[var(--border-subtle)]" />
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {insightsData.map((article) => (
             <article
               key={article.slug}
-              className="border border-[#F5F5F7]/20 bg-[#FDFBF7] p-8"
+              className="tk-liquid-glass flex flex-col justify-between rounded-[28px] p-8"
             >
-              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#D4A359]">
-                {article.tag}
-              </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-[#F5F5F7]">
-                {article.title}
-              </h2>
-              <p className="mt-4 font-body text-sm font-medium leading-relaxed text-[#F5F5F7]">
-                {article.excerpt}
-              </p>
-              <div className="mt-4 space-y-3 font-body text-sm leading-relaxed text-[#A1A1AA]">
-                {article.body.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <div>
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[#D4A359]">
+                  {article.tag}
+                </span>
+                <h2 className="mt-3 font-display text-2xl font-semibold leading-tight text-[#F5F5F7]">
+                  {article.title}
+                </h2>
+                <p className="mt-4 font-body text-sm font-medium leading-relaxed text-[#E4E4E7]">
+                  {article.excerpt}
+                </p>
+                <div className="mt-4 space-y-3 font-body text-sm leading-relaxed text-[#A1A1AA]">
+                  {article.body.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
               </div>
             </article>
           ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { insightsData, type InsightArticle } from "@/config/philosophy";
 import { GlassSurface } from "@/components/ui/GlassSurface";
@@ -15,11 +16,16 @@ export function InsightsSection() {
       className="border-b border-white/10 bg-[#09090B] py-20 lg:py-28"
     >
       <div className="tk-wrap">
-        <div className="max-w-2xl">
-          <p className="tk-eyebrow">Insights</p>
-          <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold text-[#F5F5F7]">
-            Engineering perspectives.
-          </h2>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="tk-eyebrow">Insights</p>
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold text-[#F5F5F7]">
+              Engineering perspectives.
+            </h2>
+          </div>
+          <Link href="/insights" className="tk-pill self-start md:self-auto">
+            All Engineering Notes &rarr;
+          </Link>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">

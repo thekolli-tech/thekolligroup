@@ -10,7 +10,7 @@ import { FounderSection } from "@/components/sections/FounderSection";
 export const metadata: Metadata = constructMetadata({
   title: "About",
   description:
-    "About THEKOLLI Technologies Ã¢â‚¬â€ a global technology company building proprietary products and delivering enterprise software, artificial intelligence, and cybersecurity solutions.",
+    "About THEKOLLI Technologies ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â a global technology company building proprietary products and delivering enterprise software, artificial intelligence, and cybersecurity solutions.",
   path: "/about",
 });
 
@@ -100,11 +100,11 @@ export default function AboutPage() {
 
         {/* Engineering Approach, Long-Term Vision & Commitment */}
         <div className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-[24px] border border-[#F5F5F7]/12 bg-[#FDFBF7] p-8">
+          <div className="tk-liquid-glass rounded-[24px] p-8">
             <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
               Approach to Engineering
             </span>
-            <h3 className="mt-3 font-display text-2xl font-bold text-[#F5F5F7]">
+            <h3 className="mt-3 font-display text-2xl font-semibold text-[#F5F5F7]">
               Clarity before complexity.
             </h3>
             <p className="mt-3 font-body text-sm leading-relaxed text-[#A1A1AA]">
@@ -112,11 +112,11 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-[24px] border border-[#F5F5F7]/12 bg-[#FDFBF7] p-8">
+          <div className="tk-liquid-glass rounded-[24px] p-8">
             <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
               Long-Term Vision
             </span>
-            <h3 className="mt-3 font-display text-2xl font-bold text-[#F5F5F7]">
+            <h3 className="mt-3 font-display text-2xl font-semibold text-[#F5F5F7]">
               Built to endure.
             </h3>
             <p className="mt-3 font-body text-sm leading-relaxed text-[#A1A1AA]">
@@ -124,15 +124,15 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-[24px] bg-[#F5F5F7] p-8 text-[#09090B]">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
+          <div className="tk-liquid-glass-dark rounded-[24px] p-8 text-[#F5F5F7]">
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#E8C68A]">
               Our Commitment
             </span>
-            <h3 className="mt-3 font-display text-2xl font-bold">
+            <h3 className="mt-3 font-display text-2xl font-semibold">
               Useful technology.
             </h3>
-            <p className="mt-3 font-body text-sm leading-relaxed text-[#27272A]">
-              Every system we design is measured by real operational usefulnessÃ¢â‚¬â€helping organizations work with greater clarity, speed, and security.
+            <p className="mt-3 font-body text-sm leading-relaxed text-[#A1A1AA]">
+              Every system we design is measured by real operational usefulness&mdash;helping organizations work with greater clarity, speed, and security.
             </p>
           </div>
         </div>

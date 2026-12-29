@@ -134,6 +134,20 @@ export function HeroSection() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Mobile Capability Pills (so mobile isn't empty below the orbital lens) */}
+        <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+          {ORBIT_BADGES.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="tk-liquid-glass inline-flex items-center justify-center gap-2 rounded-full px-3 py-2.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#F5F5F7] no-underline"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A359]" />
+              <span className="truncate">{item.label}</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

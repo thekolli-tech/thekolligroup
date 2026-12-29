@@ -42,7 +42,7 @@ export default function CareersPage() {
           </p>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-[#D4A359]/20 bg-[#FDFBF7] p-6">
+        <div className="tk-liquid-glass mt-8 rounded-2xl p-6">
           <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
             Current Hiring Status &middot; General Applications Only
           </p>
@@ -69,21 +69,21 @@ export default function CareersPage() {
           ))}
         </div>
 
-        <div className="mt-14 rounded-[32px] bg-[#F5F5F7] p-8 text-[#09090B] lg:p-12">
-          <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
+        <div className="tk-liquid-glass-dark mt-14 rounded-[32px] p-8 text-[#F5F5F7] lg:p-12">
+          <p className="font-mono-tech text-xs uppercase tracking-widest text-[#E8C68A]">
             General Expression of Interest
           </p>
-          <h3 className="mt-2 font-display text-3xl font-bold">
+          <h3 className="mt-2 font-display text-3xl font-semibold">
             Share your work directly with our team.
           </h3>
-          <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-[#27272A]">
+          <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-[#A1A1AA]">
             Send an introduction to{" "}
-            <span className="font-mono-tech text-[#09090B]">{siteConfig.contact.careersEmail}</span>{" "}
+            <span className="font-mono-tech text-[#F5F5F7]">{siteConfig.contact.careersEmail}</span>{" "}
             with links to systems, repositories, or design work you have built.
           </p>
           <div className="mt-8">
             <a
-              href={`mailto:${siteConfig.contact.careersEmail}?subject=General%20Application%20%E2%80%94%20THEKOLLI%20Technologies`}
+              href={`mailto:${siteConfig.contact.careersEmail}?subject=General%20Application%20%E2%80%94%20THEKOLLI%20GROUP`}
               className="tk-pill verm big"
             >
               Send General Application &rarr;

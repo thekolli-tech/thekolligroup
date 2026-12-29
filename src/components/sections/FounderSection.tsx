@@ -5,15 +5,15 @@ export function FounderSection() {
     <section
       id="founder"
       aria-label="Founder and Chief Executive Officer"
-      className="my-20 rounded-[32px] bg-[#F5F5F7] p-8 text-[#09090B] shadow-2xl sm:p-12 lg:p-16"
+      className="tk-liquid-glass-dark my-20 rounded-[32px] p-8 text-[#F5F5F7] sm:p-12 lg:p-16"
     >
       {/* Top Architectural Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#09090B]/12 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/12 pb-5">
         <span className="font-mono-tech text-xs uppercase tracking-[0.24em] text-[#D4A359]">
           Leadership &amp; Founding Perspective
         </span>
-        <span className="font-mono-tech text-xs text-[#27272A]">
-          THEKOLLI Technologies
+        <span className="font-mono-tech text-xs text-[#A1A1AA]">
+          THEKOLLI GROUP
         </span>
       </div>
 
@@ -31,14 +31,14 @@ export function FounderSection() {
             <path d="M2 28L28 2" stroke="#D4A359" strokeWidth="1.5" />
           </svg>
 
-          <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] font-bold leading-[1.02] tracking-[-0.025em] text-[#09090B]">
+          <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[#F5F5F7]">
             Charan Teja Kolli
           </h2>
           <p className="mt-3 font-mono-tech text-xs uppercase tracking-[0.22em] text-[#D4A359]">
             Founder &amp; CEO
           </p>
-          <p className="mt-1 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#27272A]/80">
-            THEKOLLI Technologies
+          <p className="mt-1 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
+            THEKOLLI GROUP
           </p>
 
           <div className="mt-7 h-px w-24 bg-[#D4A359]" aria-hidden="true" />
@@ -46,9 +46,9 @@ export function FounderSection() {
 
         {/* Right: Editorial Message (7 cols) */}
         <div className="lg:col-span-7">
-          <div className="space-y-5 font-body text-base leading-relaxed text-[#27272A] sm:text-[17px]">
-            <p className="text-[#09090B]">
-              THEKOLLI Technologies was founded with a clear ambition: to build meaningful technology through thoughtful engineering, practical innovation, and a long-term vision.
+          <div className="space-y-5 font-body text-base leading-relaxed text-[#A1A1AA] sm:text-[17px]">
+            <p className="text-[#F5F5F7]">
+              THEKOLLI GROUP was founded with a clear ambition: to build meaningful technology through thoughtful engineering, practical innovation, and a long-term vision.
             </p>
             <p>
               Our focus is on developing useful technology products and delivering engineering services across enterprise software, artificial intelligence, and cybersecurity.
@@ -58,8 +58,8 @@ export function FounderSection() {
             </p>
           </div>
 
-          <div className="mt-8 border-t border-[#09090B]/12 pt-5">
-            <p className="font-mono-tech text-xs text-[#27272A]">
+          <div className="mt-8 border-t border-white/12 pt-5">
+            <p className="font-mono-tech text-xs text-[#E4E4E7]">
               &mdash; Charan Teja Kolli, Founder &amp; CEO
             </p>
           </div>

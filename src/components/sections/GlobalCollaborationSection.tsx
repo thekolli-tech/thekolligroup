@@ -169,15 +169,21 @@ export function GlobalCollaborationSection() {
       className="border-b border-white/10 bg-[#09090B] py-20 text-[#F5F5F7] lg:py-28"
     >
       <div className="tk-wrap">
-        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
-          Global Collaboration
-        </p>
-        <h2 className="mt-2 max-w-[14ch] font-display text-[clamp(2.2rem,5.5vw,4.2rem)] font-bold">
-          Open to the world.
-        </h2>
-        <p className="mt-5 max-w-[54ch] font-body text-base leading-relaxed text-[#A1A1AA]">
-          THEKOLLI GROUP works with businesses internationally. Tell us your time zone and we will meet you there.
-        </p>
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+          <div>
+            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
+              Global Collaboration
+            </p>
+            <h2 className="mt-2 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold text-[#F5F5F7]">
+              Open to the world.
+            </h2>
+          </div>
+          <div className="max-w-md md:text-right">
+            <p className="font-body text-base leading-relaxed text-[#A1A1AA]">
+              THEKOLLI GROUP works with organizations internationally. Tell us your time zone and we will meet you there.
+            </p>
+          </div>
+        </div>
 
         {/* 6 Real-Time Numberless Analog Clocks inside Liquid Glass Lenses */}
         <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
