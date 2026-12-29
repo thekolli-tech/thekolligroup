@@ -4,20 +4,72 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/config/site";
-import { divisionsData } from "@/config/capabilities";
-import { GlassSurface, LiquidAmbientCanvas } from "@/components/ui/GlassSurface";
+import { LiquidAmbientCanvas } from "@/components/ui/GlassSurface";
+import { AntigravityParticleField } from "@/components/ui/AntigravityParticleField";
+
+const FLOATING_NODES = [
+  {
+    label: "Architectural Clarity",
+    pos: "top-14 left-[6%] hidden lg:inline-flex",
+    duration: 5.8,
+    delay: 0.2,
+  },
+  {
+    label: "Zero-Trust Systems",
+    pos: "top-20 right-[7%] hidden lg:inline-flex",
+    duration: 6.6,
+    delay: 0.45,
+  },
+  {
+    label: "Applied Intelligence",
+    pos: "bottom-16 left-[9%] hidden lg:inline-flex",
+    duration: 6.2,
+    delay: 0.3,
+  },
+  {
+    label: "Global Engineering",
+    pos: "bottom-14 right-[8%] hidden lg:inline-flex",
+    duration: 7.0,
+    delay: 0.55,
+  },
+];
 
 export function HeroSection() {
   return (
     <section
       id="top"
       aria-label="THEKOLLI GROUP Technology Overview"
-      className="tk-blueprint-bg relative overflow-hidden border-b border-white/10 bg-[#09090B] py-20 lg:py-28"
+      className="tk-blueprint-bg relative flex min-h-[82vh] items-center overflow-hidden border-b border-white/10 bg-[#09090B] py-20 lg:py-28"
     >
       {/* Drifting Liquid Gold & Platinum Caustics */}
       <LiquidAmbientCanvas />
 
-      <div className="tk-wrap relative z-10">
+      {/* Interactive Antigravity Magnetic Particle & Constellation Field */}
+      <AntigravityParticleField />
+
+      {/* Weightless Floating Glass Nodes (Desktop Perimeter) */}
+      {FLOATING_NODES.map((node) => (
+        <motion.div
+          key={node.label}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: [-7, 7, -7] }}
+          transition={{
+            opacity: { duration: 0.7, delay: node.delay },
+            y: {
+              duration: node.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: node.delay,
+            },
+          }}
+          className={`tk-liquid-glass pointer-events-none absolute z-10 items-center gap-2.5 rounded-full px-4 py-2 font-mono-tech text-[11px] uppercase tracking-wider text-[#E4E4E7] ${node.pos}`}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D4A359] shadow-[0_0_8px_#D4A359]" />
+          <span>{node.label}</span>
+        </motion.div>
+      ))}
+
+      <div className="tk-wrap relative z-20">
         {/* Centered Editorial Hero */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
@@ -34,52 +86,13 @@ export function HeroSection() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link href="#ecosystem" className="tk-pill verm big">
-              Explore Divisions &rarr;
-            </Link>
-            <Link href="/services" className="tk-pill big">
+            <Link href="/services" className="tk-pill verm big">
               Service Portfolio &rarr;
             </Link>
-          </div>
-        </motion.div>
-
-        {/* Interactive 3-Column Liquid Glass Architecture Dock */}
-        <motion.div
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3"
-        >
-          {divisionsData.map((division) => (
-            <Link
-              key={division.id}
-              href={division.href}
-              className="block no-underline"
-            >
-              <GlassSurface className="flex h-full flex-col justify-between rounded-[26px] p-7 transition-transform duration-300 hover:-translate-y-1.5">
-                <div>
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                    <span className="font-mono-tech text-xs font-semibold text-[#D4A359]">
-                      {division.index}
-                    </span>
-                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#A1A1AA]">
-                      Division
-                    </span>
-                  </div>
-                  <h2 className="mt-4 font-display text-2xl font-semibold text-[#F5F5F7] transition-colors group-hover:text-[#E8C68A]">
-                    {division.title}
-                  </h2>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-[#A1A1AA]">
-                    {division.subtitle}
-                  </p>
-                </div>
-
-                <span className="mt-6 inline-block font-mono-tech text-xs font-medium text-[#D4A359]">
-                  Explore &rarr;
-                </span>
-              </GlassSurface>
+            <Link href="/clients" className="tk-pill big">
+              Our Clients &rarr;
             </Link>
-          ))}
+          </div>
         </motion.div>
       </div>
     </section>
