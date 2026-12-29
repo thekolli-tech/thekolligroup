@@ -179,15 +179,15 @@ export function GlobalCollaborationSection() {
           THEKOLLI GROUP works with businesses internationally. Tell us your time zone and we will meet you there.
         </p>
 
-        {/* 6 Real-Time Numberless Analog Clocks */}
-        <div className="mt-12 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
+        {/* 6 Real-Time Numberless Analog Clocks inside Liquid Glass Lenses */}
+        <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
           {CITIES.map((city, idx) => (
             <div
               key={city.name}
-              className="flex flex-col items-center text-center"
+              className="tk-liquid-glass flex flex-col items-center rounded-3xl p-5 text-center transition-transform duration-300 hover:-translate-y-1"
             >
               <AnalogClock angles={clocks[idx]} cityName={city.name} />
-              <span className="mt-4 block font-mono-tech text-xs text-[#A1A1AA]">
+              <span className="mt-4 block font-mono-tech text-xs text-[#E4E4E7]">
                 {city.name}
               </span>
             </div>
