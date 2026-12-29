@@ -7,24 +7,35 @@ import { GlassSurface, LiquidAmbientCanvas } from "@/components/ui/GlassSurface"
 export const metadata: Metadata = constructMetadata({
   title: "Clients",
   description:
-    "Organizations partnering with THEKOLLI GROUP, including Property Studio, across software engineering, digital platforms, and technology delivery.",
+    "Organizations partnering with THEKOLLI GROUP, including Property Studio (www.propertystudio.org) — a Real Estate Business & Transaction Ecosystem.",
   path: "/clients",
 });
 
-const CLIENTS = [
+const PROPERTY_STUDIO_PARTICIPANTS = [
   {
-    index: "01",
-    name: "Property Studio",
-    sector: "Real Estate & Property Advisory",
-    status: "Featured Client",
-    summary:
-      "Partnering with Property Studio to architect a modern digital presence, structured property showcase workflows, and resilient web engineering.",
-    deliverables: [
-      "Web Platform & Digital Experience",
-      "Technical SEO & Performance Architecture",
-      "Responsive UI/UX Engineering",
-      "Ongoing Support & Maintenance",
-    ],
+    role: "Property Seekers",
+    detail: "Looking for properties to buy, sell, or rent.",
+  },
+  {
+    role: "Real Estate Agents & Brokers",
+    detail: "Sourcing properties, managing clients, and facilitating deals.",
+  },
+  {
+    role: "Channel Partners & Resellers",
+    detail: "Collaborating on property sales and earning through transactions.",
+  },
+  {
+    role: "Developers & Builders",
+    detail: "Promoting projects and connecting with buyers and sales networks.",
+  },
+  {
+    role: "Landowners & Investors",
+    detail: "Exploring curated property and development opportunities.",
+  },
+  {
+    role: "Property Service Professionals",
+    detail:
+      "Architects, engineers, interior designers, and vendors supporting real-estate projects.",
   },
 ];
 
@@ -43,61 +54,78 @@ export default function ClientsPage() {
             </h1>
           </div>
           <p className="max-w-md font-body text-base leading-relaxed text-[#A1A1AA] md:text-right">
-            Organizations we collaborate with across software engineering, AI workflows, and digital platforms.
+            Organizations and platforms we partner with across enterprise software, interconnected marketplaces, and digital infrastructure.
           </p>
         </div>
 
-        {/* Featured Client Showcase */}
-        <div className="mt-12 space-y-8">
-          {CLIENTS.map((client) => (
-            <GlassSurface
-              key={client.name}
-              variant="gold"
-              className="rounded-[32px] p-8 sm:p-12"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono-tech text-xs font-semibold text-[#D4A359]">
-                    {client.index}
-                  </span>
-                  <span className="font-mono-tech text-xs uppercase tracking-widest text-[#A1A1AA]">
-                    {client.sector}
-                  </span>
-                </div>
-                <span className="rounded-full border border-[#D4A359]/40 bg-[#D4A359]/15 px-3.5 py-1 font-mono-tech text-[11px] uppercase tracking-widest text-[#E8C68A]">
-                  {client.status}
+        {/* Featured Client: Property Studio */}
+        <div className="mt-12">
+          <GlassSurface variant="gold" className="rounded-[32px] p-8 sm:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono-tech text-xs font-semibold text-[#D4A359]">
+                  01
+                </span>
+                <span className="font-mono-tech text-xs uppercase tracking-widest text-[#A1A1AA]">
+                  Real Estate Business &amp; Transaction Ecosystem
                 </span>
               </div>
+              <a
+                href="https://www.propertystudio.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-[#D4A359]/40 bg-[#D4A359]/15 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-[#E8C68A] no-underline transition-colors hover:bg-[#D4A359]/25"
+              >
+                www.propertystudio.org &rarr;
+              </a>
+            </div>
 
-              <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <h2 className="font-display text-3xl font-semibold text-[#F5F5F7] sm:text-4xl">
-                    {client.name}
-                  </h2>
-                  <p className="mt-4 font-body text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-                    {client.summary}
-                  </p>
-                </div>
+            <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h2 className="font-display text-3xl font-semibold text-[#F5F5F7] sm:text-4xl">
+                  Property Studio
+                </h2>
+                <p className="mt-4 font-body text-base leading-relaxed text-[#E4E4E7]">
+                  Property Studio is a Real Estate Business &amp; Transaction Ecosystem designed to digitise and connect the entire real-estate industry.
+                </p>
+                <p className="mt-4 font-body text-sm leading-relaxed text-[#A1A1AA]">
+                  Rather than operating as just a property-listing portal, it provides a common platform where property professionals manage business activities, discover opportunities, connect with industry participants, and facilitate transactions across an interconnected marketplace and business network.
+                </p>
 
-                <div className="lg:col-span-6">
-                  <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
-                    Engagement Scope
-                  </p>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {client.deliverables.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#09090B]/60 px-4 py-3 font-mono-tech text-xs text-[#E4E4E7]"
-                      >
-                        <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#D4A359]" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
+                <div className="mt-7">
+                  <a
+                    href="https://www.propertystudio.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tk-pill verm"
+                  >
+                    Visit Property Studio &rarr;
+                  </a>
                 </div>
               </div>
-            </GlassSurface>
-          ))}
+
+              <div className="lg:col-span-7">
+                <p className="font-mono-tech text-xs uppercase tracking-widest text-[#D4A359]">
+                  Ecosystem Participants Connected
+                </p>
+                <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {PROPERTY_STUDIO_PARTICIPANTS.map((item) => (
+                    <div
+                      key={item.role}
+                      className="rounded-2xl border border-white/10 bg-[#09090B]/65 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                    >
+                      <h3 className="font-display text-base font-semibold text-[#F5F5F7]">
+                        {item.role}
+                      </h3>
+                      <p className="mt-1 font-body text-xs leading-relaxed text-[#A1A1AA]">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </GlassSurface>
         </div>
 
         {/* Become a Client CTA */}
