@@ -165,7 +165,12 @@ export interface ServiceOffering {
   number: string;
   title: string;
   division: OfficialDivision;
-  category: "AI & Intelligence" | "Software & Cloud" | "Growth & Digital" | "Security & Infrastructure";
+  category:
+    | "AI & Intelligence"
+    | "Software & Cloud"
+    | "Growth & Digital"
+    | "Security & Infrastructure"
+    | "Operations & Trade";
   items: string[];
 }
 
@@ -329,4 +334,54 @@ export const servicesCatalog: ServiceOffering[] = [
       "Compliance readiness support for applicable standards and regulations",
     ],
   },
+  {
+    number: "14",
+    title: "Business Process & Trade Support",
+    division: "Enterprise Software",
+    category: "Operations & Trade",
+    items: [
+      "Business process coordination and operational assistance",
+      "Export and import documentation support",
+      "Data, document and records management",
+      "Administrative and process support for business teams",
+    ],
+  },
 ];
+
+export const deliverySteps = [
+  {
+    step: "01",
+    title: "Discover",
+    description:
+      "Understand business goals, current systems, users, and operational challenges.",
+  },
+  {
+    step: "02",
+    title: "Design",
+    description:
+      "Define the solution, architecture, delivery plan, scope, and success measures.",
+  },
+  {
+    step: "03",
+    title: "Build",
+    description:
+      "Develop, integrate, test, and refine the solution with the right people and technologies.",
+  },
+  {
+    step: "04",
+    title: "Deploy & Improve",
+    description:
+      "Launch, monitor, support, and continuously optimize for performance and business value.",
+  },
+] as const;
+
+export const industriesList = [
+  "Technology Companies",
+  "Professional Services",
+  "Healthcare",
+  "Recruitment",
+  "Manufacturing",
+  "Logistics",
+  "Retail",
+  "Education",
+] as const;
