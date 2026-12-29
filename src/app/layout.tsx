@@ -8,6 +8,7 @@ import {
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ConditionalFooter } from "@/components/footer/ConditionalFooter";
+import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 import { constructMetadata, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
@@ -65,6 +66,7 @@ export default function RootLayout({
         <link rel="icon" href={siteConfig.logoPath} />
       </head>
       <body className="m-0 p-0 flex min-h-screen flex-col antialiased selection:bg-[#D4A359] selection:text-[#09090B]">
+        <ScrollProgressBar />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#D4A359] focus:text-[#09090B] focus:px-4 focus:py-2 focus:font-mono-tech focus:text-sm"

@@ -155,6 +155,31 @@ h6 {
   }
 }
 
+@keyframes tkMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tk-marquee {
+  animation: tkMarquee 42s linear infinite;
+}
+
+.tk-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Architectural Blueprint Grid for Liquid Glass Refraction */
+.tk-blueprint-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 .tk-orb-1 {
   animation: tkDrift1 16s ease-in-out infinite;
 }
