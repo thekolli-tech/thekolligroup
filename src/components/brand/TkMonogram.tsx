@@ -11,7 +11,7 @@ interface TkMonogramProps {
  * Distinctive Geometric TK Monogram
  * Two crossing structural threads forming T and K:
  * - Primary architectural warp/weft in currentColor (Deep Walnut / Ivory)
- * - Active Vermilion (#A52E27) diagonal tension thread
+ * - Active Vermilion (#9E1B24) diagonal tension thread
  * - Natural Sandalwood (#B77A50) intersection nodes
  */
 export function TkMonogram({
@@ -52,7 +52,7 @@ export function TkMonogram({
       {/* Vermilion active tension thread forming the lower K leg */}
       <path
         d="M139 48L184 108"
-        stroke="#A52E27"
+        stroke="#9E1B24"
         strokeWidth="9.5"
         strokeLinecap="square"
         pathLength={animateDraw ? 1 : undefined}

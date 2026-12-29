@@ -49,10 +49,10 @@ export function BrandLogo({
             className="h-auto w-full object-contain"
           />
         </div>
-        <span className="mt-3 font-display text-lg font-bold tracking-[0.26em] text-[#342722]">
+        <span className="mt-3 font-display text-lg font-bold tracking-[0.26em] text-[#0B1120]">
           {siteConfig.name}
         </span>
-        <span className="mt-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#8E1B22]">
+        <span className="mt-1 font-mono-tech text-[10px] font-medium uppercase tracking-[0.38em] text-[#9E1B24]">
           {sublabel}
         </span>
       </div>
@@ -72,10 +72,10 @@ export function BrandLogo({
         />
       </div>
       <div className="flex flex-col leading-none">
-        <span className="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#342722]">
+        <span className="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-[#0B1120]">
           {siteConfig.name}
         </span>
-        <span className="mt-0.5 font-mono-tech text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.26em] text-[#8E1B22]">
+        <span className="mt-0.5 font-mono-tech text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.26em] text-[#9E1B24]">
           {sublabel}
         </span>
       </div>

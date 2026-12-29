@@ -9,7 +9,9 @@ import { MobileNav } from "./MobileNav";
 
 const headerLinks = [
   { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
+  { label: "Insights", href: "/insights" },
   { label: "Careers", href: "/careers" },
 ];
 
@@ -29,19 +31,15 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  if (
-    pathname?.startsWith("/app") ||
-    pathname?.startsWith("/products/technologies") ||
-    pathname?.startsWith("/products/rituals")
-  ) {
+  if (pathname?.startsWith("/app")) {
     return null;
   }
 
   return (
     <>
-      <div className="sticky top-3 z-40 px-3 sm:px-4">
-        <header className="tk-liquid-glass mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 sm:gap-4 rounded-full px-3.5 sm:px-5">
-          {/* Transparent Burgundy & Gold K Logo */}
+      <div className="sticky top-3 z-40 px-3 sm:px-6">
+        <header className="tk-liquid-nav mx-auto flex h-[68px] max-w-[1200px] items-center justify-between gap-3 rounded-full px-4 sm:px-6">
+          {/* Transparent Gold & Crimson K Logo */}
           <Link
             href="/"
             className="flex items-center gap-2 no-underline shrink-0"
@@ -53,7 +51,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-1 lg:flex"
           >
             {headerLinks.map((item) => {
               const isActive =
@@ -62,8 +60,10 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap font-body text-sm font-medium transition-colors hover:text-[#8E1B22] ${
-                    isActive ? "text-[#8E1B22]" : "text-[#342722]/85"
+                  className={`whitespace-nowrap rounded-full px-4 py-2 font-body text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-[#FFFFFF] text-[#9E1B24] shadow-[0_2px_10px_rgba(15,23,42,0.06),0_0_0_1px_rgba(116,137,239,0.22)]"
+                      : "text-[#0B1120]/80 hover:bg-[#FFFFFF]/65 hover:text-[#0B1120]"
                   }`}
                   aria-current={isActive ? "page" : undefined}
                 >
@@ -75,7 +75,10 @@ export function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <Link href="/contact" className="tk-pill verm hidden sm:inline-flex">
+            <Link
+              href="/contact"
+              className="tk-pill verm !min-h-[40px] !px-5 !text-sm hidden sm:inline-flex"
+            >
               Contact
             </Link>
 
@@ -87,9 +90,9 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="tk-menu-drawer"
               aria-label="Open full navigation"
-              className="tk-pill !px-3.5 sm:!px-5 !text-xs sm:!text-sm"
+              className="tk-pill !min-h-[40px] !px-4 !text-xs sm:!text-sm lg:hidden"
             >
-              Want more?
+              Menu
             </button>
           </div>
         </header>

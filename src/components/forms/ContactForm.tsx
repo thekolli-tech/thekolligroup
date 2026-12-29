@@ -116,13 +116,13 @@ export function ContactForm() {
         aria-live="polite"
         className="tk-liquid-glass rounded-3xl p-8 md:p-10"
       >
-        <span className="font-mono-tech text-xs uppercase tracking-widest text-[#8E1B22]">
+        <span className="font-mono-tech text-xs uppercase tracking-widest text-[#9E1B24]">
           Enquiry Sent
         </span>
-        <h3 className="mt-2 font-display text-3xl font-bold text-[#342722]">
+        <h3 className="mt-2 font-display text-3xl font-bold text-[#0B1120]">
           {CONTACT_CONFIRMATION_TITLE}
         </h3>
-        <p className="mt-3 font-body text-base leading-relaxed text-[#5C4B44]">
+        <p className="mt-3 font-body text-base leading-relaxed text-[#475569]">
           {CONTACT_CONFIRMATION_BODY}
         </p>
         <button
@@ -151,7 +151,7 @@ export function ContactForm() {
         <span className="font-mono-tech text-xs uppercase tracking-widest text-[#B77A50]">
           Business Inquiry
         </span>
-        <span className="font-mono-tech text-xs text-[#8E1B22]">
+        <span className="font-mono-tech text-xs text-[#9E1B24]">
           {siteConfig.contact.email}
         </span>
       </div>
@@ -173,7 +173,7 @@ export function ContactForm() {
       {formError && (
         <div
           role="alert"
-          className="rounded-xl border border-[#A52E27] bg-[#A52E27]/10 px-4 py-3 font-body text-sm text-[#A52E27]"
+          className="rounded-xl border border-[#9E1B24] bg-[#9E1B24]/10 px-4 py-3 font-body text-sm text-[#9E1B24]"
         >
           {formError}
         </div>
@@ -183,7 +183,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-fullName"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Full Name *
           </label>
@@ -199,10 +199,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.fullName)}
             aria-describedby={fieldErrors.fullName ? "err-fullName" : undefined}
             placeholder="Your full name"
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.fullName && (
-            <p id="err-fullName" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-fullName" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.fullName}
             </p>
           )}
@@ -211,7 +211,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Business Email *
           </label>
@@ -227,10 +227,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={fieldErrors.email ? "err-email" : undefined}
             placeholder="name@company.com"
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.email && (
-            <p id="err-email" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-email" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.email}
             </p>
           )}
@@ -241,7 +241,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-company"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Company / Organization
           </label>
@@ -256,10 +256,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.company)}
             aria-describedby={fieldErrors.company ? "err-company" : undefined}
             placeholder="Organization"
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.company && (
-            <p id="err-company" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-company" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.company}
             </p>
           )}
@@ -268,7 +268,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-phone"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Phone Number
           </label>
@@ -283,10 +283,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.phone)}
             aria-describedby={fieldErrors.phone ? "err-phone" : undefined}
             placeholder="+1 / +91 ..."
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.phone && (
-            <p id="err-phone" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-phone" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.phone}
             </p>
           )}
@@ -295,7 +295,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-country"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Country
           </label>
@@ -310,10 +310,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.country)}
             aria-describedby={fieldErrors.country ? "err-country" : undefined}
             placeholder="Country"
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.country && (
-            <p id="err-country" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-country" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.country}
             </p>
           )}
@@ -324,7 +324,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-inquiryType"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Inquiry Type *
           </label>
@@ -341,7 +341,7 @@ export function ContactForm() {
             aria-describedby={
               fieldErrors.inquiryType ? "err-inquiryType" : undefined
             }
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC] px-4 py-3 font-body text-base text-[#342722] focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF] px-4 py-3 font-body text-base text-[#0B1120] focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           >
             {INQUIRY_TYPES.map((typeOption) => (
               <option key={typeOption} value={typeOption}>
@@ -352,7 +352,7 @@ export function ContactForm() {
           {fieldErrors.inquiryType && (
             <p
               id="err-inquiryType"
-              className="mt-1.5 font-body text-xs text-[#A52E27]"
+              className="mt-1.5 font-body text-xs text-[#9E1B24]"
             >
               {fieldErrors.inquiryType}
             </p>
@@ -362,7 +362,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-subject"
-            className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+            className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
           >
             Subject *
           </label>
@@ -378,10 +378,10 @@ export function ContactForm() {
             aria-invalid={Boolean(fieldErrors.subject)}
             aria-describedby={fieldErrors.subject ? "err-subject" : undefined}
             placeholder="Brief topic of your inquiry"
-            className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+            className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
           />
           {fieldErrors.subject && (
-            <p id="err-subject" className="mt-1.5 font-body text-xs text-[#A52E27]">
+            <p id="err-subject" className="mt-1.5 font-body text-xs text-[#9E1B24]">
               {fieldErrors.subject}
             </p>
           )}
@@ -391,7 +391,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-message"
-          className="block font-mono-tech text-xs uppercase tracking-wider text-[#342722]"
+          className="block font-mono-tech text-xs uppercase tracking-wider text-[#0B1120]"
         >
           Message *
         </label>
@@ -407,17 +407,17 @@ export function ContactForm() {
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "err-message" : undefined}
           placeholder="Tell us what you are building, automating, or looking to solve..."
-          className="mt-2 w-full rounded-xl border border-[#342722]/20 bg-[#F8F4EC]/75 px-4 py-3 font-body text-base text-[#342722] placeholder:text-[#342722]/40 focus:border-[#8E1B22] focus:outline-none disabled:opacity-60"
+          className="mt-2 w-full rounded-xl border border-[#0B1120]/20 bg-[#FFFFFF]/75 px-4 py-3 font-body text-base text-[#0B1120] placeholder:text-[#0B1120]/40 focus:border-[#9E1B24] focus:outline-none disabled:opacity-60"
         />
         {fieldErrors.message && (
-          <p id="err-message" className="mt-1.5 font-body text-xs text-[#A52E27]">
+          <p id="err-message" className="mt-1.5 font-body text-xs text-[#9E1B24]">
             {fieldErrors.message}
           </p>
         )}
       </div>
 
       <div className="flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md font-body text-xs leading-relaxed text-[#5C4B44]">
+        <p className="max-w-md font-body text-xs leading-relaxed text-[#475569]">
           Information submitted through this form will be used solely by THEKOLLI Technologies to review and respond to your inquiry.
         </p>
 
@@ -426,7 +426,7 @@ export function ContactForm() {
           disabled={isSubmitting}
           className="tk-pill verm big shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isSubmitting ? "Submitting..." : "Submit Inquiry →"}
+          {isSubmitting ? "Submitting..." : "Submit Inquiry â†’"}
         </button>
       </div>
     </form>

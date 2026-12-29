@@ -1,5 +1,5 @@
 /**
- * Central site configuration for THEKOLLI Technologies
+ * Central site configuration for THEKOLLI GROUP
  */
 
 export const siteConfig = {
@@ -7,12 +7,13 @@ export const siteConfig = {
   legalName: "THEKOLLI GROUP",
   founder: "Charan Teja Kolli",
   tagline: "Engineering what comes next.",
-  positioning: "Global multi-domain group",
-  businessModel: "Hybrid — proprietary brands, products, and technology services",
+  positioning: "Global Technology Company",
+  businessModel:
+    "Hybrid — proprietary software platforms, applied AI, and bespoke engineering",
   description:
-    "THEKOLLI GROUP is an independent global group operating across technology platforms, enterprise software, artificial intelligence, cybersecurity, and botanical personal care.",
+    "THEKOLLI GROUP is an independent global technology company engineering enterprise software platforms, applied artificial intelligence, and security-by-design digital infrastructure.",
   heroSupportingCopy:
-    "We build enduring ventures across enterprise technology and botanical personal care—combining architectural rigor with thoughtful craft.",
+    "We design and engineer resilient enterprise platforms, applied AI systems, and zero-trust cybersecurity infrastructure—built with architectural precision for global scale.",
   metadataYear: "2026",
   logoPath: "/brand/thekolli-logo.png",
 

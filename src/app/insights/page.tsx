@@ -16,10 +16,10 @@ export default function InsightsPage() {
       <div className="tk-wrap">
         <div className="max-w-3xl">
           <p className="tk-eyebrow">Insights</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#342722]">
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-bold text-[#0B1120]">
             Engineering perspectives.
           </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#5C4B44]">
+          <p className="mt-6 font-body text-lg leading-relaxed text-[#475569]">
             Architectural notes on systems thinking, digital trust, and practical automation.
           </p>
         </div>
@@ -30,18 +30,18 @@ export default function InsightsPage() {
           {insightsData.map((article) => (
             <article
               key={article.slug}
-              className="border border-[#342722]/20 bg-[#FDFBF7] p-8"
+              className="border border-[#0B1120]/20 bg-[#FDFBF7] p-8"
             >
-              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#8E1B22]">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#9E1B24]">
                 {article.tag}
               </span>
-              <h2 className="mt-3 font-display text-2xl font-bold text-[#342722]">
+              <h2 className="mt-3 font-display text-2xl font-bold text-[#0B1120]">
                 {article.title}
               </h2>
-              <p className="mt-4 font-body text-sm font-medium leading-relaxed text-[#342722]">
+              <p className="mt-4 font-body text-sm font-medium leading-relaxed text-[#0B1120]">
                 {article.excerpt}
               </p>
-              <div className="mt-4 space-y-3 font-body text-sm leading-relaxed text-[#5C4B44]">
+              <div className="mt-4 space-y-3 font-body text-sm leading-relaxed text-[#475569]">
                 {article.body.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}

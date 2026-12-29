@@ -1,18 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --sand: #b77a50;
-  --verm: #a52e27;
-  --burgundy: #8e1b22;
-  --gold: #c5963e;
-  --ivory: #f8f4ec;
-  --walnut: #342722;
-  --pale: #d9b99b;
+  /* Brand & Liquid Glass Tech Palette */
+  --bg: #ffffff;
+  --panel: #f4f6fb;
+  --cloud: #eceffc;
+  --line: #dce2f2;
 
-  --bg: #f8f4ec;
-  --ink: #342722;
-  --bg2: #d9b99b;
-  --border-subtle: rgba(52, 39, 34, 0.14);
+  --ink: #0b1120;
+  --mist: #475569;
+  --royal: #101840;
+
+  /* THEKOLLI GROUP Logo Accents (Crimson + Brushed Gold) */
+  --verm: #9e1b24;
+  --burgundy: #8e1b22;
+  --gold: #c99a3d;
+
+  /* Legacy variable aliases for backward compatibility */
+  --ivory: #ffffff;
+  --walnut: #0b1120;
+  --sand: #c99a3d;
+  --pale: #e2e8f0;
+  --bg2: #f4f6fb;
+  --border-subtle: rgba(15, 23, 42, 0.09);
 
   --font-display: var(--font-bricolage), "Manrope", system-ui, sans-serif;
   --font-body: var(--font-instrument), system-ui, sans-serif;
@@ -21,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 96px;
   background-color: var(--bg);
   color: var(--ink);
 }
@@ -51,10 +61,15 @@ body {
   outline-offset: 3px;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
-  line-height: 1.02;
+  line-height: 1.04;
 }
 
 .font-display {
@@ -85,51 +100,114 @@ h1, h2, h3, h4, h5, h6 {
 
 @layer components {
   .tk-wrap {
-    max-width: 1240px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 24px;
   }
 
-  /* Authentic Liquid Glass Surfaces (Solid-tinted translucent glass, zero gradients) */
-  .tk-liquid-glass {
-    background-color: rgba(248, 244, 236, 0.62);
-    backdrop-filter: blur(22px) saturate(170%);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, 0.72);
+  /* Floating Iridescent Liquid-Glass Pill Navbar (inspired by seovirji.com) */
+  .tk-liquid-nav {
+    position: relative;
+    background:
+      linear-gradient(
+        112deg,
+        rgba(249, 251, 255, 0.90) 2%,
+        rgba(218, 227, 255, 0.48) 18%,
+        rgba(255, 255, 255, 0.72) 38%,
+        rgba(241, 244, 255, 0.62) 60%,
+        rgba(255, 244, 213, 0.48) 84%,
+        rgba(255, 255, 255, 0.68) 96%
+      ),
+      rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(25px) saturate(165%);
+    -webkit-backdrop-filter: blur(25px) saturate(165%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.85),
-      inset 0 -1px 0 rgba(52, 39, 34, 0.06),
-      0 20px 48px -14px rgba(52, 39, 34, 0.14);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.35s ease;
+      0 0 0 1px rgba(141, 155, 221, 0.28),
+      0 12px 36px rgba(15, 23, 42, 0.08),
+      0 3px 8px rgba(15, 23, 42, 0.03),
+      inset 0 2px 2px #ffffff,
+      inset 0 -2px 6px rgba(116, 135, 233, 0.12);
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tk-liquid-nav::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      rgba(162, 184, 255, 0.65) 0%,
+      #ffffff 18%,
+      rgba(149, 167, 249, 0.65) 38%,
+      #edefff 58%,
+      rgba(255, 228, 163, 0.95) 82%,
+      rgba(170, 181, 255, 0.48) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Specular Top-Lit Liquid Glass Cards */
+  .tk-liquid-glass {
+    position: relative;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(244, 246, 251, 0.82)
+    );
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border: 1px solid rgba(220, 226, 242, 0.95);
+    box-shadow:
+      0 18px 46px -12px rgba(15, 23, 42, 0.08),
+      0 2px 8px rgba(15, 23, 42, 0.03),
+      inset 0 1px 1px #ffffff;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease;
   }
 
   .tk-liquid-glass:hover {
-    border-color: rgba(255, 255, 255, 0.92);
+    border-color: rgba(148, 163, 214, 0.55);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 0 rgba(52, 39, 34, 0.08),
-      0 26px 56px -14px rgba(52, 39, 34, 0.18);
+      0 24px 56px -12px rgba(15, 23, 42, 0.12),
+      0 4px 12px rgba(15, 23, 42, 0.04),
+      inset 0 1px 1px #ffffff;
   }
 
   .tk-liquid-glass-dark {
-    background-color: rgba(42, 31, 27, 0.58);
-    backdrop-filter: blur(22px) saturate(165%);
-    -webkit-backdrop-filter: blur(22px) saturate(165%);
-    border: 1px solid rgba(217, 185, 155, 0.24);
+    position: relative;
+    background: linear-gradient(
+      160deg,
+      rgba(15, 23, 42, 0.94),
+      rgba(11, 17, 32, 0.96)
+    );
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
-      inset 0 1px 0 rgba(248, 244, 236, 0.16),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
-      0 20px 48px -12px rgba(0, 0, 0, 0.32);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.35s ease;
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 24px 56px -12px rgba(2, 6, 23, 0.45);
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease;
   }
 
   .tk-liquid-glass-dark:hover {
-    border-color: rgba(197, 150, 62, 0.45);
+    border-color: rgba(201, 154, 61, 0.45);
   }
 
+  /* Liquid Glass Pills & CTAs */
   .tk-pill,
   .tk-btn {
     font-family: var(--font-body);
@@ -142,46 +220,49 @@ h1, h2, h3, h4, h5, h6 {
     justify-content: center;
     gap: 8px;
     border-radius: 9999px;
-    border: 1px solid rgba(52, 39, 34, 0.22);
-    background-color: rgba(248, 244, 236, 0.65);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(236, 239, 252, 0.72));
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    color: var(--walnut);
+    box-shadow:
+      inset 0 1px 1px #ffffff,
+      0 2px 8px rgba(15, 23, 42, 0.05);
+    color: var(--ink);
     cursor: pointer;
     text-decoration: none;
-    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .tk-pill:hover,
   .tk-btn:hover {
-    background-color: var(--walnut);
-    border-color: var(--walnut);
-    color: var(--ivory);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
     transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(11, 17, 32, 0.35);
   }
 
   .tk-pill.verm,
   .tk-btn-primary {
-    background-color: var(--burgundy);
+    background: linear-gradient(135deg, #a81f28, #83161d);
     border-color: rgba(255, 255, 255, 0.24);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.32),
       0 10px 24px -8px rgba(142, 27, 34, 0.45);
-    color: var(--ivory);
+    color: #ffffff;
   }
 
   .tk-pill.verm:hover,
   .tk-btn-primary:hover {
-    background-color: var(--walnut);
-    border-color: var(--walnut);
-    color: var(--ivory);
+    background: linear-gradient(135deg, #0b1120, #1e293b);
+    border-color: #0b1120;
+    color: #ffffff;
     transform: translateY(-1px);
   }
 
   .tk-pill.big,
   .tk-btn-lg {
-    min-height: 52px;
+    min-height: 50px;
     padding: 0 28px;
     font-size: 0.95rem;
   }
@@ -189,15 +270,14 @@ h1, h2, h3, h4, h5, h6 {
   .tk-eyebrow {
     font-family: var(--font-mono-tech);
     font-size: 0.75rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--verm);
   }
 }
 
-/* Solid Ivory surface */
 .tk-arch-grid {
-  background-color: #f8f4ec;
+  background-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

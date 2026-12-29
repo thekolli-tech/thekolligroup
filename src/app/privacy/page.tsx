@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <div className="py-20 lg:py-28">
       <div className="tk-wrap max-w-4xl">
-        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#A52E27]">
+        <p className="font-mono-tech text-xs uppercase tracking-widest text-[#9E1B24]">
           Legal &amp; Governance
         </p>
         <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold">
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
               2. Information We Receive
             </h2>
             <p className="mt-3">
-              We collect personal or business contact details only when you voluntarily provide them via email ({siteConfig.contact.email}) or direct inquiry forms—such as your name, email address, organization, and project requirements.
+              We collect personal or business contact details only when you voluntarily provide them via email ({siteConfig.contact.email}) or direct inquiry formsâ€”such as your name, email address, organization, and project requirements.
             </p>
           </section>
 
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
               For privacy questions or data requests, contact{" "}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="underline text-[#A52E27]"
+                className="underline text-[#9E1B24]"
               >
                 {siteConfig.contact.email}
               </a>.
