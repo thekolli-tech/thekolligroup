@@ -26,8 +26,8 @@
   --bg2: #111115;
   --border-subtle: rgba(255, 255, 255, 0.11);
 
-  --font-display: var(--font-bricolage), "Manrope", system-ui, sans-serif;
-  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --font-display: "Rega Pira", var(--font-rega-fallback), Georgia, serif;
+  --font-body: "Rega Pira", var(--font-rega-fallback), var(--font-instrument), Georgia, serif;
   --font-mono-tech: var(--font-ibm-mono), ui-monospace, monospace;
 }
 

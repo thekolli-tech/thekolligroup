@@ -1,21 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { siteConfig } from "@/config/site";
-import { divisionsData } from "@/config/capabilities";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
-export function HeroSection() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = divisionsData[activeIdx];
+const FLOATING_PILLARS = [
+  {
+    label: "Enterprise Software",
+    href: "/enterprise-software",
+    pos: "top-2 left-0 sm:left-4",
+    delay: 0.15,
+  },
+  {
+    label: "Applied AI & Agents",
+    href: "/artificial-intelligence",
+    pos: "top-16 right-0 sm:right-2",
+    delay: 0.25,
+  },
+  {
+    label: "Zero-Trust Security",
+    href: "/cybersecurity",
+    pos: "bottom-8 left-2 sm:left-6",
+    delay: 0.35,
+  },
+];
 
+export function HeroSection() {
   return (
     <section
       id="top"
       aria-label="THEKOLLI GROUP Technology Overview"
-      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] py-14 lg:py-24"
+      className="relative overflow-hidden border-b border-white/10 bg-[#09090B] py-16 lg:py-28"
     >
       {/* Warm Champagne Gold & Silver Ambient Studio Glow for Liquid Glass Refraction */}
       <div
@@ -28,18 +45,14 @@ export function HeroSection() {
       />
 
       <div className="tk-wrap relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Left Column: Editorial Headline & Positioning */}
+        {/* Left Column: Editorial Headline & Positioning (Top pill removed) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7"
+          className="lg:col-span-6"
         >
-          <span className="tk-pill text-xs font-mono-tech uppercase tracking-widest text-[#E8C68A] !min-h-[34px] !px-4">
-            {siteConfig.legalName} &middot; {siteConfig.positioning}
-          </span>
-
-          <h1 className="mt-6 font-display text-[clamp(3rem,6.5vw,5.4rem)] font-bold leading-[0.97] tracking-[-0.035em] text-[#F5F5F7]">
+          <h1 className="font-display text-[clamp(3.2rem,6.8vw,5.8rem)] font-semibold leading-[0.96] tracking-[-0.025em] text-[#F5F5F7]">
             {siteConfig.tagline}
           </h1>
 
@@ -47,98 +60,80 @@ export function HeroSection() {
             {siteConfig.heroSupportingCopy}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-9 flex flex-wrap items-center gap-5">
             <Link href="#ecosystem" className="tk-pill verm big">
               Explore Divisions &rarr;
             </Link>
-            <Link href="/contact" className="tk-pill big">
-              Start a Conversation &rarr;
+            <Link href="/services" className="tk-pill big">
+              14+ Engineering Services &rarr;
             </Link>
           </div>
         </motion.div>
 
-        {/* Right Column: Liquid Glass Architecture & Division Prism */}
+        {/* Right Column: Sculptural Liquid Glass Emblem Showcase (Replaces Core Architecture Card) */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex min-h-[360px] items-center justify-center lg:col-span-6 lg:min-h-[430px]"
         >
-          <div className="tk-liquid-glass rounded-[28px] p-7 sm:p-8">
-            {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[#A1A1AA]">
-                Core Architecture
-              </span>
-              <span className="font-mono-tech text-[11px] font-semibold text-[#D4A359]">
-                0{activeIdx + 1} / 03
-              </span>
-            </div>
+          {/* Concentric Silver & Champagne Gold Orbital Rings */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-white/10 sm:h-[380px] sm:w-[380px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[240px] w-[240px] rounded-full border border-[#D4A359]/25 sm:h-[290px] sm:w-[290px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-44 w-44 rounded-full bg-[#D4A359]/12 blur-2xl"
+          />
 
-            {/* Transparent Brushed-Silver & Gold K Logo */}
-            <div className="my-7 flex items-center justify-center">
-              <BrandLogo
-                className="w-32 sm:w-36"
-                priority
-                showTechnologies
-                technologiesLayout="stacked"
-              />
-            </div>
-
-            {/* Smooth Interactive Division Switcher */}
-            <div
-              role="tablist"
-              aria-label="Core Divisions"
-              className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-[#09090B]/70 p-1.5"
-            >
-              {divisionsData.map((div, idx) => {
-                const active = idx === activeIdx;
-                return (
-                  <button
-                    key={div.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveIdx(idx)}
-                    className={`rounded-xl px-2 py-2.5 text-center font-mono-tech text-[11px] transition-all duration-300 cursor-pointer ${
-                      active
-                        ? "bg-[#D4A359] font-semibold text-[#09090B] shadow-sm"
-                        : "text-[#A1A1AA] hover:text-[#F5F5F7]"
-                    }`}
-                  >
-                    {div.index} &middot;{" "}
-                    {idx === 0 ? "Software" : idx === 1 ? "AI" : "Security"}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Smooth Animated Division Detail */}
-            <div className="mt-5 min-h-[120px]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <h2 className="font-display text-2xl font-bold text-[#F5F5F7]">
-                    {current.title}
-                  </h2>
-                  <p className="mt-2 font-body text-sm leading-relaxed text-[#A1A1AA]">
-                    {current.description}
-                  </p>
-                  <Link
-                    href={current.href}
-                    className="mt-3 inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium uppercase tracking-wider text-[#D4A359] no-underline hover:underline"
-                  >
-                    Explore {current.title} &rarr;
-                  </Link>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          {/* Centerpiece Sculpted K Emblem */}
+          <div className="relative z-10 flex flex-col items-center">
+            <BrandLogo
+              className="w-36 sm:w-44"
+              priority
+              showTechnologies
+              technologiesLayout="stacked"
+            />
           </div>
+
+          {/* Floating Liquid Glass Capability Badges */}
+          {FLOATING_PILLARS.map((item) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: item.delay, ease: [0.22, 1, 0.36, 1] }}
+              className={`absolute z-20 hidden sm:block ${item.pos}`}
+            >
+              <Link
+                href={item.href}
+                className="tk-liquid-glass inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#F5F5F7] no-underline hover:text-[#E8C68A]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4A359]" />
+                {item.label}
+              </Link>
+            </motion.div>
+          ))}
+
+          {/* Bottom-Right Direct Delivery Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute bottom-4 right-0 z-20 hidden sm:block sm:right-4"
+          >
+            <Link
+              href="/contact"
+              className="tk-liquid-glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#E8C68A] no-underline"
+            >
+              Global Delivery &rarr;
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>

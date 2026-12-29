@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
+  Cormorant_Garamond,
   Instrument_Sans,
   IBM_Plex_Mono,
 } from "next/font/google";
@@ -11,10 +11,10 @@ import { ConditionalFooter } from "@/components/footer/ConditionalFooter";
 import { constructMetadata, getOrganizationJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-rega-fallback",
   display: "swap",
 });
 
@@ -50,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
+      className={`${cormorantGaramond.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script
