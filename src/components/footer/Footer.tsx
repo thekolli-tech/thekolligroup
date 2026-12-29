@@ -55,22 +55,12 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 font-body text-sm text-[#A1A1AA]">
                 <li>
                   <a
-                    href={siteConfig.links.linkedin}
+                    href={siteConfig.links.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="no-underline transition-colors hover:text-[#D4A359]"
                   >
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={siteConfig.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="no-underline transition-colors hover:text-[#D4A359]"
-                  >
-                    GitHub
+                    Instagram
                   </a>
                 </li>
                 <li>
@@ -81,6 +71,16 @@ export function Footer() {
                     className="no-underline transition-colors hover:text-[#D4A359]"
                   >
                     X (Twitter)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={siteConfig.links.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-underline transition-colors hover:text-[#D4A359]"
+                  >
+                    Facebook
                   </a>
                 </li>
                 <li className="pt-1">

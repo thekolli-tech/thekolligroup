@@ -34,9 +34,9 @@ export const siteConfig = {
 
   // Social & external links
   links: {
-    linkedin: "https://www.linkedin.com/company/thekolli",
-    github: "https://github.com/thekolli-tech",
-    x: "https://x.com/thekolli",
+    instagram: "https://www.instagram.com/thekolligroup/",
+    x: "https://x.com/thekolligroup",
+    facebook: "https://www.facebook.com/profile.php?id=61594838945146",
   },
 
   // Products status (Day 2: Coming Soon, no internal product disclosure)
