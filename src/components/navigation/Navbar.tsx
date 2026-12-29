@@ -9,9 +9,11 @@ import { MobileNav } from "./MobileNav";
 
 const headerLinks = [
   { label: "About", href: "/about" },
+  { label: "Why Us", href: "/why-us" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Insights", href: "/insights" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "FAQs", href: "/faqs" },
   { label: "Careers", href: "/careers" },
 ];
 

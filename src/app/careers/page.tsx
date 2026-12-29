@@ -32,12 +32,14 @@ export default function CareersPage() {
   return (
     <div className="bg-[#09090B] py-20 lg:py-28">
       <div className="tk-wrap">
-        <div className="max-w-3xl">
-          <p className="tk-eyebrow">Talent &amp; Collaboration</p>
-          <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.98] text-[#F5F5F7]">
-            Build what endures.
-          </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-[#A1A1AA]">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-12 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="tk-eyebrow">Talent &amp; Collaboration</p>
+            <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.8rem)] font-semibold leading-[0.98] text-[#F5F5F7]">
+              Build what endures.
+            </h1>
+          </div>
+          <p className="max-w-md font-body text-base leading-relaxed text-[#A1A1AA] md:text-right">
             We welcome conversations with engineers, researchers, security practitioners, and designers who treat software and systems architecture as serious craft.
           </p>
         </div>

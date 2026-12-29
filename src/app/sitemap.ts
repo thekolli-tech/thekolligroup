@@ -4,20 +4,39 @@ import { siteConfig } from "@/config/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
-    "/company",
+    "/about",
+    "/why-us",
+    "/services",
+    "/products",
+    "/blogs",
+    "/insights",
+    "/faqs",
+    "/enterprise-software",
+    "/artificial-intelligence",
+    "/cybersecurity",
     "/engineering",
     "/innovation",
-    "/products",
+    "/company",
     "/careers",
     "/contact",
     "/privacy",
     "/terms",
   ];
 
+  const now = new Date();
+
   return routes.map((route) => ({
     url: `${siteConfig.domain}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/products") ? 0.9 : 0.8,
+    lastModified: now,
+    changeFrequency:
+      route === "" || route === "/blogs" || route === "/services"
+        ? "weekly"
+        : "monthly",
+    priority:
+      route === ""
+        ? 1.0
+        : route === "/services" || route === "/why-us" || route === "/products"
+        ? 0.9
+        : 0.8,
   }));
 }

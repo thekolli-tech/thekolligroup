@@ -14,12 +14,16 @@ export const siteConfig = {
     "THEKOLLI GROUP is an independent global technology company engineering enterprise software platforms, applied artificial intelligence, and security-by-design digital infrastructure.",
   heroSupportingCopy:
     "We design and engineer resilient enterprise platforms, applied AI systems, and zero-trust cybersecurity infrastructure—built with architectural precision for global scale.",
-  metadataYear: "2026",
+  metadataYear: String(new Date().getFullYear()),
   logoPath: "/brand/thekolli-logo.png",
 
-  // Domains and URLs
-  domain: "https://thekolli.com",
-  canonicalUrl: "https://thekolli.com",
+  // Domains and URLs (evergreen via env override with live fallback)
+  domain:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://thekolligroup.vercel.app",
+  canonicalUrl:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://thekolligroup.vercel.app",
 
   // Verified Contact Details (Email only)
   contact: {

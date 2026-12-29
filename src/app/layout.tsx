@@ -8,7 +8,7 @@ import {
 import "./globals.css";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ConditionalFooter } from "@/components/footer/ConditionalFooter";
-import { constructMetadata, getOrganizationJsonLd } from "@/lib/seo";
+import { constructMetadata, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -46,6 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const jsonLd = getOrganizationJsonLd();
+  const webSiteJsonLd = getWebSiteJsonLd();
 
   return (
     <html
@@ -56,6 +57,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
         />
         <link rel="icon" href={siteConfig.logoPath} />
       </head>

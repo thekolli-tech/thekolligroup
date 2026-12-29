@@ -6,13 +6,27 @@ interface MetadataProps {
   description?: string;
   path?: string;
   image?: string;
+  keywords?: string[];
 }
+
+const DEFAULT_KEYWORDS = [
+  "THEKOLLI GROUP",
+  "Enterprise Software Engineering",
+  "Artificial Intelligence Consulting",
+  "Custom AI Agents",
+  "RAG & LLM Systems",
+  "Cybersecurity & Zero-Trust Architecture",
+  "Cloud Infrastructure",
+  "Digital Marketing SEO GEO",
+  "Web and Mobile Application Development",
+];
 
 export function constructMetadata({
   title,
   description = siteConfig.description,
   path = "",
   image = siteConfig.logoPath,
+  keywords = DEFAULT_KEYWORDS,
 }: MetadataProps = {}): Metadata {
   const fullTitle = title
     ? `${title} — ${siteConfig.legalName}`
@@ -22,6 +36,10 @@ export function constructMetadata({
   return {
     title: fullTitle,
     description,
+    keywords,
+    authors: [{ name: siteConfig.legalName, url: siteConfig.domain }],
+    creator: siteConfig.legalName,
+    publisher: siteConfig.legalName,
     metadataBase: new URL(siteConfig.domain),
     alternates: {
       canonical: url,
@@ -47,7 +65,7 @@ export function constructMetadata({
       title: fullTitle,
       description,
       images: [image],
-      creator: "@thekolli",
+      creator: "@thekolligroup",
     },
     robots: {
       index: true,
@@ -76,6 +94,11 @@ export function getOrganizationJsonLd() {
       "@type": "Person",
       name: siteConfig.founder,
     },
+    sameAs: [
+      siteConfig.links.instagram,
+      siteConfig.links.x,
+      siteConfig.links.facebook,
+    ],
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -87,10 +110,68 @@ export function getOrganizationJsonLd() {
     knowsAbout: [
       "Enterprise Software",
       "Artificial Intelligence",
+      "Custom AI Agents",
+      "Retrieval-Augmented Generation",
       "Cybersecurity",
-      "Proprietary Software Products",
-      "Technology Services",
+      "Cloud Infrastructure",
+      "Generative Engine Optimization",
     ],
     slogan: siteConfig.tagline,
+  };
+}
+
+export function getWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.legalName,
+    url: siteConfig.domain,
+    description: siteConfig.description,
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+    },
+  };
+}
+
+export function getFaqJsonLd(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function getBlogJsonLd(
+  posts: Array<{ slug: string; title: string; excerpt: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${siteConfig.legalName} Blog`,
+    url: `${siteConfig.domain}/blogs`,
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.legalName,
+    },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      url: `${siteConfig.domain}/blogs#${post.slug}`,
+      author: {
+        "@type": "Organization",
+        name: siteConfig.legalName,
+      },
+    })),
   };
 }

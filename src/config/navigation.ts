@@ -16,6 +16,11 @@ export const mainNavItems: NavItem[] = [
     description: "Identity, leadership, and hybrid operating model.",
   },
   {
+    label: "Why Us",
+    href: "/why-us",
+    description: "Architectural clarity, security-by-design, and hybrid execution.",
+  },
+  {
     label: "Enterprise Software",
     href: "/enterprise-software",
     description: "Division 01 — Core systems and resilient software architecture.",
@@ -41,9 +46,19 @@ export const mainNavItems: NavItem[] = [
     description: "Bespoke engineering, consulting, and technical delivery.",
   },
   {
+    label: "Blogs",
+    href: "/blogs",
+    description: "Technical articles on software, AI, cybersecurity, and GEO.",
+  },
+  {
     label: "Insights",
     href: "/insights",
     description: "Architectural notes and engineering perspectives.",
+  },
+  {
+    label: "FAQs",
+    href: "/faqs",
+    description: "Answers on delivery, AI security, and global collaboration.",
   },
   {
     label: "Careers",
